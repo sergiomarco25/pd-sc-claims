@@ -4,13 +4,15 @@
 
 [project]
 name = "pd-sc-replication"
-# How releases, the server and the linked-data exports describe the store (claimstore.config.describe)
+# How releases, the server and the linked-data exports describe the store (oktopy.config.describe)
 title = "PD single-cell claim store"
 description = "Claims of human post-mortem brain Parkinson's disease single-cell studies, each re-tested donor-level across harmonised datasets and rated for certainty (rules: RATING.md)."
 keywords = ["Parkinson's disease", "single-cell", "replication", "meta-analysis", "knowledge graph"]
 server_name = "pd-claim-store"
 licence = "CC BY 4.0 (data and text); code Apache-2.0"
 env_prefix = "PDREP"      # environment variables PDREP_<NAME> override paths (PDREP_DATA_ROOT, PDREP_STORE_DB, ...)
+# The oktopy version this project is checked with (requirements.txt pins the same; oktopy warns on a mismatch)
+oktopy = "0.3.2"
 
 [server]
 # The MCP server's instructions (a file next to this one) and the ids quoted in its tool descriptions
@@ -20,14 +22,17 @@ examples = { claim = "xu2023-C11", finding = "F-axis2-shift", statement = "CS01"
 [claims]
 # Papers whose claims were made on another paper's cohort: their source dataset (contexts, store, rating dependence)
 paper_to_dataset = { barbareyes2025 = "barbareyes2026", clarence2025 = "prashant2024", fullard2025 = "lee2026" }
-# How the store describes samples and claims of this field (claimstore.build_store)
+# How the store describes samples and claims of this field (oktopy.build_store)
 sample_type = "post-mortem brain"
 heritability_label = "PD genetic risk"
 stage_available_column = "lewy_stage_available"
 staging_field = "lewy_staging"
 
 [rating]
-# Test templates of each rating family (claimstore.rating; claims/RATING.md section 2)
+# The method multiverse lowers certainty, never a verdict (claims/RATING.md 2.1.1, section 4; user, 2026-11-30):
+# robustness domain and age-confounding flag, from results/multiverse/agreement.tsv (`oktopy multiverse summary`)
+robustness = true
+# Test templates of each rating family (oktopy.rating; claims/RATING.md section 2)
 effect_templates = ["composition_clr", "de_genes", "geneset_shift", "state_genes_shift", "trajectory_genes",
                     "communication_genes"]
 pattern_templates = ["state_existence", "pd_ad_logfc_concordance", "gwas_magma_specificity", "gwas_magma",
@@ -41,7 +46,7 @@ shared_bank_caveat = "{dataset} shares brain banks with {others} (donor overlap 
 not_assessed = "gradient with Lewy stage (needs per-claim stage trend); triangulation beyond the reference knowledge in claims/background.yaml (needs claim-level links to protein, chromatin and spatial evidence); adjustment for age, sex, PMI and RNA quality (needs adjusted tests)"
 
 [tests]
-# Claim re-tests (claimstore.retest). Gene symbols renamed since publication (MARCH*/SEPT* are handled by the engine)
+# Claim re-tests (oktopy.retest). Gene symbols renamed since publication (MARCH*/SEPT* are handled by the engine)
 gene_aliases = { GBA = "GBA1", PARK2 = "PRKN", PARK7 = "PARK7", C9ORF72 = "C9orf72" }
 # Contrast codes that compare two contrasts' fold changes (Spearman per region x class), and their test template
 concordance = { PD_AD_concordance = { contrasts = ["PDany_vs_control", "AD_vs_control"], template = "pd_ad_logfc_concordance" } }

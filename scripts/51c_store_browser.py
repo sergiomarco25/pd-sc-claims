@@ -6,7 +6,7 @@ compact JSON in scripts/atlas_template.html and writes reports/pd_atlas.html (st
 reports/pd_atlas.artifact.html (same page without the html/head skeleton, for publishing as a claude.ai Artifact with
 capabilities {sample: {}} so "Ask the atlas" can call Claude).
 The store part (claims, tests, datasets, papers, genes, knowledge graph) and the page writing are the engine's
-(claimstore.atlas); this script adds the PD biology sections and keeps this project's own page, scripts/atlas_template.html.
+(oktopy.atlas); this script adds the PD biology sections and keeps this project's own page, scripts/atlas_template.html.
 
 Run: ~/miniconda3/envs/rapids_singlecell/bin/python scripts/51c_store_browser.py
 Public atlas (claims/COMMUNITY_PLAN.md step 5.1): ... 51c_store_browser.py --public --db results/releases/v<V>/claim_store.sqlite
@@ -23,7 +23,8 @@ import pandas as pd
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from claimstore import atlas as A  # noqa: E402
+import pdrep  # noqa: E402,F401  (points the oktopy engine at this repository: $OKTOPY_PROJECT)
+from oktopy import atlas as A  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 

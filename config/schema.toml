@@ -1,4 +1,4 @@
-# Claim schema of this project: required fields, controlled vocabularies and field descriptions (claimstore.schema).
+# Claim schema of this project: required fields, controlled vocabularies and field descriptions (oktopy.schema).
 # claims/schema/claim.schema.json and finding.schema.json are generated from it (claims/schema/build_schemas.py);
 # claim validation (scripts/05_merge_claims.py) enforces the same vocabularies. A new field edits region and cell_type.
 version = "1.0.0"

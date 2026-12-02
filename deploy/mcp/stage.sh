@@ -5,12 +5,14 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
-db="${1:-${PDREP_STORE_DB:-$(python3 -I "$repo/src/claimstore/config.py" STORE_DB)}}"   # default from config/project.toml
+py="${PDREP_PYTHON:-python3}"   # a Python with the oktopy engine installed (requirements.txt)
+eng="$("$py" -I -c 'import os, oktopy; print(os.path.dirname(oktopy.__file__))')"
+db="${1:-${PDREP_STORE_DB:-$("$py" -I "$repo/src/pdrep/config.py" STORE_DB)}}"   # default from config/project.toml
 out="$here/build"
-rm -rf "$out"; mkdir -p "$out/claimstore" "$out/config"
+rm -rf "$out"; mkdir -p "$out/oktopy" "$out/config"
 cp "$here/Dockerfile" "$out/"
 cp "$here/space_README.md" "$out/README.md"  # Hugging Face Space header (sdk: docker, app_port); harmless elsewhere
-for f in __init__.py config.py kg.py mcp_server.py mcp_http.py; do cp "$repo/src/claimstore/$f" "$out/claimstore/"; done
+for f in __init__.py config.py kg.py mcp_server.py mcp_http.py; do cp "$eng/$f" "$out/oktopy/"; done
 # the project config: name, env prefix, server instructions and examples (paths in it are not used by the server)
 cp "$repo/config/project.toml" "$repo/config/server_instructions.md" "$out/config/"
 # sqlite backup API: a consistent copy even if the store is being rebuilt

@@ -4,7 +4,7 @@
 # Output: results/gwas/nalls2019.genes.out / .genes.raw (gene-level Z, input to gene-set tests per dataset).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-eval "$(python3 -I src/pdrep/config.py --env)"   # paths from config/project.toml
+eval "$("${PDREP_PYTHON:-python3}" -I src/pdrep/config.py --env)"   # paths from config/project.toml (a Python with oktopy)
 G=$PDREP_RAW/gwas
 O=$PDREP_RESULTS/gwas
 mkdir -p $O $G/magma_bin/x $G/magma_ref/x

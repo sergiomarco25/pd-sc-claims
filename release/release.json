@@ -1,11 +1,11 @@
 {
   "name": "PD single-cell claim store",
-  "version": "0.9.1-preview",
-  "date": "2026-11-16",
-  "built": "2026-11-16T10:33:39Z",
+  "version": "0.10.0",
+  "date": "2026-12-02",
+  "built": "2026-12-02T10:46:17Z",
   "public": true,
-  "code_commit": "d7997a27342be3ba358ab9b5f8d2c57e5fa627bf-dirty",
-  "rating_version": "2.0.0",
+  "code_commit": "04348fee3a99dcc6d1df719f1a01363b02a27092",
+  "rating_version": "2.1.1",
   "rating_error": "",
   "claim_schema_version": "1.0.0",
   "licence": "CC BY 4.0 (data and text); code Apache-2.0",
@@ -70,17 +70,28 @@
     "background": 8
   },
   "verdicts": {
-    "Supported": 152,
+    "Supported": 153,
     "Untested": 139,
-    "Inconclusive": 115,
+    "Inconclusive": 114,
     "Partly supported": 14,
     "Contradicted": 6,
     "Supported (no effect)": 1,
     "No effect": 1
   },
-  "changes": null,
+  "changes": {
+    "previous": "release v0.9.1-preview",
+    "counts": {
+      "effect": 22,
+      "certainty": 21,
+      "verdict": 5
+    }
+  },
   "private_mentions": {},
   "files": {
+    "CHANGES.md": {
+      "bytes": 4125,
+      "sha256": "238b84eedd40d6d633c446556db7a49b2a2cda5e8dbebd346fed8beec46cfa7c"
+    },
     "CITATION.cff": {
       "bytes": 808,
       "sha256": "dd8f94ff32df9471ab467123dcbe470fb2dff68b3e458db20bc709d8ec4e73c2"
@@ -90,28 +101,32 @@
       "sha256": "c7a07c0d52f66333a06870807809bf02508d68c8d89afda354e540591e41d5c5"
     },
     "RATING.md": {
-      "bytes": 6514,
-      "sha256": "46afce053a680b4cd9e2e0b93cf59b5014ad477a2f3046a98053c3da50e32d57"
+      "bytes": 9135,
+      "sha256": "babf54419937c58a49dbd64e89ee6c7f7f1aeab77a44f4bf51a2a100f20bd3dc"
+    },
+    "changes.tsv": {
+      "bytes": 7246,
+      "sha256": "96551485bd705ded929f8e575238af154f5e0b066477d67ddc2306b3b1cdd8c6"
     },
     "claim_store.sqlite": {
-      "bytes": 12312576,
-      "sha256": "fd572446a50f5d5c1fe613297ab86ceedd9f572942a9f3328d7556f1369d4804"
+      "bytes": 12324864,
+      "sha256": "120bc216c0a00497728c5e4a1436c953a3196ea45c166fca31ce64131f358340"
     },
     "claims.jsonld": {
-      "bytes": 976085,
-      "sha256": "0744e35bd2477d41f8c4cf7da5d58882528767977af311ae8a805ce1b78f5734"
+      "bytes": 980632,
+      "sha256": "4bf7b5869de624bd1e244dc2ce40f6d8bee5647dfeb5f3f276178550071b3104"
     },
     "knowledge_graph.graphml": {
-      "bytes": 1959208,
-      "sha256": "c85af876bd0f69f4a48aec714d3b8ad553b87a6b1a3d13d09534f78ec5e0736e"
+      "bytes": 1959169,
+      "sha256": "fd0b799a6dd2c72b909ce6b932ae29c254d39c71b8984bd5a9d1d55e96ae0b45"
     },
     "knowledge_graph.json": {
-      "bytes": 1421502,
-      "sha256": "9f7cb72afa3d12349b5904c7ff72eea2728091f9ac18433156317b15028fee6c"
+      "bytes": 1421463,
+      "sha256": "380cd000336c3e5440ac38a0f451be3775eb130835eba6e4eb7bd37cea803a4b"
     },
     "ro-crate-metadata.json": {
-      "bytes": 7251,
-      "sha256": "301e38841e1629f7bb6fa8a4086933ac5dfc7ad741759172c6be3e765d853a54"
+      "bytes": 7617,
+      "sha256": "e2ea879bd6b6038f89fba91a111b06b3ed208ca18fd11a210d9684ca58d2bc79"
     },
     "schema/claim.schema.json": {
       "bytes": 5607,
@@ -126,16 +141,16 @@
       "sha256": "48cf75ba3524f642cbe4d287270889548261232ce9b07a3ed94e69670f6a4091"
     },
     "tables/build_info.tsv": {
-      "bytes": 84,
-      "sha256": "4c6264c6506bdc3a08308a69b55ba4ea51bb124852c685305cb8d72310cc13f0"
+      "bytes": 77,
+      "sha256": "cd89e38c01f6caf628d7edba5e0be18c3d10e0bd1d64e2fa112b4a02d12b04b1"
     },
     "tables/claim.tsv": {
-      "bytes": 955656,
-      "sha256": "2e76e9aa370ee3af630f0fb8cdcafb03bd62b2c1d4dce6aa4f389408507cf54b"
+      "bytes": 961147,
+      "sha256": "9115eec71efe2184314ea73c3ccad89c0d93ee59d821f85a5113f8dcde79e6b8"
     },
     "tables/claim_dataset.tsv": {
-      "bytes": 1304749,
-      "sha256": "bfdaf526334c9a0728d5ed647242ab7dfc1928943257f00f860c357fa5804aed"
+      "bytes": 1305256,
+      "sha256": "a67d0aa40006b986f6bdeee8e13a503f7d9d7ff9a49ea975b12fabf73c73cbda"
     },
     "tables/claim_relation.tsv": {
       "bytes": 16461,

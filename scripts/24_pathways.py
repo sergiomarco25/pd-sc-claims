@@ -54,6 +54,10 @@ def main(contrast, only=None):
                                                                          n_genes=len(rnk)))
         print(cls, scope, flush=True)
     if not res:
+        if only:  # a class with too few ranked genes (e.g. none in the DE meta-analysis): an empty part, as the workflow expects
+            (OUT / "gsea_parts").mkdir(exist_ok=True)
+            pd.DataFrame(columns=["term", "nes", "p", "fdr", "leading_edge", "cell_class", "scope", "library", "n_genes"]).to_csv(
+                OUT / "gsea_parts" / f"{contrast}__{only.replace(' ', '_')}.tsv.gz", sep="\t", index=False)
         return
     out = pd.concat(res, ignore_index=True)
     for c in ["nes", "p", "fdr"]:

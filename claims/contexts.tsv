@@ -15,8 +15,8 @@ adams2024-C13	adams2024	adams2024	midbrain	Microglia		PD_vs_agedcontrol	NA	compo
 adams2024-C14	adams2024	adams2024	midbrain	Oligodendrocytes	UPR / CMA module	aged_vs_youngcontrol	up	de_pathway	geneset_shift	ok	along cPP (young -> aged -> PD)	False
 adams2024-C15	adams2024	adams2024	midbrain	Oligodendrocytes	myelination module	aged_vs_youngcontrol	down	de_pathway	geneset_shift	ok	along cPP (young -> aged -> PD)	False
 adams2024-C16	adams2024	adams2024	midbrain	Microglia	stage 1 DAM / aging MG vs homeostatic MG	aged_vs_youngcontrol	up	state_enrichment	state_signature	ok	along cPP (young -> aged -> PD)	False
-adams2024-C17	adams2024	adams2024	midbrain	Astrocytes		PD_vs_agedcontrol	NA	trajectory	trajectory	ok	PD vs aged control	False
-adams2024-C18	adams2024	adams2024	midbrain	OPCs		PD_vs_agedcontrol	NA	trajectory	trajectory	ok	PD vs aged control	False
+adams2024-C17	adams2024	adams2024	midbrain	Astrocytes		PD_vs_agedcontrol	NA	trajectory	trajectory	ok	PD vs aged control	True
+adams2024-C18	adams2024	adams2024	midbrain	OPCs		PD_vs_agedcontrol	NA	trajectory	trajectory	ok	PD vs aged control	True
 adams2024-C19	adams2024	adams2024	midbrain	Oligodendrocytes	disease-associated ODC	within	down	de_gene	de_pseudobulk	ok	disease-associated vs healthy ODC (PD-specific, not changed young vs aged)	False
 adams2024-C20	adams2024	adams2024	midbrain	Oligodendrocytes	disease-associated ODC	PD_vs_agedcontrol	up	de_gene	de_pseudobulk	ok	disease-associated vs healthy ODC; PD vs aged control (FISH)	False
 adams2024-C21	adams2024	adams2024	midbrain	Oligodendrocytes	disease-associated ODC	aged_vs_youngcontrol	up	de_gene	de_pseudobulk	ok	aged vs young and disease-associated vs healthy ODC	False
@@ -100,7 +100,7 @@ clarence2025-C27	clarence2025	prashant2024	DLPFC;DMNX;GPi;motor;visual	Microglia
 clarence2025-C28	clarence2025	prashant2024	DLPFC;DMNX;GPi;motor;visual	Microglia	Hotspot module 3 (proliferation)	braak	up	trajectory	pathology_correlation	ok	along predicted Braak LB pseudotime	False
 clarence2025-C29	clarence2025	prashant2024	DLPFC;DMNX;GPi;motor;visual	ALL		PDany_vs_control	NA	composition	composition_donor	ok	PD effect vs age effect	False
 dehestani2024-C01	dehestani2024	dehestani2024	PFC;cingulate	Oligodendrocytes	ODCs, OPCs, MG	within	enriched	genetic_enrichment	genetic_enrichment	ok	cell-type specificity (all donors)	False
-dehestani2024-C02	dehestani2024	dehestani2024	PFC;cingulate	ALL		GBA_vs_control	NA	composition	composition_donor	ok	LRRK2-PD vs GBA1-PD vs control	False
+dehestani2024-C02	dehestani2024	dehestani2024	PFC;cingulate	ALL		GBA_vs_control	NA	composition	composition_donor	ok	LRRK2-PD vs GBA1-PD vs control	True
 dehestani2024-C03	dehestani2024	dehestani2024	PFC;cingulate	Oligodendrocytes	ODCs and OPCs	GBA_vs_control	NA	de_gene	de_pseudobulk	ok	GBA1-PD vs control; LRRK2-PD vs control	False
 dehestani2024-C04	dehestani2024	dehestani2024	PFC;cingulate	OPCs		GBA_vs_control	enriched	genetic_enrichment	genetic_enrichment	ok	LRRK2-PD vs control DEGs (also GBA1-PD)	False
 dehestani2024-C05	dehestani2024	dehestani2024	PFC;cingulate	Oligodendrocytes		GBA_vs_control	up	de_pathway	geneset_shift	ok	GBA1-PD vs control	False
@@ -126,7 +126,7 @@ feleke2021-C14	feleke2021	feleke2021	cingulate	Astrocytes	astrocytes and OPCs	PD
 feleke2021-C15	feleke2021	feleke2021	cingulate	Oligodendrocytes		PDany_vs_control	enriched	genetic_enrichment	genetic_enrichment	ok	PD vs control DEGs	False
 feleke2021-C16	feleke2021	feleke2021	cingulate	Excitatory neurons		PDD_vs_control	enriched	genetic_enrichment	genetic_enrichment	ok	PDD vs control DEGs	False
 feleke2021-C17	feleke2021	feleke2021	cingulate	Microglia		within	enriched	genetic_enrichment	genetic_enrichment	ok	within group (cell-type specificity, not disease contrast)	False
-jin2024-C01	jin2024	jin2024	temporal	ALL		LBDany_vs_control	NA	composition	composition_donor	ok	LBD vs control	False
+jin2024-C01	jin2024	jin2024	temporal	ALL		LBDany_vs_control	NA	composition	composition_donor	ok	LBD vs control	True
 jin2024-C02	jin2024	jin2024	temporal	Excitatory neurons		within	NA	other	state_signature	ok	cell-type expression pattern; SNCA-Tri case vs others	False
 jin2024-C03	jin2024	jin2024	temporal	Excitatory neurons		LBDany_vs_control	down	de_gene	de_pseudobulk	ok	LBD vs control	False
 jin2024-C04	jin2024	jin2024	temporal	Excitatory neurons		LBDany_vs_control	up	de_gene	de_pseudobulk	ok	LBD vs control	False
@@ -289,7 +289,7 @@ smajic2022-C05	smajic2022	smajic2022	midbrain	Microglia		PDany_vs_control	up	com
 smajic2022-C06	smajic2022	smajic2022	midbrain	Microglia		PDany_vs_control	down	pathology_association	not_testable	not_testable	PD vs control	False
 smajic2022-C07	smajic2022	smajic2022	midbrain	Astrocytes		PDany_vs_control	up	composition	composition_donor	ok	PD vs control	False
 smajic2022-C08	smajic2022	smajic2022	midbrain	Oligodendrocytes		PDany_vs_control	down	composition	composition_donor	ok	PD vs control	False
-smajic2022-C09	smajic2022	smajic2022	midbrain	ALL		PDany_vs_control	NA	composition	composition_donor	ok	PD vs control	False
+smajic2022-C09	smajic2022	smajic2022	midbrain	ALL		PDany_vs_control	NA	composition	composition_donor	ok	PD vs control	True
 smajic2022-C10	smajic2022	smajic2022	midbrain	Microglia	GPNMBhigh / HSP90AA1high / IL1Bhigh activated microglia	PDany_vs_control	enriched	trajectory	trajectory	ok	PD vs control	False
 smajic2022-C11	smajic2022	smajic2022	midbrain	Microglia		PDany_vs_control	up	de_gene	de_pseudobulk	ok	PD vs control	False
 smajic2022-C12	smajic2022	smajic2022	midbrain	Microglia	GPNMBhigh / HSP90AA1high microglia	within	up	de_pathway	state_signature	ok	trajectory-associated (activated vs homeostatic)	False
@@ -382,7 +382,7 @@ xu2023-C17	xu2023	xu2023	putamen	MSNs	mD1, pD1, ncD1, mD2, pD2, ncD2, hMSN, sMSN
 xu2023-C18	xu2023	xu2023	putamen	MSNs	sMSN	within	exists	state_existence	state_signature	ok	all groups	False
 xu2023-C19	xu2023	xu2023	putamen	MSNs	all neuronal subclusters	PDany_vs_control	down	de_gene	de_pseudobulk	ok	PD vs control	False
 xu2023-C20	xu2023	xu2023	putamen	MSNs	D1 MSNs (mD1/pD1)	PDany_vs_control	down	de_pathway	geneset_shift	ok	PD vs control	False
-xu2023-C21	xu2023	xu2023	putamen	ALL		PDany_vs_control	NA	composition	composition_donor	ok	PD vs control (also AD)	False
+xu2023-C21	xu2023	xu2023	putamen	ALL		PDany_vs_control	NA	composition	composition_donor	ok	PD vs control (also AD)	True
 zhu2024-C01	zhu2024	zhu2024	PFC	T cells	brain-resident T cells (CD3E, SKAP1, GNLY, CD96)	PDany_vs_control	enriched	composition	composition_donor	ok	PD vs control	False
 zhu2024-C02	zhu2024	zhu2024	PFC	Microglia		PDany_vs_control	enriched	composition	composition_donor	ok	PD vs control	False
 zhu2024-C03	zhu2024	zhu2024	PFC	Oligodendrocytes		PDany_vs_control	depleted	composition	composition_donor	ok	PD vs control	False

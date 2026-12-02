@@ -12,8 +12,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
-from claimstore.schema import *  # noqa: E402,F401,F403  (SCHEMA_VERSION, VOCAB, REQUIRED, TEXT, claim_schema, ...)
-from claimstore.schema import write  # noqa: E402
+from oktopy.schema import *  # noqa: E402,F401,F403  (SCHEMA_VERSION, VOCAB, REQUIRED, TEXT, claim_schema, ...)
+from oktopy.schema import write  # noqa: E402
 
 if __name__ == "__main__":
     for p in write(HERE):

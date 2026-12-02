@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install test tools
-        run: pip install "snakemake==8.27.1" pytest pyyaml jsonschema "pandas==2.2.2" scipy
+        run: pip install -r requirements.txt "snakemake==8.27.1" pytest pyyaml jsonschema "pandas==2.2.2" scipy
       - name: Byte-compile all Python
         run: python -m compileall -q scripts src tests
       - name: Configuration resolves

@@ -16,7 +16,7 @@ extraction agent (two papers per agent works well).
 - One conclusion the authors draw from their own data, specific enough to test in another dataset: a group
   difference, an association, a subpopulation and its markers, a gene's change in a cell type, a pathway's change, a
   relation to pathology or clinical measures. Results of re-analysed public data count, marked in `notes`.
-- One claim per testable statement. Split "X is up in astrocytes and down in microglia" into two claims. Merge
+- One claim per testable statement. Split "X is up in cell type A and down in cell type B" into two claims. Merge
   restatements of the same result (abstract, Results, Discussion) into one claim, citing the main location.
 - Not claims: background from other studies, methods, speculation in the Discussion, technical validations without a
   biological conclusion.
@@ -28,13 +28,13 @@ extraction agent (two papers per agent works well).
 | `id` | `<paper_id>-C<nn>`, in order of appearance |
 | `statement` | the conclusion in your own words, one sentence, self-contained (cell type, region, groups, direction) |
 | `quote` | the authors' words supporting it, verbatim, at most 15 words |
-| `location` | figure and panel, or section ("Fig. 3b; Results 'Microglial states'") |
+| `location` | figure and panel, or section ("Fig. 3b; Results 'Immune cell states'") |
 | `centrality` | headline (abstract or title) / main (Results heading or main figure) / secondary |
 | `modality`, `region`, `cell_type` | from the vocabularies; regions as the paper defines them (see 4) |
 | `cell_state` | the authors' subpopulation or signature name, as written ("Mic.12", "a1; a6"), or empty |
 | `claim_type` | composition, de_gene, de_pathway, state_existence, state_enrichment, pathology_association, clinical_association, trajectory, genetic_enrichment, chromatin, spatial_colocalisation, communication, other |
 | `direction` | up / down / enriched / depleted / exists / associated_pos / associated_neg / NA; relative to the case group of `comparison` (see 5) |
-| `comparison` | the groups or variable in the authors' terms: "AD vs control", "stage 6 vs stage 0", "along global cognition", "within AD donors" |
+| `comparison` | the groups or variable in the authors' terms: "case vs control", "stage 6 vs stage 0", "along a clinical score", "within cases" |
 | `genes` | genes the claim names, as written |
 | `gene_source` | where the full gene list is ("Supplementary Table 2, sheet DEGs", "authors' GitHub, gpath results"), or "text" |
 | `reported_stat` | effect, statistic, p or FDR and n, as reported |
@@ -42,21 +42,21 @@ extraction agent (two papers per agent works well).
 | `method` | the authors' test |
 | `testable_with` | rna / atac / spatial / metadata / not_testable |
 | `test_template` | see 6 |
-| `requires` | metadata the test needs beyond diagnosis (stage, APOE, sex, cognition scores) |
+| `requires` | metadata the test needs beyond diagnosis (stage, genotype, sex, clinical scores) |
 | `notes` | caveats: cell-level statistics, small n, re-analysed data, ambiguity, abstract only |
 
 ## 4. Regions
 Use the project's region codes. Map the paper's description carefully and note the original wording in `notes`
-when the mapping is not exact (Brodmann area 10 is frontopolar, not DLPFC; BA9/46 is DLPFC). When in doubt, ask and
+when the mapping is not exact (for example, Brodmann area 10 is frontopolar cortex, not dorsolateral prefrontal cortex). When in doubt, ask and
 record the decision in the project's region glossary.
 
 ## 5. Direction and orientation
-- The direction is relative to the case group of the comparison as the authors state it ("higher in AD" -> up for
-  "AD vs control").
+- The direction is relative to the case group of the comparison as the authors state it ("higher in cases" -> up for
+  "case vs control").
 - Associations: associated_pos / associated_neg with the variable as written. Write the variable so its sign is
-  unambiguous: "along cognitive decline" and "along global cognition" have opposite signs. Say which in `comparison`.
-- Trajectories, pseudotime and modelled programmes: name the trajectory or score ("along the prAD trajectory",
-  "along CPS"); the contexts step decides whether any dataset has a matching contrast.
+  unambiguous: "along functional decline" and "along a function score" have opposite signs. Say which in `comparison`.
+- Trajectories, pseudotime and modelled programmes: name the trajectory or score ("along the authors' disease
+  trajectory", "along their pathology score"); the contexts step decides whether any dataset has a matching contrast.
 - **No-difference claims** ("do not differ", "unchanged", "no subpopulation changes"): direction NA, and write the
   absence explicitly in the statement so the null pattern catches it; mention it in `notes`.
 
@@ -82,4 +82,4 @@ record the decision in the project's region glossary.
 ## 8. Checks before merging
 - Every quote <= 15 words and found verbatim in the text; every location exists.
 - No claim without comparison, direction and template; no-difference claims phrased explicitly.
-- `cli.py merge` passes; `validation.tsv` lists no errors; ids unique and consecutive.
+- `oktopy merge` passes; `validation.tsv` lists no errors; ids unique and consecutive.

@@ -4,7 +4,7 @@
 # For large GEO series only the per-sample count matrices are fetched (ATAC fragment files skipped, ~46 GB).
 # Usage: bash scripts/03_download_tierA.sh [paper_id ...]   (no argument = all)
 set -u
-eval "$(python3 -I "$(dirname "$0")/../src/pdrep/config.py" --env)"   # paths from config/project.toml
+eval "$("${PDREP_PYTHON:-python3}" -I "$(dirname "$0")/../src/pdrep/config.py" --env)"   # paths from config/project.toml (a Python with oktopy)
 RAW=$PDREP_RAW
 GEO=https://ftp.ncbi.nlm.nih.gov/geo
 log(){ echo "$(date '+%F %T') $*"; }

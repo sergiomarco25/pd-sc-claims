@@ -16,8 +16,8 @@
    "@type": "Dataset",
    "name": "PD single-cell claim store",
    "description": "Claims of human post-mortem brain Parkinson's disease single-cell studies, each re-tested donor-level across harmonised datasets and rated for certainty (rules: RATING.md).",
-   "version": "0.9.1-preview",
-   "datePublished": "2026-11-16",
+   "version": "0.10.0",
+   "datePublished": "2026-12-02",
    "license": {
     "@id": "https://creativecommons.org/licenses/by/4.0/"
    },
@@ -38,10 +38,16 @@
      "@id": "tables/"
     },
     {
+     "@id": "CHANGES.md"
+    },
+    {
      "@id": "CITATION.cff"
     },
     {
      "@id": "LICENSE-DATA.md"
+    },
+    {
+     "@id": "changes.tsv"
     },
     {
      "@id": "claim_store.sqlite"
@@ -141,6 +147,13 @@
    ]
   },
   {
+   "@id": "CHANGES.md",
+   "@type": "File",
+   "name": "CHANGES.md",
+   "encodingFormat": "text/markdown",
+   "contentSize": "4125"
+  },
+  {
    "@id": "CITATION.cff",
    "@type": "File",
    "name": "CITATION.cff",
@@ -155,32 +168,39 @@
    "contentSize": "1304"
   },
   {
+   "@id": "changes.tsv",
+   "@type": "File",
+   "name": "changes.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "7246"
+  },
+  {
    "@id": "claim_store.sqlite",
    "@type": "File",
    "name": "claim_store.sqlite",
    "encodingFormat": "application/vnd.sqlite3",
-   "contentSize": "12312576"
+   "contentSize": "12324864"
   },
   {
    "@id": "claims.jsonld",
    "@type": "File",
    "name": "claims.jsonld",
    "encodingFormat": "application/ld+json",
-   "contentSize": "976085"
+   "contentSize": "980632"
   },
   {
    "@id": "knowledge_graph.graphml",
    "@type": "File",
    "name": "knowledge_graph.graphml",
    "encodingFormat": "application/graphml+xml",
-   "contentSize": "1959208"
+   "contentSize": "1959169"
   },
   {
    "@id": "knowledge_graph.json",
    "@type": "File",
    "name": "knowledge_graph.json",
    "encodingFormat": "application/json",
-   "contentSize": "1421502"
+   "contentSize": "1421463"
   },
   {
    "@id": "tables/background.tsv",
@@ -194,21 +214,21 @@
    "@type": "File",
    "name": "build_info.tsv",
    "encodingFormat": "text/tab-separated-values",
-   "contentSize": "84"
+   "contentSize": "77"
   },
   {
    "@id": "tables/claim.tsv",
    "@type": "File",
    "name": "claim.tsv",
    "encodingFormat": "text/tab-separated-values",
-   "contentSize": "955656"
+   "contentSize": "961147"
   },
   {
    "@id": "tables/claim_dataset.tsv",
    "@type": "File",
    "name": "claim_dataset.tsv",
    "encodingFormat": "text/tab-separated-values",
-   "contentSize": "1304749"
+   "contentSize": "1305256"
   },
   {
    "@id": "tables/claim_relation.tsv",

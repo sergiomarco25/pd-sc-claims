@@ -1,5 +1,5 @@
 # Harmonisation: the common schema of every harmonised dataset and the rules that label cell classes from marker
-# genes (read by claimstore.harmonise; claims/COMMUNITY_PLAN.md step 2.1). A new field changes these, not code.
+# genes (read by oktopy.harmonise; claims/COMMUNITY_PLAN.md step 2.1). A new field changes these, not code.
 #
 # A loader (src/pdrep/build/<dataset>.py) returns an AnnData with raw integer counts in X (cells x genes, gene symbols
 # as var_names) and the `obs` columns below (values it cannot fill: NaN / "unknown"), plus AUTHOR_TO_CLASS mapping its
@@ -39,7 +39,7 @@ sorted_classes = ["DA neurons"]
 "Immune (other)" = ["MRC1", "F13A1", "CD163", "LYVE1", "MS4A1"]  # no PTPRC: microglia express it
 "Ependymal" = ["FOXJ1", "RSPH1", "DYNLRB2", "CCDC153", "CFAP126"]  # not DNAH9/CFAP43: also in MSNs
 
-# Two-step class call (claimstore.harmonise.classify): the lineage first (`pan_neuronal` against each non-neuronal
+# Two-step class call (oktopy.harmonise.classify): the lineage first (`pan_neuronal` against each non-neuronal
 # class), then the neuron subtype for neuron rows
 [labelling]
 neuron_subtypes = ["DA neurons", "MSNs", "Excitatory neurons", "Inhibitory neurons"]

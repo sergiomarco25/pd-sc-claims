@@ -1,0 +1,49 @@
+claim_id	change	old	new	statement
+adams2024-C16	effect	0.18	0.34	In microglia, homeostatic signatures decrease while aging and stage-1 (TREM2-independent) disease-associated microglia signatures increase along the pseudopathogenesis trajectory.
+barbareyes2025-C29	certainty	Very low	Low	A heat shock protein response (HSPR) module is upregulated in oligodendroglia of PD donors in spatial data.
+barbareyes2025-C29	effect	0.86	0.50	A heat shock protein response (HSPR) module is upregulated in oligodendroglia of PD donors in spatial data.
+barbareyes2025-C30	effect	0.21	0.38	A myelination module (MAG, MOBP, CNTN2) is downregulated in oligodendroglia of PD donors in spatial data.
+chia2025-C04	effect	-0.11	-0.18	Inhibitory neurons are more abundant in DLB and PDD, with SST and SV2C interneuron subclusters specifically enriched.
+clarence2025-C02	certainty	Moderate	Low	HSPA1A and related heat shock protein genes are up-regulated in PD mural cells, endothelial cells and OPCs.
+clarence2025-C02	effect	0.77	0.40	HSPA1A and related heat shock protein genes are up-regulated in PD mural cells, endothelial cells and OPCs.
+clarence2025-C12	certainty	Moderate	Low	PD GWAS genes prioritised by DE in myeloid cells and oligodendrocytes are predominantly up-regulated in PD.
+clarence2025-C24	verdict	Inconclusive	Supported	Microglial subtypes Adapt_IFI44L and Adapt_CCL3 decrease in early PD and stay suppressed.
+clarence2025-C24	certainty	Very low	Low	Microglial subtypes Adapt_IFI44L and Adapt_CCL3 decrease in early PD and stay suppressed.
+clarence2025-C24	effect	0.33	0.43	Microglial subtypes Adapt_IFI44L and Adapt_CCL3 decrease in early PD and stay suppressed.
+clarence2025-C25	certainty	Low	Very low	The stress-responsive Adapt_HSPA1A and proliferative Prolif_MKI67 microglia show a biphasic pattern, decreased in early PD but increased in mid-to-late stages.
+feleke2021-C11	certainty	Low	Very low	SNCA is upregulated in PD versus controls in excitatory neurons, inhibitory neurons, astrocytes and oligodendrocytes.
+kamath2022-C10	effect	0.54	0.43	A GPNMB-expressing microglia subpopulation is proportionally increased in PD/LBD SNpc.
+kamath2022-C11	certainty	Low	Very low	A reactive VIM_LHX2 astrocyte subtype is increased in PD/LBD SNpc.
+lee2023-C01	certainty	Very low	Low	AGTR1-positive dopaminergic neurons are reduced in PD substantia nigra.
+lee2023-C01	effect	0.65	0.29	AGTR1-positive dopaminergic neurons are reduced in PD substantia nigra.
+lee2023-C02	certainty	Very low	Low	AGTR1-negative dopaminergic neurons are not significantly reduced in PD.
+lee2023-C02	effect	-0.51	-0.29	AGTR1-negative dopaminergic neurons are not significantly reduced in PD.
+lee2026-C04	verdict	Inconclusive	Contradicted	Neurodegenerative disorders (including PD and DLBD) show elevated proportions of IN_LAMP5_RELN, IN_LAMP5_LHX6 and IN_ADARB2 inhibitory neuron subclasses in the DLPFC.
+lee2026-C08	effect	0.49	0.62	Disease-specific effects shared by AD, DLBD, Vas and PD implicate vasculature development pathways in VLMCs.
+ma2025-C10	certainty	High	Moderate	Dopaminergic neuron DEGs are specifically enriched for amino-acid metabolism pathways (tyrosine and beta-alanine metabolism) not seen in cortical glutamatergic neurons.
+ma2025-C13	certainty	Low	Very low	In substantia nigra activated microglia, CD14, CD163 and GLUL are increased in PD (but decreased in cingulate).
+ma2025-C29	certainty	Moderate	Low	In Visium spatial data, GFAP and GLUL are increased and MT3 and APOE are decreased in PD in both SNpc and surrounding tissue.
+martirosyan2024-C10	effect	0.21	0.14	NEAT1 and CA2 are upregulated in PD GABAergic Neurons3.
+martirosyan2024-C21	certainty	Low	Very low	Oligos1 (RBFOX1-high) is over-represented in PD.
+martirosyan2024-C26	verdict	Supported	Inconclusive	TH+ glial populations are also detectable and depleted in PD in the independent Kamath et al. SN snRNA-seq dataset.
+volpato2025-C06	effect	0.55	0.62	AGTR1+ DaN_3 shows the largest significant reduction in PD (Braak 5-6) ventral SNpc.
+volpato2025-C08	effect	0.27	0.32	Perineuronal satellite oligodendrocytes (psODC_2) are reduced in PD (Braak 5-6) ventral SNpc.
+volpato2025-C09	effect	0.55	0.62	AGTR1 transcripts (RNAscope) and AGTR1 protein coverage are reduced in PD SNpc.
+volpato2025-C14	effect	-0.23	-0.30	In PD, Astrocyte_1 is specifically enriched for response-to-cytokine genes among DEGs.
+volpato2025-C15	effect	0.05	0.10	In PD, ODC_0 DEGs are enriched for response to unfolded protein, cell activation and regulation of cell death (ODC_1 for stress response signalling).
+volpato2025-C17	certainty	Low	Very low	OPC-to-oligodendrocyte differentiation ordering is altered in PD: psODC_2 lies adjacent to OPCs in controls but ODC_1 does in PD.
+wang2024-C13	certainty	Moderate	Low	SSBP3 is commonly downregulated while PLCL1 and MTRNR2L1 are upregulated in PD across c9, c7_3 and c6_2 neurons.
+wang2024-C20	certainty	Moderate	Low	SNCA, DNAJC6 and CHCHD2 are downregulated in PD DA neuron subclusters (c7_3 or c9).
+zhu2024-C01	effect	-0.18	-0.40	Brain-resident T cells are increased in the PD prefrontal cortex compared with controls.
+zhu2024-C06	effect	0.75	0.45	PD astrocytes upregulate heavy-metal detoxification / metal ion response genes (MT1G, MT1F, MT3).
+zhu2024-C07	effect	-0.26	-0.19	PD astrocytes downregulate coagulation pathway genes (VAV3, LYN, UBASH3B).
+zhu2024-C11	certainty	Low	Very low	PD brain-resident T cells upregulate genes for homeostasis of cell number (IL7R, IL15, MALT1) and T cell differentiation (CAMK4, CD28, ZAP70).
+zhu2024-C11	effect	0.56	0.37	PD brain-resident T cells upregulate genes for homeostasis of cell number (IL7R, IL15, MALT1) and T cell differentiation (CAMK4, CD28, ZAP70).
+zhu2024-C13	verdict	Contradicted	Inconclusive	PD inhibitory neurons show repression of the unfolded protein response (HSPD1, HSP90AA1, HSPH1) and receptor-mediated endocytosis (PLCG2) genes, with HSP90AA1 and PLCG2 validated by RNAscope; chaperone repression is weaker than in excitatory neurons.
+zhu2024-C13	certainty	Very low	Low	PD inhibitory neurons show repression of the unfolded protein response (HSPD1, HSP90AA1, HSPH1) and receptor-mediated endocytosis (PLCG2) genes, with HSP90AA1 and PLCG2 validated by RNAscope; chaperone repression is weaker than in excitatory neurons.
+zhu2024-C13	effect	-0.52	-0.10	PD inhibitory neurons show repression of the unfolded protein response (HSPD1, HSP90AA1, HSPH1) and receptor-mediated endocytosis (PLCG2) genes, with HSP90AA1 and PLCG2 validated by RNAscope; chaperone repression is weaker than in excitatory neurons.
+zhu2024-C17	verdict	Inconclusive	Supported	PRKN, PINK1, GBA and PARK7 are downregulated in PD, mainly in excitatory neurons.
+zhu2024-C17	certainty	High	Very low	PRKN, PINK1, GBA and PARK7 are downregulated in PD, mainly in excitatory neurons.
+zhu2024-C17	effect	0.16	0.34	PRKN, PINK1, GBA and PARK7 are downregulated in PD, mainly in excitatory neurons.
+zhu2024-C19	certainty	Moderate	Very low	PD GWAS (UTMOST) genes with positive effect, including MAPT, TMEM163 and KAT8, are upregulated in PD oligodendrocytes.
+zhu2024-C20	certainty	Low	Very low	PD GWAS (UTMOST) genes with negative effect size in BA9, including LRRC37A2, BCL7C, RNF40, DCTPP1 and LRRC37A, are downregulated in PD excitatory neurons.

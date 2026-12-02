@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(workflow.basedir).parent / "src"))
-from pdrep import config as cfg  # noqa: E402  (standard library only)
+from pdrep import config as cfg  # noqa: E402  (standard library only; needs oktopy in Snakemake's Python: envs/workflow.yml)
 
 workdir: str(cfg.REPO)
 
@@ -36,7 +36,7 @@ B = f"{R}/biology"
 DS = cfg.DATASETS
 P = cfg.PIPELINE
 PY = f"{cfg.PYTHON} -I"                          # analysis environment
-PY3 = "python3 -I"                               # standard-library scripts
+PY3 = PY                                         # standard-library scripts: they import the oktopy engine too
 SIG_PAPERS = sorted(p.stem for p in (cfg.REPO / "scripts" / "signatures").glob("*.py") if not p.stem.startswith("_"))
 NOT_PAPERS = {"claims", "findings", "background", "questions"}
 PAPER_CLAIMS = sorted(str(p.relative_to(cfg.REPO)) for p in (cfg.REPO / "claims").glob("*.yaml")
@@ -115,8 +115,62 @@ rule de_cache:
     input: f"{R}/de_cache/{{ds}}/input/manifest.tsv"
     output: f"{R}/de_cache/{{ds}}/de_log.tsv"
     resources: mem_mb=48 * 1024, runtime=720, cpus_per_task=2
-    shell: "{PY} scripts/12b_de_cache.py {wildcards.ds}"   # src/claimstore/de_cache.R with [envs] r_env
+    shell: "{PY} scripts/12b_de_cache.py {wildcards.ds}"   # oktopy's de_cache.R with [envs] r_env
 
+
+
+# ---- robustness (phase 7a; not part of `all`: snakemake robustness) -------------------------------------------------
+# Shuffled-label calibration of the current tests per dataset, and power from the store. Writes only to
+# results/robustness/; no verdict, store or atlas output changes. Methods: oktopy's methods.toml (oktopy registry).
+
+CAL = f"{R}/robustness/calibration"
+
+rule calibrate:
+    input: f"{R}/de_cache/{{ds}}/de_log.tsv", "claims/signatures_all.tsv.gz"
+    output: touch(f"{CAL}/{{ds}}/done")
+    resources: mem_mb=16 * 1024, runtime=720, cpus_per_task=2  # pseudobulk only: peak about 2 GB in PD
+    shell:
+        "{PY} -m oktopy calibrate de {wildcards.ds} --perms 5 --max-fits 40"
+        " && {PY} -m oktopy calibrate sets {wildcards.ds} --max-sets 60"
+        " && {PY} -m oktopy calibrate scores {wildcards.ds} --perms 10 --max-fits 40 --max-sets 30"
+        " && {PY} -m oktopy calibrate scores {wildcards.ds} --small --perms 10 --max-fits 40 --max-sets 30"
+        " && {PY} -m oktopy calibrate composition {wildcards.ds} --perms 100"
+
+rule calibrate_state:  # the state-existence test on random genes (its null); reads nuclei, not pseudobulk
+    input: f"{H}/{{ds}}.h5ad", "claims/contexts.tsv"
+    output: f"{CAL}/{{ds}}/state_null.tsv"
+    resources: mem_mb=64 * 1024, runtime=360, cpus_per_task=4
+    shell: "{PY} -m oktopy calibrate state {wildcards.ds} --max-sets 40"
+
+rule calibration_summary:
+    input: expand(f"{CAL}/{{ds}}/done", ds=DS), expand(f"{CAL}/{{ds}}/state_null.tsv", ds=DS)
+    output: f"{R}/robustness/calibration_summary.tsv"
+    shell: "{PY} -m oktopy calibrate summary"
+
+rule power:
+    input: STORE
+    output: f"{R}/robustness/power_tests.tsv", f"{R}/robustness/inconclusive.tsv"
+    shell: "{PY} -m oktopy power"
+
+rule robustness:
+    input: rules.calibration_summary.output, rules.power.output
+
+# ---- method multiverse (phase 7b; not part of `all`: snakemake multiverse) ------------------------------------------
+# The registry's sensitivity methods beside each primary, each with its own shuffled-label check. Writes only to
+# results/multiverse/; no verdict, store or atlas output changes. Steps: oktopy.multiverse.
+
+MV = f"{R}/multiverse"
+
+rule multiverse_dataset:
+    input: f"{R}/de_cache/{{ds}}/de_log.tsv", "claims/contexts.tsv", "claims/signatures_all.tsv.gz"
+    output: touch(f"{MV}/{{ds}}/done")
+    resources: mem_mb=96 * 1024, runtime=1380, cpus_per_task=8  # DESeq2 runs in parallel on these cores
+    shell: "{PY} -m oktopy multiverse all {wildcards.ds}"
+
+rule multiverse:
+    input: expand(f"{MV}/{{ds}}/done", ds=DS)
+    output: f"{MV}/agreement_summary.tsv", f"{MV}/calibration_summary.tsv"
+    shell: "{PY} -m oktopy multiverse summary"
 
 # ---- claim tests ---------------------------------------------------------------------------------------------------
 
@@ -126,7 +180,7 @@ rule claim_tests:
         "claims/contexts.tsv", "claims/signatures_all.tsv.gz",
     output: f"{R}/tests/{{mode}}/{{ds}}.tsv"
     resources: mem_mb=mem_mb, runtime=720
-    shell: "{PY} scripts/13_run_tests.py {wildcards.mode} {wildcards.ds}"
+    shell: "{PY} scripts/13_run_tests.py {wildcards.mode} {wildcards.ds} nogwas"   # genetic claims: claim_tests_gwas
 
 rule claim_tests_gwas:
     input: f"{R}/gwas/sets/{{ds}}.gsa.out", "claims/contexts.tsv"

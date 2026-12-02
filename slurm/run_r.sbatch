@@ -11,7 +11,7 @@
 # Submit from the repository root: log paths above are relative to it.
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
-eval "$(python3 -I src/pdrep/config.py --env)"   # paths from config/project.toml
+eval "$("${PDREP_PYTHON:-python3}" -I src/pdrep/config.py --env)"   # paths from config/project.toml (a Python with oktopy)
 RENV=${RENV:-$PDREP_R_ENV}
 # node /tmp can be full ("cannot create 'R_TempDir'"): keep R temp files on lustre
 export TMPDIR=$PDREP_SCRATCH/tmp_$SLURM_JOB_ID

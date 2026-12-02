@@ -1,4 +1,4 @@
-"""Contrasts of the PD project: the engine's (claimstore.contrasts, defined in config/contrasts.toml) under PD names.
+"""Contrasts of the PD project: the engine's (oktopy.contrasts, defined in config/contrasts.toml) under PD names.
 
 LEWY is the `lewy_body` group of the config file; braak_value is the engine's stage (Braak Lewy-body stage, else the
 Unified LB stage, with pathology-free controls at 0). `braak` (the stage as a continuous covariate) is not a group
@@ -8,8 +8,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from claimstore import contrasts as _engine  # noqa: E402
-from claimstore.contrasts import CONTRASTS, GROUPS, SPEC_FILE, STAGE, unit_groups  # noqa: E402,F401
+from oktopy import contrasts as _engine  # noqa: E402
+from oktopy.contrasts import CONTRASTS, GROUPS, SPEC_FILE, STAGE, unit_groups  # noqa: E402,F401
 
 LEWY = GROUPS.get("lewy_body", set())
 

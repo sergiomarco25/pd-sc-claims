@@ -10,7 +10,7 @@
 # A column the dataset does not have matches nothing. `braak` (the stage as a continuous covariate, [stage] contrast)
 # is not a group contrast and is handled by the DE cache and the tests engine directly.
 
-# Lewy-body diagnoses (pdrep.contrasts.LEWY; any top-level list is a named group, claimstore.contrasts.GROUPS)
+# Lewy-body diagnoses (pdrep.contrasts.LEWY; any top-level list is a named group, oktopy.contrasts.GROUPS)
 lewy_body = ["PD", "PDD", "DLB", "LBD"]
 
 # The stage used by `lewy_stage = {min, max}` conditions and as the continuous stage covariate: the first of `columns`

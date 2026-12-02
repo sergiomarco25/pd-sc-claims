@@ -1,0 +1,1795 @@
+<title>oktopy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="oktopy: a framework that turns published single-cell claims into living, testable evidence. Slides with the video's content.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Red+Hat+Text:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+<style>
+/* Layout: a fixed 1920x1080 stage, letterboxed and scaled to the window; WebGL particles under HTML slides.
+   One deliberate dark look, the video's: night-navy ground, glowing particles, purple octopus. */
+:root {
+  color-scheme: dark;
+  --bg: #03050B; --bg2: #0A1426; --ink: #EEF2F8; --muted: #8C97AD; --faint: #3A4560;
+  --teal: #2EE6C9; --sky: #4FC3F7; --amber: #FFB547; --coral: #FF5C7A; --violet: #9D8CFF; --slate: #62708F;
+  --pale: #8FB8FF; --purple: #9B5CFF; --lilac: #D2B6FF; --gold: #FFC857; --pink: #FF7EB6;
+  --panel: rgba(11, 21, 40, .84); --edge: rgba(98, 112, 143, .55); --scrim: rgba(3, 5, 11, .72);
+  --display: "Red Hat Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --text: "Red Hat Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+html, body { height: 100%; margin: 0; background: var(--bg); color: var(--ink); overflow: hidden; }
+body { font-family: var(--text); -webkit-font-smoothing: antialiased; }
+#app { position: fixed; inset: 0; background: var(--bg); padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden;
+  background: var(--bg); cursor: pointer; user-select: none; -webkit-user-select: none; }
+#gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+#nogl { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, #0d1d38 0%, var(--bg2) 45%, var(--bg) 100%); }
+.slide { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.slide.on { visibility: visible; }
+.slide a, .slide button { pointer-events: auto; }
+.abs { position: absolute; }
+.center { left: 0; width: 1920px; text-align: center; }
+.shadow { text-shadow: 0 2px 22px rgba(3, 5, 11, .95), 0 0 3px rgba(3, 5, 11, .9); }
+.chapter { position: absolute; left: 48px; top: 40px; display: flex; align-items: center; gap: 14px;
+  font: 600 15px/1 var(--display); letter-spacing: .32em; text-transform: uppercase; color: var(--muted); }
+.chapter b { color: var(--teal); font-weight: 700; letter-spacing: .1em; }
+.chapter i { display: inline-block; width: 44px; height: 1.5px; background: var(--teal); opacity: .75; }
+.h1 { font: 700 54px/1.08 var(--display); letter-spacing: -.01em; text-wrap: balance; margin: 0; }
+.h2 { font: 700 40px/1.12 var(--display); text-wrap: balance; margin: 0; }
+.lede { font: 400 25px/1.42 var(--text); color: var(--muted); margin: 14px 0 0; text-wrap: pretty; }
+.big { font: 700 64px/1 var(--display); font-variant-numeric: tabular-nums; }
+.mid { font: 700 34px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.small { font: 400 22px/1.35 var(--text); color: var(--muted); }
+.tag { font: 600 18px/1 var(--display); letter-spacing: .3em; text-transform: uppercase; }
+.teal { color: var(--teal); } .amber { color: var(--amber); } .coral { color: var(--coral); } .sky { color: var(--sky); }
+.gold { color: var(--gold); } .lilac { color: var(--lilac); } .pink { color: var(--pink); } .muted { color: var(--muted); }
+.violet { color: var(--violet); }
+.scrim { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, var(--scrim), transparent); pointer-events: none; }
+.card { background: linear-gradient(180deg, rgba(17, 30, 56, .9), rgba(9, 16, 32, .9)); border: 1.5px solid var(--edge);
+  border-radius: 18px; box-shadow: 0 22px 60px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .06); }
+.caption { font: 500 28px/1.35 var(--text); color: var(--ink); }
+.hint { font: 500 17px/1 var(--text); color: var(--muted); letter-spacing: .02em; }
+.lab { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; }
+
+/* opening */
+#op-title { top: 770px; font: 900 132px/1 var(--display); color: var(--lilac); }
+/* need */
+#need-cloud { position: absolute; inset: 0; perspective: 1300px; perspective-origin: 50% 46%; }
+.paper { position: absolute; left: 810px; top: 455px; width: 300px; padding: 18px 20px 16px; transform-style: preserve-3d; }
+.paper .au { font: 700 21px/1.15 var(--display); }
+.paper .jn { font: 600 14px/1.2 var(--display); color: var(--teal); margin-top: 4px; }
+.paper .ti { font: 400 14px/1.35 var(--text); color: #B9C2D3; margin-top: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.paper .ch { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 99px; font: 600 13px/1 var(--display);
+  color: var(--teal); background: rgba(46, 230, 201, .12); border: 1px solid rgba(46, 230, 201, .4); }
+.stat { margin-bottom: 30px; }
+.glyph { display: flex; align-items: center; gap: 18px; padding: 20px 28px; }
+.glyph .ar { font: 900 54px/1 var(--display); }
+/* framework pieces */
+.piece { position: absolute; left: 0; top: 0; width: 440px; height: 262px; padding: 26px 28px 0; box-sizing: border-box;
+  transform-origin: 50% 50%; will-change: transform, opacity; }
+.piece .ph { display: flex; align-items: center; gap: 16px; }
+.piece .pt { font: 700 28px/1.1 var(--display); }
+.piece ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 9px; }
+.piece li { font: 400 19px/1.25 var(--text); color: #C8D0DE; display: flex; gap: 12px; align-items: baseline; }
+.piece li::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c); transform: translateY(-2px); }
+.piece .home { position: absolute; left: 0; right: 0; bottom: 0; padding: 11px 28px; border-top: 1px solid rgba(98, 112, 143, .35);
+  font: 600 14px/1.2 var(--display); letter-spacing: .04em; color: var(--c); background: rgba(3, 5, 11, .35); border-radius: 0 0 17px 17px; }
+.piece svg { flex: none; }
+/* claim card */
+.ccard { left: 1010px; top: 150px; width: 760px; padding: 34px 40px 22px; }
+.cf { margin-bottom: 18px; }
+.cf .k { font: 600 15px/1 var(--display); letter-spacing: .2em; color: var(--teal); }
+.cf .v { font: 500 28px/1.25 var(--display); margin-top: 8px; }
+.cf .v.first { font-weight: 700; font-size: 32px; }
+.cf .v.q { font: italic 400 22px/1.35 var(--text); color: #C8D0DE; }
+.quote { font: italic 400 46px/1.32 var(--text); color: var(--ink); }
+.quote span { opacity: 0; transition: none; }
+.pipe { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pipe span.c { padding: 9px 16px; border-radius: 12px; font: 600 18px/1 var(--display); background: rgba(11, 21, 40, .85); border: 1px solid var(--edge); }
+.pipe span.a { color: var(--teal); font: 700 22px/1 var(--display); }
+/* corpus */
+.flow { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.flow .c { padding: 12px 20px; border-radius: 14px; font: 600 20px/1.2 var(--display); background: rgba(9, 16, 32, .86); border: 1px solid var(--edge); }
+.flow .a { color: var(--sky); font: 700 24px/1 var(--display); }
+.counters { display: flex; justify-content: center; gap: 0; }
+.counters > div { width: 420px; text-align: center; }
+/* registry */
+#reg-table { left: 80px; top: 150px; width: 1760px; perspective: 1700px; perspective-origin: 50% 0%; }
+.rrow { position: relative; height: 62px; margin-bottom: 9px; border-radius: 16px; background: rgba(11, 21, 40, .88);
+  border: 1.5px solid rgba(58, 69, 96, .7); display: flex; align-items: center; transform-origin: 50% 50%; will-change: transform, opacity; }
+.rrow.hd { background: transparent; border-color: transparent; height: 40px; }
+.rrow .rt { position: absolute; left: 26px; font: 600 23px/1 var(--display); }
+.rrow .hdt { position: absolute; left: 26px; font: 700 17px/1 var(--display); letter-spacing: .14em; color: var(--muted); }
+.rrow .tier { position: absolute; display: flex; gap: 8px; align-items: center; }
+.rrow .tier.h { font: 700 17px/1 var(--display); letter-spacing: .14em; gap: 10px; }
+.rrow .tier.h i { width: 15px; height: 15px; border-radius: 50%; background: var(--c); display: inline-block; }
+.chip { padding: 8px 12px; border-radius: 11px; font: 600 17px/1 var(--display); border: 1.5px solid var(--c); white-space: nowrap; }
+.chip.impl { background: color-mix(in srgb, var(--c) 32%, transparent); }
+.chip.plan { background: transparent; color: #DCE2EC; }
+.chip.more { border: none; color: var(--muted); padding: 8px 4px; }
+.rrow.focus { border-color: var(--teal); box-shadow: 0 0 28px rgba(46, 230, 201, .25); }
+.rrow.focus .chip.primary { background: var(--teal); color: #0A0E1A; }
+#reg-sweep { position: absolute; left: 60px; width: 1800px; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  box-shadow: 0 0 24px var(--gold); opacity: 0; }
+/* rating */
+.chipr { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 26px; }
+.chipr i { width: 12px; height: 12px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 14px var(--amber); margin-top: 10px; flex: none; }
+.dots { display: flex; gap: 14px; justify-content: center; }
+.dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 14px var(--teal); }
+/* legends */
+.leg { display: grid; grid-template-columns: 22px 64px auto; align-items: center; row-gap: 8px; }
+.leg i { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 10px currentColor; }
+.leg b { font: 700 30px/1 var(--display); font-variant-numeric: tabular-nums; }
+.leg span { font: 400 21px/1 var(--text); color: var(--muted); }
+/* question */
+#q-panel { left: 1262px; top: 110px; width: 606px; height: 930px; border-radius: 26px; background: rgba(8, 12, 24, .62);
+  border: 2px solid rgba(155, 92, 255, .55); box-sizing: border-box; }
+.bub { position: absolute; width: 500px; padding: 18px 26px; box-sizing: border-box; border-radius: 22px; font: 500 24px/1.4 var(--text);
+  background: rgba(12, 18, 34, .92); border: 2.5px solid #9B5CFF; }
+.bub.a { border-color: var(--teal); }
+.qlab { font: 600 22px/1 var(--display); }
+/* drawing */
+.dlab { font: 600 17px/1.2 var(--display); }
+.legend-box { left: 600px; top: 845px; width: 720px; height: 214px; border-radius: 14px; background: rgba(9, 13, 24, .9);
+  border: 2px solid rgba(255, 126, 182, .6); box-sizing: border-box; padding: 16px 22px; }
+.legend-box .row { display: flex; gap: 12px; font: 400 15.5px/26px var(--text); color: #C8D0DE; transition: color .3s; }
+.legend-box .row b { color: var(--pink); width: 12px; font-family: var(--display); }
+.legend-box .row.hot { color: var(--ink); }
+/* outputs */
+.ochip { padding-left: 30px; border-left: 2.5px solid var(--teal); margin-bottom: 44px; }
+/* homes */
+.homes { left: 96px; top: 200px; width: 1728px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.home-card { padding: 22px 26px 20px; display: flex; flex-direction: column; gap: 9px; min-height: 330px; box-sizing: border-box; position: relative; }
+.home-card .hh { display: flex; align-items: center; gap: 14px; }
+.home-card .hn { font: 700 27px/1.1 var(--display); }
+.home-card .lbl { font: 700 13px/1 var(--display); letter-spacing: .2em; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+.home-card p { margin: 0; font: 400 17px/1.4 var(--text); color: #C8D0DE; }
+.home-card a { color: var(--c); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--c) 45%, transparent); font-weight: 600; }
+.home-card a:hover, .home-card a:focus-visible { border-bottom-color: var(--c); outline: none; }
+.home-card code, .ccode { font: 500 16px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink); background: rgba(98, 112, 143, .2); padding: 2px 6px; border-radius: 6px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+.pill { padding: 6px 12px; border-radius: 99px; font: 700 13px/1 var(--display); letter-spacing: .06em; border: 1.5px solid; }
+.pill.pub { color: var(--teal); border-color: rgba(46, 230, 201, .6); background: rgba(46, 230, 201, .1); }
+.pill.wip { color: var(--gold); border-color: rgba(255, 200, 87, .6); background: rgba(255, 200, 87, .08); }
+.pill.loc { color: var(--pale); border-color: rgba(143, 184, 255, .55); background: rgba(143, 184, 255, .08); }
+.pill.nxt { color: var(--muted); border-color: rgba(140, 151, 173, .5); border-style: dashed; }
+/* close */
+.close-links a { color: var(--muted); text-decoration: none; border-bottom: 1px solid rgba(140, 151, 173, .4); }
+.close-links a:hover, .close-links a:focus-visible { color: var(--ink); outline: none; }
+
+/* chrome: controls, notes, overview */
+#bar { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 4px;
+  padding: 6px; border-radius: 99px; background: rgba(9, 14, 28, .82); border: 1px solid rgba(98, 112, 143, .45); backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); transition: opacity .35s, transform .35s; z-index: 20; max-width: calc(100vw - 32px); }
+#bar.hide { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(10px); }
+#bar button { appearance: none; border: 0; background: transparent; color: var(--ink); height: 38px; min-width: 38px; padding: 0 12px; border-radius: 99px;
+  font: 600 14px/1 var(--display); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+#bar button:hover { background: rgba(98, 112, 143, .25); }
+#bar button:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+#bar button[aria-pressed="true"] { color: var(--teal); }
+#bar .pos { font: 600 14px/1 var(--display); color: var(--muted); padding: 0 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#bar .pos b { color: var(--ink); }
+#bar .sep { width: 1px; height: 22px; background: rgba(98, 112, 143, .45); margin: 0 4px; }
+#prog { position: fixed; left: 0; bottom: 0; height: 3px; width: 100%; background: rgba(46, 230, 201, .1); z-index: 19; }
+#prog i { display: block; height: 100%; width: 0; background: var(--teal); box-shadow: 0 0 12px var(--teal); transition: width .5s; }
+#notes { position: fixed; left: 50%; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(980px, calc(100vw - 32px));
+  max-height: 34vh; overflow: auto; padding: 18px 24px; border-radius: 16px; background: rgba(6, 10, 20, .92); border: 1px solid rgba(98, 112, 143, .5);
+  font: 400 17px/1.55 var(--text); color: #D6DCE7; z-index: 21; box-sizing: border-box; }
+#notes h3 { margin: 0 0 6px; font: 700 13px/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--teal); }
+#notes p { margin: 6px 0 0; }
+#overview { position: fixed; inset: 0; z-index: 30; background: rgba(3, 5, 11, .9); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); overflow: auto;
+  padding: calc(40px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); box-sizing: border-box; }
+#overview h2 { margin: 0 auto 22px; max-width: 1200px; font: 700 15px/1 var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+#ov-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+#ov-grid button { appearance: none; text-align: left; cursor: pointer; padding: 16px 18px; border-radius: 14px; background: rgba(13, 22, 42, .9); color: var(--ink);
+  border: 1px solid rgba(98, 112, 143, .5); display: grid; gap: 8px; min-width: 0; }
+#ov-grid button:hover, #ov-grid button:focus-visible { border-color: var(--teal); outline: none; }
+#ov-grid button.cur { border-color: var(--lilac); box-shadow: 0 0 0 1px var(--lilac); }
+#ov-grid .n { font: 700 13px/1 var(--display); letter-spacing: .16em; color: var(--teal); }
+#ov-grid .t { font: 700 20px/1.15 var(--display); }
+#ov-grid .s { font: 400 14px/1.4 var(--text); color: var(--muted); }
+#help { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); top: calc(16px + env(safe-area-inset-top, 0px)); z-index: 22; width: min(330px, calc(100vw - 32px));
+  padding: 16px 20px; border-radius: 14px; background: rgba(6, 10, 20, .94); border: 1px solid rgba(98, 112, 143, .5); font: 400 14px/1.9 var(--text); color: #C8D0DE; box-sizing: border-box; }
+#help kbd { font: 600 12px/1 var(--display); padding: 3px 7px; border-radius: 6px; border: 1px solid rgba(98, 112, 143, .7); color: var(--ink); margin-right: 6px; }
+@media (max-width: 640px) { #bar .lbl { display: none; } #bar button { padding: 0 9px; } }
+@media (prefers-reduced-motion: reduce) { #prog i, #bar { transition: none; } }
+</style>
+
+<div id="app">
+<div id="stage" role="region" aria-roledescription="slide deck" aria-label="oktopy slides">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="nogl" hidden></div>
+
+<!-- 0 opening -->
+<section class="slide" data-id="start" data-title="oktopy" data-sub="Published claims, living evidence">
+  <div class="scrim" style="left:330px;top:700px;width:1260px;height:420px"></div>
+  <div id="op-title" class="abs center shadow" data-in="0" data-d="4.6" data-fx="none">oktopy</div>
+  <div class="abs center shadow" style="top:912px;font:300 38px/1 var(--display)" data-in="0" data-d="5.4">published claims &nbsp;&rarr;&nbsp; living, testable evidence</div>
+  <div class="abs center tag teal shadow" style="top:978px;font-size:20px;letter-spacing:.32em" data-in="0" data-d="6.1">A framework &middot; applied to Parkinson's and Alzheimer's disease</div>
+  <div class="abs hint" style="right:48px;top:44px" data-in="0" data-d="7.2" data-fx="none">&rarr; or space: next &nbsp;&middot;&nbsp; N: notes &nbsp;&middot;&nbsp; O: overview &nbsp;&middot;&nbsp; F: full screen</div>
+</section>
+
+<!-- 1 need -->
+<section class="slide" data-id="need" data-title="The need" data-sub="Many papers, few donors, one pipeline each">
+  <div id="need-cloud"></div>
+  <div class="scrim" style="left:-160px;top:-60px;width:1150px;height:520px"></div>
+  <div class="abs" style="left:96px;top:118px;width:780px" data-in="0" data-d=".2">
+    <h1 class="h1 shadow">Every paper reports its own conclusions.</h1>
+    <p class="lede shadow">Dozens of groups profile brain tissue one nucleus at a time, each with its own pipeline.</p>
+  </div>
+  <div class="scrim" style="left:1180px;top:470px;width:900px;height:640px" data-in="1"></div>
+  <div class="abs" style="left:1330px;top:600px;width:520px">
+    <div class="stat" data-in="1" data-d="0" data-fx="left"><div class="big teal shadow" id="need-s1">23</div><div class="small shadow">donors in the median dataset</div></div>
+    <div class="stat" data-in="1" data-d=".5" data-fx="left"><div class="big teal shadow" id="need-s2">20 of 23</div><div class="small shadow">datasets cover one or two brain regions</div></div>
+    <div class="stat" data-in="1" data-d="1" data-fx="left"><div class="big teal shadow" id="need-s3">23</div><div class="small shadow">datasets, each analysed with its own pipeline</div></div>
+  </div>
+  <div class="abs" style="left:430px;top:360px;width:1060px;display:flex;justify-content:space-between;align-items:center" data-in="2" data-fx="scale">
+    <div class="card glyph"><span class="ar teal">&#9650;</span><div><div class="mid">Study A</div><div class="small">gene X increased in disease</div></div></div>
+    <div class="amber" style="font:700 150px/1 var(--display);text-shadow:0 0 40px rgba(255,181,71,.6)">?</div>
+    <div class="card glyph"><span class="ar coral">&#9660;</span><div><div class="mid">Study B</div><div class="small">gene X decreased in disease</div></div></div>
+  </div>
+  <div class="abs center shadow" style="top:620px;font:500 40px/1.2 var(--display)" data-in="2" data-d=".8">the disease, or one cohort?</div>
+</section>
+
+<!-- 2 donors -->
+<section class="slide" data-id="donors" data-title="Donors, not nuclei" data-sub="The unit of evidence is the donor">
+  <div class="abs" style="left:96px;top:118px;width:760px">
+    <h1 class="h1 shadow" data-in="0" data-out="1">There is a statistical trap.</h1>
+    <h1 class="h1 shadow abs" style="top:0" data-in="1" data-out="2">Nuclei from one person are not independent.</h1>
+    <h1 class="h1 shadow abs" style="top:0" data-in="2">The unit of evidence is always the donor.</h1>
+  </div>
+  <div class="abs" style="left:96px;top:900px" data-in="0" data-out="2"><div class="big shadow" id="don-n">89,996 nuclei</div><div class="small shadow">substantia nigra &middot; wang2024</div></div>
+  <div class="abs" style="left:740px;top:900px" data-in="1" data-out="2"><div class="big amber shadow">32 donors</div><div class="small shadow">each colour is one person</div></div>
+  <div class="abs" style="right:96px;top:916px;text-align:right" data-in="1" data-d=".8" data-out="2"><div class="mid shadow" id="don-one">one person: 2,574 nuclei</div><div class="small shadow">not independent observations</div></div>
+  <div class="scrim" style="left:500px;top:760px;width:920px;height:360px" data-in="2" data-d="1.2"></div>
+  <div class="abs center" style="top:828px" data-in="2" data-d="1.4">
+    <div class="shadow" style="font:700 84px/1 var(--display)">n = 32 donors</div>
+    <div class="shadow" style="font:300 34px/1.3 var(--display);color:var(--muted);margin-top:8px" id="don-not">not 89,996 nuclei</div>
+    <div style="display:flex;gap:40px;justify-content:center;margin-top:14px" class="small"><span><span class="coral">&#9679;</span> Parkinson's disease</span><span><span class="sky">&#9679;</span> control</span></div>
+  </div>
+</section>
+
+<!-- 3 framework -->
+<section class="slide" data-id="framework" data-title="The framework" data-sub="Four pieces around one engine">
+  <div class="abs center shadow" style="top:76px" data-in="0" data-d=".3"><div class="h2">oktopy connects four pieces</div></div>
+  <div id="fw-cards"></div>
+  <div class="abs center shadow caption" style="top:986px" data-in="1" data-out="2">A claim database: every published conclusion becomes a structured, testable record.</div>
+  <div class="abs center shadow caption" style="top:986px" data-in="2" data-out="3">A data corpus: public datasets, harmonised, with donors as the unit.</div>
+  <div class="abs center shadow caption" style="top:986px" data-in="3" data-out="4">A method registry: every test chosen from community best practice, updated as it changes.</div>
+  <div class="abs center shadow caption" style="top:986px" data-in="4">An AI agent reads, tests and answers through all three.</div>
+</section>
+
+<!-- 4 claims -->
+<section class="slide" data-id="claims" data-title="Claim database" data-sub="Every conclusion as a testable record">
+  <div class="scrim" style="left:-120px;top:120px;width:1180px;height:640px"></div>
+  <div class="abs tag teal shadow" style="left:150px;top:220px;font-size:20px" data-in="0" data-d=".2">Ma et al. 2025, Results</div>
+  <div class="abs quote shadow" id="cl-quote" style="left:150px;top:262px;width:800px"></div>
+  <div class="abs" style="left:150px;top:640px;width:820px" data-in="1" data-d="2.4">
+    <div class="small shadow" style="margin-bottom:14px">extracted by AI agents, checked against one schema</div>
+    <div class="pipe"><span class="c">paper, full text</span><span class="a">&rarr;</span><span class="c">AI agents</span><span class="a">&rarr;</span><span class="c">schema check</span><span class="a">&rarr;</span><span class="c teal">claim record</span></div>
+  </div>
+  <div class="abs card ccard" id="cl-card" data-in="1" data-fx="right"></div>
+  <div class="abs" style="left:96px;top:922px" data-in="2" data-d=".6"><div class="shadow" style="font:700 46px/1 var(--display)">581 claims &middot; 26 papers &middot; 2 fields</div><div class="small shadow" style="margin-top:10px">Parkinson's disease 377 &middot; Alzheimer's disease 204</div></div>
+</section>
+
+<!-- 5 corpus -->
+<section class="slide" data-id="corpus" data-title="Data corpus" data-sub="One loader per dataset, one schema">
+  <div class="abs center shadow" style="top:62px" data-in="0"><div class="h2">The Parkinson's disease corpus</div><div class="small" style="margin-top:8px" data-in="0" data-out="1">each dataset arrives with its own labels and pipeline</div></div>
+  <div id="co-labels"></div>
+  <div class="abs center" style="top:868px" data-in="1" data-out="2">
+    <div class="flow"><span class="c">raw counts + donor metadata</span><span class="a">&rarr;</span><span class="c">one loader per dataset</span><span class="a">&rarr;</span><span class="c">schema check</span><span class="a">&rarr;</span><span class="c sky">the same cell classes, checked with marker genes</span></div>
+  </div>
+  <div class="abs center shadow small" style="top:820px;color:var(--ink);font-size:26px" data-in="2">nuclei summed into one profile per donor, region and cell type: the unit every test uses</div>
+  <div class="abs center counters" style="top:886px">
+    <div data-in="2" data-d=".2"><div class="big teal shadow" id="co-c0">18</div><div class="small shadow">public datasets</div></div>
+    <div data-in="2" data-d=".6"><div class="big teal shadow" id="co-c1">905</div><div class="small shadow">donors</div></div>
+    <div data-in="2" data-d="1"><div class="big teal shadow" id="co-c2">15</div><div class="small shadow">brain regions</div></div>
+    <div data-in="2" data-d="1.4"><div class="big teal shadow" id="co-c3">10.3</div><div class="small shadow">million nuclei</div></div>
+  </div>
+</section>
+
+<!-- 6 registry -->
+<section class="slide" data-id="registry" data-title="Method registry" data-sub="Best practice, calibrated, versioned">
+  <div class="abs center gold shadow" id="reg-top" style="top:88px;font:600 24px/1 var(--display)">ranked by: single-cell best practices &nbsp;&middot;&nbsp; independent benchmarks &nbsp;&middot;&nbsp; calibration</div>
+  <div class="abs" id="reg-table"></div>
+  <div id="reg-sweep"></div>
+  <div class="abs muted" id="reg-foot" style="right:80px;top:1010px;font:500 19px/1 var(--display)"></div>
+  <div class="abs center shadow" style="top:70px" data-in="2" data-out="4"><div class="h2">Every test is tested</div><div class="small" style="margin-top:10px;font-size:25px">case and control labels shuffled: every alarm is a false alarm</div></div>
+  <div class="lab shadow" id="reg-share" style="font:700 46px/1 var(--display)"></div>
+  <div class="lab small shadow" id="reg-exp">expected with no real difference (5%)</div>
+  <div class="abs center shadow" id="reg-method" style="top:960px;font:500 30px/1 var(--display)"></div>
+  <div class="abs" style="left:560px;top:880px;width:800px;height:170px;border-radius:24px;background:radial-gradient(closest-side,rgba(3,5,11,.8),transparent)" data-in="4" data-d=".5"></div>
+  <div class="abs center" style="top:920px" data-in="4" data-d=".6">
+    <div class="gold shadow" style="font:700 40px/1 var(--display)" id="reg-ver">registry 0.2.0 &rarr; 0.3.0</div>
+    <div class="shadow" style="font:400 27px/1 var(--text);margin-top:16px" data-in="4" data-d="1.6">re-test every claim &middot; diff the verdicts &middot; explain each change</div>
+  </div>
+</section>
+
+<!-- 7 retest -->
+<section class="slide" data-id="retest" data-title="Re-test everywhere" data-sub="Own data first, then every other dataset">
+  <div class="abs" style="left:96px;top:110px;width:760px">
+    <h1 class="h1 shadow" data-in="0" data-out="1">First, in its own data.</h1>
+    <h1 class="h1 shadow abs" style="top:0" data-in="1">Then in every other dataset that can test it.</h1>
+  </div>
+  <div class="abs" style="right:96px;top:96px;text-align:right" data-in="1"><div class="shadow" style="font:700 76px/1 var(--display);font-variant-numeric:tabular-nums" id="rt-count">2,722</div><div class="small shadow">tests of published Parkinson's claims</div></div>
+  <div class="abs center" style="top:950px" data-in="2">
+    <div style="display:flex;gap:56px;justify-content:center" id="rt-legend"></div>
+  </div>
+</section>
+
+<!-- 8 rating -->
+<section class="slide" data-id="rating" data-title="Rate the evidence" data-sub="Pooled estimate, verdict and certainty">
+  <div class="abs center shadow" style="top:62px" data-in="0"><div class="h2" style="font-size:40px">SPP1 &middot; CSTB &middot; CTSD &uarr; in activated microglia</div><div class="small" style="margin-top:10px" id="ra-sub"></div></div>
+  <div id="ra-labels"></div>
+  <div class="abs" style="left:1340px;top:270px;width:440px;text-align:center" data-in="1" data-d="1.2" data-fx="scale">
+    <div class="teal shadow" style="font:900 46px/1 var(--display);letter-spacing:.18em">SUPPORTED</div>
+    <div class="shadow" style="font:600 22px/1 var(--display);letter-spacing:.3em;margin:16px 0 18px" id="ra-cert">HIGH CERTAINTY</div>
+    <div class="dots" id="ra-dots"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="abs" style="left:1370px;top:500px;width:470px">
+    <div class="small shadow" style="margin-bottom:22px;letter-spacing:.2em;text-transform:uppercase;font:600 16px/1 var(--display)" data-in="2">certainty drops when</div>
+    <div class="chipr" data-in="2" data-d=".3" data-fx="left"><i></i><div><div class="amber" style="font:700 30px/1 var(--display)">Inconsistency</div><div class="small">datasets disagree</div></div></div>
+    <div class="chipr" data-in="2" data-d="1.3" data-fx="left"><i></i><div><div class="amber" style="font:700 30px/1 var(--display)">Indirectness</div><div class="small">other regions or cells</div></div></div>
+    <div class="chipr" data-in="2" data-d="2.3" data-fx="left"><i></i><div><div class="amber" style="font:700 30px/1 var(--display)">Imprecision</div><div class="small">too few donors</div></div></div>
+    <div class="chipr" data-in="2" data-d="3.3" data-fx="left"><i></i><div><div class="amber" style="font:700 30px/1 var(--display)">Dependence</div><div class="small">evidence from the source cohort</div></div></div>
+  </div>
+</section>
+
+<!-- 9 results -->
+<section class="slide" data-id="results" data-title="Two applications" data-sub="Parkinson's and Alzheimer's disease">
+  <div class="abs center shadow teal" style="top:70px;font:500 34px/1 var(--display);letter-spacing:.04em" data-in="0">one framework &middot; two applications</div>
+  <div class="abs" style="left:96px;top:300px" data-in="0" data-d=".4" data-fx="left"><div class="tag muted" style="margin-bottom:18px">Parkinson's disease</div><div class="leg" id="leg-pd"></div></div>
+  <div class="abs" style="left:1560px;top:300px" data-in="1" data-d=".4" data-fx="right"><div class="tag muted" style="margin-bottom:18px">Alzheimer's disease</div><div class="leg" id="leg-ad"></div></div>
+  <div class="lab center-lab" id="res-pd" style="text-align:center"></div>
+  <div class="lab center-lab" id="res-ad" style="text-align:center"></div>
+  <div class="abs center shadow small" style="top:880px;font-size:22px" data-in="1" data-d="1">Alzheimer's disease: set up with configuration and 697 lines of field-specific code</div>
+  <div class="abs" style="right:110px;top:950px;text-align:right" data-in="2"><div class="shadow" style="font:700 44px/1 var(--display)">untested &ne; false</div><div class="small shadow" style="margin-top:8px">it shows where new data are needed</div></div>
+</section>
+
+<!-- 10 living -->
+<section class="slide" data-id="living" data-title="Living evidence" data-sub="New data, re-tested verdicts">
+  <div class="abs center shadow caption" style="top:986px" data-in="0" data-d=".8" data-out="1">Every test is code and every dataset harmonised, so the evidence stays alive.</div>
+  <div class="abs" style="right:96px;top:96px;text-align:right" data-in="0"><div class="shadow" style="font:700 54px/1 var(--display)" id="lv-n">2 datasets</div><div class="small shadow">Alzheimer's disease corpus, 204 claims</div></div>
+  <div id="lv-labels"></div>
+  <div class="abs" style="left:110px;top:710px">
+    <div data-in="1" data-d="2" data-out="2" data-fx="left" style="margin-bottom:22px"><span class="shadow" style="font:700 56px/1 var(--display)">26</span> <span class="small shadow" style="margin-left:18px">claims changed verdict</span></div>
+    <div data-in="1" data-d="3" data-out="2" data-fx="left" style="margin-bottom:22px"><span class="amber shadow" style="font:700 56px/1 var(--display)">13 &rarr; 6</span> <span class="small shadow" style="margin-left:18px">supported &rarr; inconclusive, and back</span></div>
+    <div data-in="1" data-d="4" data-out="2" data-fx="left"><span class="teal shadow" style="font:700 56px/1 var(--display)">18</span> <span class="small shadow" style="margin-left:18px">reached high certainty for the first time</span></div>
+  </div>
+  <div class="lab lilac shadow" id="lv-q" style="font:700 30px/1 var(--display)">a new question</div>
+  <div class="abs center shadow" style="top:990px;font:500 30px/1 var(--display)" data-in="2" data-d=".4">tested in every dataset, at once</div>
+</section>
+
+<!-- 11 question -->
+<section class="slide" data-id="question" data-title="Ask a question" data-sub="The agent answers, or runs a new analysis">
+  <div class="abs" style="left:56px;top:96px;width:900px"><h1 class="h2 shadow" data-in="0">Ask a question, in plain language.</h1></div>
+  <div class="abs" id="q-panel" data-in="0" data-fx="none"></div>
+  <div class="abs tag lilac" style="left:1290px;top:142px;font-size:19px" data-in="0">Ask oktopy</div>
+  <div id="q-cards"></div>
+  <div class="bub" style="left:1350px;top:190px" data-in="1" data-d="0">Is SPP1 higher in microglia in Parkinson's disease?</div>
+  <div class="bub a" style="left:1280px;top:330px" data-in="1" data-d="5.5">Yes: supported, high certainty. SPP1, CSTB and CTSD rise in 16 datasets (claim ma2025-C11, with its tests).</div>
+  <div class="bub" style="left:1350px;top:540px" data-in="2" data-d="0">Do these genes rise with disease stage, in every dataset?</div>
+  <div class="bub a" style="left:1280px;top:680px" data-in="2" data-d="11.5">New analysis done: here is the verdict and its certainty, with every dataset's test. Saved for the next person who asks.</div>
+  <div class="lab qlab teal shadow" id="q-l1">ma2025-C11 &middot; supported &middot; high certainty</div>
+  <div class="lab qlab coral shadow" id="q-l2">no claim answers this yet</div>
+  <div class="lab qlab gold shadow" id="q-l3">donor score ~ stage &middot; calibrated</div>
+  <div class="lab qlab sky shadow" id="q-l4">all 23 datasets</div>
+  <div class="lab qlab lilac shadow" id="q-l5">new finding stored &middot; rated like a claim</div>
+  <div class="abs muted" style="left:1545px;top:990px;font:600 24px/1 var(--display)" data-in="0">you</div>
+</section>
+
+<!-- 12 drawing -->
+<section class="slide" data-id="picture" data-title="The whole picture" data-sub="What happens when you ask a question">
+  <div class="abs" style="left:70px;top:40px;display:flex;align-items:baseline;gap:20px" data-in="0">
+    <span class="lilac" style="font:900 50px/1 var(--display)">oktopy</span>
+    <span style="font:300 24px/1 var(--display)">the pieces, how they interact, and what happens when you ask a question</span>
+  </div>
+  <div class="abs center muted" style="top:110px;font:500 18px/1 var(--display)" data-in="0">open outputs: &nbsp;claim store &middot; knowledge graph &middot; atlas &middot; releases &middot; MCP server</div>
+  <div id="dr-cards"></div>
+  <div data-in="0" data-d=".4">
+    <div class="lab dlab teal" style="transform:translate(330px,128px) translate(-50%,-50%)">papers (PD 18, AD 8) &rarr; AI extraction, schema check</div>
+    <div class="lab dlab sky" style="transform:translate(330px,952px) translate(-50%,-50%)">public datasets (PD 18, AD 5) &rarr; loaders, harmonise</div>
+    <div class="lab dlab gold" style="transform:translate(1590px,128px) translate(-50%,-50%)">single-cell best practices + benchmarks</div>
+    <div class="lab dlab teal" style="transform:translate(720px,400px) translate(-50%,-50%)">claims &#8644; tests, verdicts</div>
+    <div class="lab dlab sky" style="transform:translate(720px,690px) translate(-50%,-50%)">donor-level profiles</div>
+    <div class="lab dlab gold" style="transform:translate(1200px,400px) translate(-50%,-50%)">calibrated methods</div>
+    <div class="lab dlab pink" style="transform:translate(1200px,690px) translate(-50%,-50%)">new analyses, answers</div>
+    <div class="lab lilac" style="transform:translate(960px,800px) translate(-50%,-50%);font:600 19px/1 var(--display)">engine: re-test everywhere &middot; pool &middot; rate (verdict + certainty)</div>
+    <div class="lab" style="transform:translate(1636px,1012px) translate(0,-50%);font:700 22px/1 var(--display)">you</div>
+  </div>
+  <svg class="abs" id="dr-svg" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="abs legend-box" data-in="0" data-d=".6" id="dr-legend"></div>
+</section>
+
+<!-- 13 outputs -->
+<section class="slide" data-id="outputs" data-title="Open outputs" data-sub="Store, graph, atlas, server">
+  <div class="abs" style="left:96px;top:96px"><h1 class="h2 shadow" data-in="0">Everything is open.</h1></div>
+  <div class="abs" style="left:1330px;top:250px;width:540px">
+    <div class="ochip" data-in="0" data-d=".8" data-fx="left"><div class="mid shadow" style="font-size:40px">Claim store</div><div class="small shadow">every claim, test and rating</div></div>
+    <div class="ochip" data-in="0" data-d="1.8" data-fx="left"><div class="mid shadow" style="font-size:40px">Knowledge graph</div><div class="small shadow">claims, genes, cells, regions, datasets</div></div>
+    <div class="ochip" data-in="0" data-d="2.8" data-fx="left"><div class="mid shadow" style="font-size:40px">Atlas</div><div class="small shadow">browse, search and compare</div></div>
+    <div class="ochip" data-in="0" data-d="3.8" data-fx="left"><div class="mid shadow" style="font-size:40px">MCP server</div><div class="small shadow">AI assistants answer with cited evidence</div></div>
+  </div>
+  <div class="abs small" style="left:110px;top:946px" data-in="0" data-d="1.5">public release: CC BY 4.0 data, Apache-2.0 code</div>
+  <div class="abs small" style="left:110px;top:996px;display:flex;gap:30px" data-in="0" data-d="1.5" id="kg-legend"></div>
+</section>
+
+<!-- 14 homes -->
+<section class="slide" data-id="homes" data-title="Where each piece lives" data-sub="GitHub, Pages, archives, Zenodo">
+  <div class="abs" style="left:300px;top:92px" data-in="0">
+    <h1 class="h1 shadow">Where each piece lives</h1>
+    <p class="lede shadow" style="margin-top:8px">The form each building block takes, and where to find it. Status on 21 November 2026.</p>
+  </div>
+  <div class="abs homes" id="homes"></div>
+</section>
+
+<!-- 15 close -->
+<section class="slide" data-id="end" data-title="oktopy" data-sub="Every claim. Every dataset. Donor by donor.">
+  <div class="abs lilac shadow" style="left:1010px;top:228px;font:900 110px/1 var(--display);letter-spacing:4px" data-in="0" data-d=".3">oktopy</div>
+  <div class="abs" style="left:1010px;top:384px">
+    <div class="shadow" style="font:700 54px/70px var(--display)" data-in="0" data-d=".9" data-fx="left">Every claim.</div>
+    <div class="shadow" style="font:700 54px/70px var(--display)" data-in="0" data-d="1.5" data-fx="left">Every dataset.</div>
+    <div class="shadow teal" style="font:700 54px/70px var(--display)" data-in="0" data-d="2.1" data-fx="left">Donor by donor.</div>
+  </div>
+  <div class="abs shadow" style="left:1010px;top:660px;font:400 30px/1.4 var(--text);color:#D4DAE5;width:820px" data-in="0" data-d="2.9">A living record of what single-cell studies agree on, ready for the next field.</div>
+  <div class="abs close-links" style="left:1010px;top:820px;font:500 24px/1.75 var(--display);color:var(--muted)" data-in="0" data-d="3.6">
+    <div>Parkinson's disease &nbsp;&nbsp;<a href="https://github.com/sergiomarco25/pd-sc-claims" target="_blank" rel="noopener">github.com/sergiomarco25/pd-sc-claims</a></div>
+    <div>Alzheimer's disease &nbsp;&nbsp;&nbsp;<a href="https://github.com/sergiomarco25/ad-sc-claims" target="_blank" rel="noopener">github.com/sergiomarco25/ad-sc-claims</a></div>
+  </div>
+</section>
+
+<div class="chapter" id="chapter" aria-live="polite"></div>
+</div>
+</div>
+
+<div id="prog" aria-hidden="true"><i></i></div>
+<nav id="bar" aria-label="Slide controls">
+  <button id="b-prev" type="button" aria-label="Previous">&larr;</button>
+  <span class="pos" id="b-pos"><b>1</b> / 16</span>
+  <button id="b-next" type="button" aria-label="Next">&rarr;</button>
+  <span class="sep"></span>
+  <button id="b-notes" type="button" aria-pressed="false" aria-label="Speaker notes">N <span class="lbl">Notes</span></button>
+  <button id="b-ov" type="button" aria-label="All slides">O <span class="lbl">Slides</span></button>
+  <button id="b-fs" type="button" aria-label="Full screen">F <span class="lbl">Full screen</span></button>
+  <button id="b-help" type="button" aria-pressed="false" aria-label="Keyboard shortcuts">?</button>
+</nav>
+<div id="notes" hidden></div>
+<div id="overview" hidden><h2>All slides</h2><div id="ov-grid"></div></div>
+<div id="help" hidden>
+  <div><kbd>&rarr;</kbd><kbd>Space</kbd> next step or slide</div>
+  <div><kbd>&larr;</kbd><kbd>Shift+Space</kbd> back</div>
+  <div><kbd>Home</kbd><kbd>End</kbd> first, last slide</div>
+  <div><kbd>R</kbd> replay this slide</div>
+  <div><kbd>N</kbd> speaker notes &nbsp;<kbd>O</kbd> all slides</div>
+  <div><kbd>F</kbd> full screen &nbsp;<kbd>B</kbd> hide controls</div>
+  <div>Click or tap the slide to advance.</div>
+</div>
+
+<script>
+"use strict";
+const DATA = /*__DATA__*/null;
+
+// ================================================================= small helpers
+const W = 1920, H = 1080, PI = Math.PI;
+const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const lerp = (a, b, u) => a + (b - a) * u;
+const smooth = u => u * u * (3 - 2 * u);
+const ease = (t, a, b) => { const u = clamp01((t - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const easeOut = (t, a, b) => { const u = clamp01((t - a) / (b - a)); return 1 - Math.pow(1 - u, 3); };
+const fade = (t, a, b, c, d) => Math.min(ease(t, a, b), 1 - ease(t, c, d));
+const hex = s => [parseInt(s.slice(1, 3), 16) / 255, parseInt(s.slice(3, 5), 16) / 255, parseInt(s.slice(5, 7), 16) / 255];
+const mix3 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const $ = id => document.getElementById(id);
+const REDUCED = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function hsv(h, s, v) {
+  h = ((h % 1) + 1) % 1; const i = Math.floor(h * 6) % 6, f = h * 6 - Math.floor(h * 6);
+  const p = v * (1 - s), q = v * (1 - s * f), t = v * (1 - s * (1 - f));
+  return [[v, t, p], [q, v, p], [p, v, t], [p, q, v], [t, p, v], [v, p, q]][i];
+}
+function rng(seed) {
+  let a = (seed * 2654435761) >>> 0 || 1;
+  const u = () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const n = () => { let x = 0; while (x === 0) x = u(); return Math.sqrt(-2 * Math.log(x)) * Math.cos(2 * PI * u()); };
+  return { u, n };
+}
+function unb64(s, Type) {
+  const bin = atob(s), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return new Type(u8.buffer);
+}
+
+const C = {
+  ink: hex("#EEF2F8"), muted: hex("#8C97AD"), faint: hex("#3A4560"), teal: hex("#2EE6C9"), sky: hex("#4FC3F7"),
+  amber: hex("#FFB547"), coral: hex("#FF5C7A"), violet: hex("#9D8CFF"), lime: hex("#7CF29A"), orange: hex("#FF8A5B"),
+  pink: hex("#F58FC6"), slate: hex("#62708F"), pale: hex("#8FB8FF"), purple: hex("#9B5CFF"), lilac: hex("#D2B6FF"),
+  deep: hex("#6A2BE0"), sucker: hex("#FFD3F6"), gold: hex("#FFC857"), agent: hex("#FF7EB6"), dust: hex("#9FB6E0"),
+};
+const CLASS_COL = {
+  "Oligodendrocytes": C.sky, "Astrocytes": C.amber, "Microglia": C.coral, "OPCs": C.violet, "Excitatory neurons": C.lime,
+  "Neurons (other)": C.teal, "Endothelial": C.orange, "Pericytes": C.pink, "Inhibitory neurons": hex("#4DD0E1"),
+  "DA neurons": hex("#FFE082"), "MSNs": hex("#AED581"), "Ependymal": hex("#B0BEC5"), "Immune (other)": hex("#EF9A9A"),
+  "T cells": hex("#F48FB1"), "Fibroblasts": hex("#BCAAA4"), "SMC": hex("#CE93D8"),
+};
+const VERDICT_COL = { "Supported": C.teal, "Partly supported": hex("#8FF0DC"), "Supported (no effect)": hex("#7DD3C0"),
+  "Inconclusive": C.amber, "No effect": C.violet, "Contradicted": C.coral, "Untested": C.slate };
+const VERDICT_ORDER = ["Supported", "Partly supported", "Supported (no effect)", "Inconclusive", "No effect", "Contradicted", "Untested"];
+const OUTCOME_COL = [C.slate, C.coral, C.slate, C.pale, C.teal];   // 1 contradicted, 2 not reproduced, 3 direction only, 4 reproduced
+const css = c => `rgb(${Math.round(c[0] * 255)},${Math.round(c[1] * 255)},${Math.round(c[2] * 255)})`;
+
+// ================================================================= camera and particle frame (mirrors scripts/video/engine.py)
+class Camera {
+  constructor(eye, target = [0, 0, 0], fov = 38) {
+    this.eye = eye.slice(); this.target = target.slice(); this.fov = fov;
+    let f = [target[0] - eye[0], target[1] - eye[1], target[2] - eye[2]];
+    const fl = Math.hypot(...f); f = f.map(v => v / fl);
+    let r = [-f[2], 0, f[0]];                        // cross(f, up=(0,1,0))
+    const rl = Math.hypot(...r) || 1; r = r.map(v => v / rl);
+    const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+    this.f = f; this.r = r; this.u = u;
+    this.focal = 0.5 * H / Math.tan(fov * PI / 360);
+  }
+  static orbit(az, el, dist, target = [0, 0, 0], fov = 38) {
+    const a = az * PI / 180, e = el * PI / 180;
+    return new Camera([target[0] + dist * Math.cos(e) * Math.sin(a), target[1] + dist * Math.sin(e), target[2] + dist * Math.cos(e) * Math.cos(a)], target, fov);
+  }
+  shifted(d) { const r = this.r; return new Camera(this.eye.map((v, i) => v + r[i] * d), this.target.map((v, i) => v + r[i] * d), this.fov); }
+  project(p) {
+    const dx = p[0] - this.eye[0], dy = p[1] - this.eye[1], dz = p[2] - this.eye[2];
+    const z = dx * this.f[0] + dy * this.f[1] + dz * this.f[2];
+    if (z <= 1e-3) return [NaN, NaN, z, 0];
+    const s = this.focal / z;
+    return [W / 2 + s * (dx * this.r[0] + dy * this.r[1] + dz * this.r[2]), H / 2 - s * (dx * this.u[0] + dy * this.u[1] + dz * this.u[2]), z, s];
+  }
+}
+
+class Frame {
+  constructor(cap = 400000) { this.cap = cap; this.buf = new Float32Array(cap * 7); this.n = 0; this.alpha = 1; }
+  reset() { this.n = 0; this.alpha = 1; }
+  splat(x, y, col, inten, r) {
+    const I = inten * this.alpha;
+    if (!(I > 1e-4) || !(x > -40 && x < W + 40 && y > -40 && y < H + 40) || this.n >= this.cap) return;
+    const b = this.buf, o = this.n * 7;
+    b[o] = x; b[o + 1] = y; b[o + 2] = r; b[o + 3] = I; b[o + 4] = col[0]; b[o + 5] = col[1]; b[o + 6] = col[2];
+    this.n++;
+  }
+  // world points: P flat xyz; col: [r,g,b] or flat array; inten / size: number or array
+  pts(cam, P, o = {}) {
+    const n = o.n ?? P.length / 3, col = o.col || C.ink, inten = o.inten ?? 1, size = o.size ?? 0.01;
+    const minR = o.minR ?? 0.6, maxR = o.maxR ?? 14, fd = o.fade, A = this.alpha * (o.mul ?? 1);
+    const cArr = col.length > 3, iArr = typeof inten !== "number", sArr = typeof size !== "number";
+    const ex = cam.eye[0], ey = cam.eye[1], ez = cam.eye[2], f = cam.f, r = cam.r, u = cam.u, F = cam.focal;
+    const b = this.buf;
+    for (let i = 0; i < n; i++) {
+      let I = (iArr ? inten[i] : inten) * A;
+      if (!(I > 1e-4)) continue;
+      const dx = P[3 * i] - ex, dy = P[3 * i + 1] - ey, dz = P[3 * i + 2] - ez;
+      const z = dx * f[0] + dy * f[1] + dz * f[2];
+      if (!(z > 0.05)) continue;
+      const s = F / z;
+      const x = 960 + s * (dx * r[0] + dy * r[1] + dz * r[2]), y = 540 - s * (dx * u[0] + dy * u[1] + dz * u[2]);
+      if (!(x > -40 && x < W + 40 && y > -40 && y < H + 40)) continue;
+      if (fd) { I *= clamp01((fd[1] - z) / (fd[1] - fd[0])) * clamp01((z - 0.15) / 0.6); if (I < 1e-4) continue; }
+      let rad = (sArr ? size[i] : size) * s; rad = rad < minR ? minR : rad > maxR ? maxR : rad;
+      if (this.n >= this.cap) return;
+      const o7 = this.n * 7;
+      b[o7] = x; b[o7 + 1] = y; b[o7 + 2] = rad; b[o7 + 3] = I;
+      if (cArr) { b[o7 + 4] = col[3 * i]; b[o7 + 5] = col[3 * i + 1]; b[o7 + 6] = col[3 * i + 2]; }
+      else { b[o7 + 4] = col[0]; b[o7 + 5] = col[1]; b[o7 + 6] = col[2]; }
+      this.n++;
+    }
+  }
+  line2d(x0, y0, x1, y1, col, inten = 0.6, r = 0.9, step = 1.5) {
+    const n = Math.max(2, Math.floor(Math.hypot(x1 - x0, y1 - y0) / step));
+    for (let i = 0; i < n; i++) { const u = i / (n - 1); this.splat(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, col, inten * 0.5, r); }
+  }
+  line3d(cam, a, b, col, inten = 0.6, r = 0.9, step = 2) {
+    const pa = cam.project(a), pb = cam.project(b);
+    if (!isFinite(pa[0]) || !isFinite(pb[0])) return;
+    const n = Math.min(2000, Math.max(2, Math.floor(Math.hypot(pb[0] - pa[0], pb[1] - pa[1]) / step)));
+    for (let i = 0; i < n; i++) { const u = i / (n - 1); this.splat(pa[0] + (pb[0] - pa[0]) * u, pa[1] + (pb[1] - pa[1]) * u, col, inten * 0.5, r); }
+  }
+}
+
+// drifting motes for depth, behind every slide
+const DUST = (() => { const R = rng(11), n = 1600, P = new Float32Array(n * 3), Q = new Float32Array(n * 3);
+  for (let i = 0; i < n * 3; i++) P[i] = R.u() * 18 - 9; return { n, P, Q }; })();
+function dust(fr, cam, T, inten = 0.10) {
+  const { n, P, Q } = DUST;
+  for (let i = 0; i < n; i++) {
+    const x = P[3 * i];
+    Q[3 * i] = ((x + 9 + 0.05 * T) % 18 + 18) % 18 - 9;
+    Q[3 * i + 1] = P[3 * i + 1] + 0.08 * Math.sin(T * 0.3 + x);
+    Q[3 * i + 2] = P[3 * i + 2];
+  }
+  fr.pts(cam, Q, { col: C.dust, inten, size: 0.012, minR: 0.6, maxR: 3.5 });
+}
+
+// ================================================================= WebGL: additive gaussian splats -> bloom -> hue-preserving tone map
+function makeRenderer(canvas) {
+  const opts = { antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false };
+  let gl = canvas.getContext("webgl2", opts), v2 = !!gl;
+  if (!gl) gl = canvas.getContext("webgl", opts) || canvas.getContext("experimental-webgl", opts);
+  if (!gl) return null;
+  let hdr = null;
+  if (v2) { if (gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float")) hdr = { internal: gl.RGBA16F, type: gl.HALF_FLOAT }; }
+  else { const h = gl.getExtension("OES_texture_half_float"), hl = gl.getExtension("OES_texture_half_float_linear"), cb = gl.getExtension("EXT_color_buffer_half_float");
+    if (h && hl && cb) hdr = { internal: gl.RGBA, type: h.HALF_FLOAT_OES }; }
+  const HI = "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n";
+  function prog(vs, fs) {
+    const p = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p, s);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {}; const nu = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < nu; i++) { const info = gl.getActiveUniform(p, i); const nm = info.name.replace(/\[0\]$/, ""); u[nm] = gl.getUniformLocation(p, info.name); }
+    return { p, u };
+  }
+  const ptsP = prog(
+    "attribute vec2 aXY; attribute vec2 aRI; attribute vec3 aCol; uniform vec2 uRes; uniform float uPx; uniform float uGain; uniform float uMaxPt;\n" +
+    "varying vec3 vC; varying float vK;\n" +
+    "void main(){ vec2 p = aXY * uPx; gl_Position = vec4(p.x / uRes.x * 2.0 - 1.0, 1.0 - p.y / uRes.y * 2.0, 0.0, 1.0);\n" +
+    " float sig = max(aRI.x, 0.6); float sd = sig * uPx; float size = min(ceil(5.0 * sd + 1.0), uMaxPt); gl_PointSize = size;\n" +
+    " vC = aCol * aRI.y * pow(6.2831853 * sig * sig, -0.15) * uGain; vK = size * size / (2.0 * sd * sd); }",
+    HI + "varying vec3 vC; varying float vK; void main(){ vec2 d = gl_PointCoord - 0.5; float g = exp(-dot(d, d) * vK); if (g < 0.003) discard; gl_FragColor = vec4(vC * g, 1.0); }");
+  const quadVS = "attribute vec2 aP; varying vec2 vUv; void main(){ vUv = aP * 0.5 + 0.5; gl_Position = vec4(aP, 0.0, 1.0); }";
+  const downP = prog(quadVS, HI + "uniform sampler2D uT; uniform vec2 uTx; varying vec2 vUv; void main(){ vec2 o = uTx; gl_FragColor = 0.25 * (texture2D(uT, vUv + vec2(-o.x, -o.y)) + texture2D(uT, vUv + vec2(o.x, -o.y)) + texture2D(uT, vUv + vec2(-o.x, o.y)) + texture2D(uT, vUv + vec2(o.x, o.y))); }");
+  const blurP = prog(quadVS, HI + "uniform sampler2D uT; uniform vec2 uDir; uniform float uW[13]; varying vec2 vUv; void main(){ vec4 a = texture2D(uT, vUv) * uW[0]; for (int i = 1; i < 13; i++){ vec2 o = uDir * float(i); a += (texture2D(uT, vUv + o) + texture2D(uT, vUv - o)) * uW[i]; } gl_FragColor = a; }");
+  const compP = prog(quadVS, HI +
+    "uniform sampler2D uHdr; uniform sampler2D uB1; uniform sampler2D uB2; uniform float uInv; uniform float uTime; uniform vec2 uRes; varying vec2 vUv;\n" +
+    "void main(){ vec3 acc = (texture2D(uHdr, vUv).rgb + texture2D(uB1, vUv).rgb * 0.32 + texture2D(uB2, vUv).rgb * 0.22) * uInv * 1.8;\n" +
+    " float L = max(max(acc.r, acc.g), acc.b); vec3 glow = acc * ((1.0 - exp(-1.25 * L)) / (L + 1e-6)); glow = mix(glow, vec3(1.0), 0.45 * clamp((L - 2.5) / 8.0, 0.0, 1.0));\n" +
+    " float yy = 1.0 - vUv.y; float xx = vUv.x * 2.0 - 1.0; vec3 bg = mix(vec3(0.0118, 0.0196, 0.0431), vec3(0.0392, 0.0784, 0.149), yy);\n" +
+    " float r = sqrt(xx * xx * 0.81 + (yy - 0.45) * (yy - 0.45) * 2.56); bg += 0.05 * exp(-r * r * 2.2) * vec3(0.106, 0.227, 0.42); bg *= 1.0 - 0.55 * pow(clamp(r - 0.35, 0.0, 1.0), 1.6);\n" +
+    " vec3 img = 1.0 - (1.0 - bg) * (1.0 - glow); float n = fract(sin(dot(gl_FragCoord.xy + uTime * 61.0, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;\n" +
+    " gl_FragColor = vec4(img + n * 0.012, 1.0); }");
+  const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const vbo = gl.createBuffer(); let vboCap = 0;
+  const maxPt = gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1] || 64;
+  function target(w, h) {
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (hdr) gl.texImage2D(gl.TEXTURE_2D, 0, hdr.internal, w, h, 0, gl.RGBA, hdr.type, null);
+    else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return { tex, fb, w, h, ok };
+  }
+  function kernel(sig) { const w = []; let s = 0; for (let i = 0; i < 13; i++) { const v = Math.exp(-i * i / (2 * sig * sig)); w.push(v); s += i ? 2 * v : v; } return new Float32Array(w.map(v => v / s)); }
+  const K1 = kernel(4.0), K2 = kernel(3.5);
+  let T = null, size = [0, 0];
+  function resize(w, h) {
+    if (w === size[0] && h === size[1] && T) return;
+    size = [w, h]; canvas.width = w; canvas.height = h;
+    const mk = () => ({ main: target(w, h), a: target(Math.max(1, w >> 2), Math.max(1, h >> 2)), b: target(Math.max(1, w >> 2), Math.max(1, h >> 2)),
+      c: target(Math.max(1, w >> 4), Math.max(1, h >> 4)), d: target(Math.max(1, w >> 4), Math.max(1, h >> 4)) });
+    T = mk();
+    if (hdr && !T.main.ok) { hdr = null; T = mk(); }
+  }
+  function useQuad(P) { gl.useProgram(P.p); gl.bindBuffer(gl.ARRAY_BUFFER, quad); const loc = gl.getAttribLocation(P.p, "aP"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0); return loc; }
+  function pass(P, dst, setup) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, dst ? dst.fb : null); gl.viewport(0, 0, dst ? dst.w : size[0], dst ? dst.h : size[1]);
+    const loc = useQuad(P); setup(); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disableVertexAttribArray(loc);
+  }
+  function bindTex(unit, tex, uLoc) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(uLoc, unit); }
+  const gain = () => hdr ? 1.0 : 0.25;
+  function render(fr, time) {
+    const [w, h] = size; if (!T) return;
+    // 1. particles, additive
+    gl.bindFramebuffer(gl.FRAMEBUFFER, T.main.fb); gl.viewport(0, 0, w, h);
+    gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    if (fr.n > 0) {
+      gl.useProgram(ptsP.p); gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      const bytes = fr.n * 28;
+      if (bytes > vboCap) { vboCap = Math.max(bytes, fr.cap * 28 >> 1); gl.bufferData(gl.ARRAY_BUFFER, vboCap, gl.DYNAMIC_DRAW); }
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, fr.buf.subarray(0, fr.n * 7));
+      const L = n => gl.getAttribLocation(ptsP.p, n), a0 = L("aXY"), a1 = L("aRI"), a2 = L("aCol");
+      gl.enableVertexAttribArray(a0); gl.vertexAttribPointer(a0, 2, gl.FLOAT, false, 28, 0);
+      gl.enableVertexAttribArray(a1); gl.vertexAttribPointer(a1, 2, gl.FLOAT, false, 28, 8);
+      gl.enableVertexAttribArray(a2); gl.vertexAttribPointer(a2, 3, gl.FLOAT, false, 28, 16);
+      gl.uniform2f(ptsP.u.uRes, w, h); gl.uniform1f(ptsP.u.uPx, w / W); gl.uniform1f(ptsP.u.uGain, gain()); gl.uniform1f(ptsP.u.uMaxPt, maxPt);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+      gl.drawArrays(gl.POINTS, 0, fr.n);
+      gl.disable(gl.BLEND);
+      gl.disableVertexAttribArray(a0); gl.disableVertexAttribArray(a1); gl.disableVertexAttribArray(a2);
+    }
+    // 2. bloom from a quarter- and a sixteenth-resolution copy
+    pass(downP, T.a, () => { bindTex(0, T.main.tex, downP.u.uT); gl.uniform2f(downP.u.uTx, 1 / w, 1 / h); });
+    pass(blurP, T.b, () => { bindTex(0, T.a.tex, blurP.u.uT); gl.uniform2f(blurP.u.uDir, 1 / T.a.w, 0); gl.uniform1fv(blurP.u.uW, K1); });
+    pass(blurP, T.a, () => { bindTex(0, T.b.tex, blurP.u.uT); gl.uniform2f(blurP.u.uDir, 0, 1 / T.a.h); gl.uniform1fv(blurP.u.uW, K1); });
+    pass(downP, T.c, () => { bindTex(0, T.a.tex, downP.u.uT); gl.uniform2f(downP.u.uTx, 1 / T.a.w, 1 / T.a.h); });
+    pass(blurP, T.d, () => { bindTex(0, T.c.tex, blurP.u.uT); gl.uniform2f(blurP.u.uDir, 1 / T.c.w, 0); gl.uniform1fv(blurP.u.uW, K2); });
+    pass(blurP, T.c, () => { bindTex(0, T.d.tex, blurP.u.uT); gl.uniform2f(blurP.u.uDir, 0, 1 / T.c.h); gl.uniform1fv(blurP.u.uW, K2); });
+    // 3. compose over the background
+    pass(compP, null, () => { bindTex(0, T.main.tex, compP.u.uHdr); bindTex(1, T.a.tex, compP.u.uB1); bindTex(2, T.c.tex, compP.u.uB2);
+      gl.uniform1f(compP.u.uInv, 1 / gain()); gl.uniform1f(compP.u.uTime, time % 100); gl.uniform2f(compP.u.uRes, w, h); });
+  }
+  return { resize, render, gl, get hdr() { return !!hdr; } };
+}
+
+// ================================================================= the octopus (port of oktopy_scenes.Octopus)
+class Octopus {
+  constructor(n = 30000, seed = 0) {
+    const R = rng(seed + 101), ne = 600, nt = Math.floor((n - Math.floor(n * 0.30) - ne) / 8), nm = n - ne - 8 * nt;
+    Object.assign(this, { n, ne, nt, nm });
+    this.mst = new Float32Array(nm); this.mct = new Float32Array(nm); this.msp = new Float32Array(nm); this.mcp = new Float32Array(nm); this.mr = new Float32Array(nm);
+    this.col = new Float32Array(n * 3); this.inten = new Float32Array(n); this.P = new Float32Array(n * 3);
+    const set = (i, c) => { this.col[3 * i] = c[0]; this.col[3 * i + 1] = c[1]; this.col[3 * i + 2] = c[2]; };
+    for (let i = 0; i < nm; i++) {
+      const th = Math.acos(1 - 2 * R.u()), ph = R.u() * 2 * PI;
+      this.mst[i] = Math.sin(th); this.mct[i] = Math.cos(th); this.msp[i] = Math.sin(ph); this.mcp[i] = Math.cos(ph); this.mr[i] = Math.pow(R.u(), 0.12);
+      const top = (this.mct[i] + 1) / 2;
+      let c = [0, 1, 2].map(k => C.deep[k] * (1 - top) + C.lilac[k] * top * 0.85 + C.purple[k] * 0.25);
+      if (R.u() < 0.04) c = C.lilac;
+      set(i, c); this.inten[i] = 1.0;
+    }
+    this.eo = new Float32Array(ne * 3); this.es = new Float32Array(ne);
+    for (let i = 0; i < ne; i++) {
+      this.es[i] = i < ne / 2 ? -1 : 1;
+      let v = [R.n(), R.n(), R.n()]; const l = Math.hypot(...v), s = Math.sqrt(R.u());
+      v = v.map(x => x / l * s); this.eo.set(v, 3 * i);
+      set(nm + i, Math.hypot(...v) < 0.45 ? hex("#1A0B33") : hex("#FFF4FF")); this.inten[nm + i] = 2.2;
+    }
+    const m = 8 * nt;
+    this.ts = new Float32Array(m); this.tca = new Float32Array(m); this.tsa = new Float32Array(m); this.tr = new Float32Array(m);
+    for (let j = 0; j < m; j++) {
+      const s = Math.pow(R.u(), 1.15), a = R.u() * 2 * PI, r = Math.pow(R.u(), 0.35);
+      this.ts[j] = s; this.tca[j] = Math.cos(a); this.tsa[j] = Math.sin(a); this.tr[j] = r;
+      const sucker = Math.cos(a - 1.5 * PI) > 0.55 && ((s * 34) % 1) < 0.28 && s > 0.06;
+      const i = nm + ne + j;
+      set(i, sucker ? C.sucker : [0, 1, 2].map(k => (C.deep[k] * (1 - s) + C.lilac[k] * s) * 0.75 + C.purple[k] * 0.25));
+      this.inten[i] = sucker ? 1.8 : 1.0;
+    }
+    this._c = new Float64Array(3); this._d = new Float64Array(3);
+  }
+  // tentacle k centre line at s; bent towards target tg by weight w
+  cl(k, s, t, tg, w, out) {
+    const a = 2 * PI * k / 8 + PI / 8, ca = Math.cos(a), sa = Math.sin(a);
+    const r = 0.30 + 1.55 * s, y = -0.42 - 1.0 * s + 0.9 * s * s * s;
+    const phi = a + 0.34 * s * Math.sin(1.05 * t + k * 0.9 - 2.6 * s);
+    let fx = r * Math.cos(phi), fy = y + 0.13 * s * Math.sin(0.85 * t + k + 4 * s), fz = r * Math.sin(phi);
+    if (tg && w > 0) {
+      const b0x = 0.30 * ca, b0y = -0.42, b0z = 0.30 * sa;
+      const b1x = b0x + ca * 0.9, b1y = b0y - 0.35, b1z = b0z + sa * 0.9;
+      const b2x = tg[0] + (b0x - tg[0]) * 0.35, b2y = tg[1] + (b0y - tg[1]) * 0.35 - 0.25, b2z = tg[2] + (b0z - tg[2]) * 0.35 + 0.15;
+      const q = 1 - s, c0 = q * q * q, c1 = 3 * q * q * s, c2 = 3 * q * s * s, c3 = s * s * s;
+      const bx = c0 * b0x + c1 * b1x + c2 * b2x + c3 * tg[0];
+      const by = c0 * b0y + c1 * b1y + c2 * b2y + c3 * tg[1] + 0.06 * Math.sin(1.6 * t + k + 7 * s) * s * (1 - s) * 4;
+      const bz = c0 * b0z + c1 * b1z + c2 * b2z + c3 * tg[2];
+      fx = fx * (1 - w) + bx * w; fy = fy * (1 - w) + by * w; fz = fz * (1 - w) + bz * w;
+    }
+    out[0] = fx; out[1] = fy; out[2] = fz;
+  }
+  update(t, center = [0, 0, 0], scale = 1, targets = null, weights = null) {
+    const P = this.P, { nm, ne, nt } = this, cx = center[0], cy = center[1], cz = center[2];
+    const br = 1 + 0.035 * Math.sin(1.4 * t), tilt = 0.28 + 0.05 * Math.sin(0.7 * t), c = Math.cos(tilt), sn = Math.sin(tilt);
+    for (let i = 0; i < nm; i++) {
+      const st = this.mst[i], ct = this.mct[i], widen = 1 + 0.10 * ct, r = this.mr[i];
+      const x = 0.62 * br * st * this.mcp[i] * widen * r, z0 = 0.58 * br * st * this.msp[i] * widen * r;
+      let y = 0.88 * br * ct; y = (y < 0 ? y * 0.55 : y) + 0.32; y *= r;
+      P[3 * i] = x * scale + cx; P[3 * i + 1] = (c * y + sn * z0) * scale + cy; P[3 * i + 2] = (-sn * y + c * z0) * scale + cz;
+    }
+    for (let i = 0; i < ne; i++) {
+      const o = 3 * (nm + i);
+      P[o] = (0.25 * this.es[i] + this.eo[3 * i] * 0.075) * scale + cx;
+      P[o + 1] = (0.02 + this.eo[3 * i + 1] * 0.075) * scale + cy;
+      P[o + 2] = (0.50 + this.eo[3 * i + 2] * 0.075) * scale + cz;
+    }
+    const A = this._c, B2 = this._d;
+    for (let k = 0; k < 8; k++) {
+      const tg = targets ? targets[k] : null, w = weights ? weights[k] : 0;
+      for (let jj = 0; jj < nt; jj++) {
+        const j = k * nt + jj, s = this.ts[j];
+        this.cl(k, s, t, tg, w, A); this.cl(k, Math.min(s + 0.004, 1), t, tg, w, B2);
+        let Tx = B2[0] - A[0], Ty = B2[1] - A[1], Tz = B2[2] - A[2];
+        const tl = Math.hypot(Tx, Ty, Tz) + 1e-9; Tx /= tl; Ty /= tl; Tz /= tl;
+        let Nx, Ny, Nz;
+        if (Math.abs(Ty) > 0.9) { Nx = 0; Ny = Tz; Nz = -Ty; } else { Nx = -Tz; Ny = 0; Nz = Tx; }   // cross(T, ref)
+        const nl = Math.hypot(Nx, Ny, Nz) + 1e-9; Nx /= nl; Ny /= nl; Nz /= nl;
+        const Bx = Ty * Nz - Tz * Ny, By = Tz * Nx - Tx * Nz, Bz = Tx * Ny - Ty * Nx;
+        const rad = (0.125 * (1 - 0.86 * s) + 0.012) * this.tr[j], ca = this.tca[j], sa = this.tsa[j];
+        const o = 3 * (nm + ne + j);
+        P[o] = (A[0] + (ca * Nx + sa * Bx) * rad) * scale + cx;
+        P[o + 1] = (A[1] + (ca * Ny + sa * By) * rad) * scale + cy;
+        P[o + 2] = (A[2] + (ca * Nz + sa * Bz) * rad) * scale + cz;
+      }
+    }
+    return P;
+  }
+  path(k, t, tg, w, scale = 1, center = [0, 0, 0], m = 60) {
+    const out = new Float32Array(m * 3), A = this._c;
+    for (let i = 0; i < m; i++) { this.cl(k, i / (m - 1), t, tg, w, A); for (let d = 0; d < 3; d++) out[3 * i + d] = A[d] * scale + center[d]; }
+    return out;
+  }
+}
+
+// ================================================================= decoded data
+const NUC = (() => {
+  const d = DATA.nuclei, q = unb64(d.xyz, Int16Array), n = q.length / 3, xyz = new Float32Array(n * 3);
+  for (let i = 0; i < n * 3; i++) xyz[i] = q[i] / 12000 * 1.7;
+  const cls = unb64(d.cls, Uint8Array), donor = unb64(d.donor, Uint8Array);
+  const col = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) col.set(CLASS_COL[d.cls_names[cls[i]]] || C.muted, 3 * i);
+  return { n, xyz, cls, donor, col, names: d.cls_names, counts: d.donor_counts, disease: d.donor_disease, total: d.n_total };
+})();
+const F = DATA.facts;
+
+// ================================================================= step timing shared by particles and HTML
+// st.t: seconds since the slide was entered; st.at[k]: when step k began (-1e3 = shown complete)
+const E = (st, k, a, b) => st.step < k ? 0 : (REDUCED ? 1 : ease(st.t - st.at[k], a, b));
+const EO = (st, k, a, b) => st.step < k ? 0 : (REDUCED ? 1 : easeOut(st.t - st.at[k], a, b));
+const since = (st, k) => st.step < k ? -1 : (REDUCED ? 1e3 : st.t - st.at[k]);
+
+function placeLab(el, x, y, alpha, anchor = "c") {
+  if (!el) return;
+  if (!isFinite(x) || alpha <= 0.005) { el.style.opacity = 0; return; }
+  const tx = anchor === "c" ? "-50%" : anchor === "r" ? "-100%" : "0";
+  el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(${tx}, -50%)`;
+  el.style.opacity = alpha.toFixed(3);
+}
+
+// framework pieces, shared by three slides
+const PIECES = [
+  { key: "db", title: "Claim database", col: C.teal, css: "var(--teal)", k: 3, pos: [-3.3, 1.25, 0],
+    lines: ["581 claims from 26 papers", "tests, verdicts, certainty", "+ rated findings of new analyses"], home: "GitHub release · SQLite, TSV, JSON-LD" },
+  { key: "corpus", title: "Data corpus", col: C.sky, css: "var(--sky)", k: 4, pos: [-3.3, -1.35, 0],
+    lines: ["23 public datasets, 2 fields", "one schema, same cell classes", "donor × region × cell profiles"], home: "Public archives + loaders on GitHub" },
+  { key: "registry", title: "Method registry", col: C.gold, css: "var(--gold)", k: 0, pos: [3.3, 1.25, 0],
+    lines: ["best practices + benchmarks", "primary and alternative tests", "calibrated on shuffled labels"], home: "methods.toml in the engine · v" + DATA.registry.version },
+  { key: "agent", title: "AI agent", col: C.agent, css: "var(--pink)", k: 7, pos: [3.3, -1.35, 0],
+    lines: ["reads papers, writes claims", "runs new donor-level analyses", "answers with cited evidence"], home: "Claude Code skills · MCP server" },
+];
+const CARD_HALF = [1.34, 0.79];
+function icon(key, c) {
+  const s = `stroke="${c}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+  const g = {
+    db: `<ellipse cx="28" cy="10" rx="24" ry="7" ${s}/><path d="M4 10v26c0 4 11 7 24 7s24-3 24-7V10" ${s}/><path d="M4 23c0 4 11 7 24 7s24-3 24-7" ${s}/>`,
+    corpus: [0, 1, 2, 3].map(i => [0, 1, 2].map(j => `<circle cx="${7 + i * 14}" cy="${9 + j * 14}" r="4.5" fill="${c}"/>`).join("")).join(""),
+    registry: [0, 1, 2].map(i => `<rect x="3" y="${3 + i * 15}" width="11" height="11" rx="2.5" ${s}/><path d="M5.5 ${8.5 + i * 15}l3 3 5-7" ${s}/><path d="M21 ${8.5 + i * 15}h32" ${s}/>`).join(""),
+    agent: `<rect x="3" y="3" width="50" height="33" rx="9" ${s}/><path d="M12 36l-2 11 11-11" ${s}/><circle cx="17" cy="20" r="3" fill="${c}"/><circle cx="28" cy="20" r="3" fill="${c}"/><circle cx="39" cy="20" r="3" fill="${c}"/>`,
+  };
+  return `<svg width="56" height="50" viewBox="0 0 56 50" aria-hidden="true">${g[key]}</svg>`;
+}
+function pieceCards(host) {
+  return PIECES.map(p => {
+    const el = document.createElement("div");
+    el.className = "card piece"; el.style.setProperty("--c", p.css); el.style.opacity = 0;
+    el.innerHTML = `<div class="ph">${icon(p.key, p.css)}<div class="pt">${p.title}</div></div><ul>${p.lines.map(l => `<li>${l}</li>`).join("")}</ul><div class="home">${p.home}</div>`;
+    host.appendChild(el); return el;
+  });
+}
+function cardTargets(pieces, weightsBy) {
+  const targets = new Array(8).fill(null), weights = new Float32Array(8);
+  pieces.forEach((p, i) => {
+    targets[p.k] = [p.pos[0] + CARD_HALF[0] * (p.pos[0] < 0 ? 1 : -1) * 0.92, p.pos[1] - 0.15, p.pos[2] + 0.05];
+    weights[p.k] = weightsBy[i];
+  });
+  return { targets, weights };
+}
+function layoutCards(els, cam, appear, glow) {
+  PIECES.forEach((p, i) => {
+    const [x, y, , s] = cam.project(p.pos), el = els[i], a = appear[i];
+    if (!isFinite(x) || a <= 0.005) { el.style.opacity = 0; return; }
+    const sc = (2 * CARD_HALF[0] * s / 440) * (0.82 + 0.18 * a + 0.05 * glow[i]);
+    el.style.transform = `translate(${(x - 220).toFixed(1)}px, ${(y - 131).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+    el.style.opacity = a.toFixed(3);
+    const g = glow[i], c = p.col.map(v => Math.round(v * 255)).join(",");
+    el.style.borderColor = `rgba(${c},${(0.55 + 0.45 * g).toFixed(2)})`;
+    el.style.boxShadow = `0 22px 60px rgba(0,0,0,.5), 0 0 ${Math.round(46 * g)}px rgba(${c},${(0.45 * g).toFixed(2)})`;
+  });
+}
+function tentaclePulses(fr, cam, oct, t, tw, center, reach, phases, on) {
+  PIECES.forEach((p, i) => {
+    if (reach[i] <= 0.6 || (on && !on[i])) return;
+    const path = oct.path(p.k, t, tw.targets[p.k], tw.weights[p.k], 1, center);
+    const Pp = new Float32Array(30 * 3), I = new Float32Array(30);
+    for (let j = 0; j < 30; j++) {
+      const ph = (phases[i * 30 + j] + t * 0.45) % 1, idx = Math.floor((1 - ph) * 59);
+      Pp[3 * j] = path[3 * idx]; Pp[3 * j + 1] = path[3 * idx + 1]; Pp[3 * j + 2] = path[3 * idx + 2];
+      I[j] = 0.9 * reach[i] * Math.sin(PI * ph);
+    }
+    fr.pts(cam, Pp, { col: p.col, inten: I, size: 0.03, maxR: 6 });
+  });
+}
+
+// ================================================================= scenes
+const SCENES = {};
+
+// ---------------------------------------------------------------- 0 opening: nuclei become the octopus
+SCENES.start = {
+  notes: ["Single-cell studies are rewriting what we know about disease in the human brain.",
+    "But how many of their conclusions hold up, across datasets, across cohorts, and as new data arrive?",
+    "This is oktopy: a framework that turns published claims into living, testable evidence."],
+  init() {
+    const n = NUC.n, R = rng(1);
+    this.oct = new Octopus(n, 1);
+    this.P0 = new Float32Array(n * 3); this.delay = new Float32Array(n); this.md = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      let v = [R.n(), R.n(), R.n()]; const l = Math.hypot(...v), r = 9 + R.u() * 13;
+      for (let d = 0; d < 3; d++) this.P0[3 * i + d] = v[d] / l * r;
+      this.delay[i] = R.u() * 1.8; this.md[i] = R.u() * 1.4;
+    }
+    const P1 = this.oct.update(0), on = [...Array(n).keys()].sort((a, b) => NUC.xyz[3 * a + 1] - NUC.xyz[3 * b + 1]);
+    const oo = [...Array(n).keys()].sort((a, b) => P1[3 * a + 1] - P1[3 * b + 1]);
+    this.map = new Int32Array(n); on.forEach((a, j) => { this.map[a] = oo[j]; });
+    this.P = new Float32Array(n * 3); this.col = new Float32Array(n * 3); this.I = new Float32Array(n);
+  },
+  draw(fr, st, T) {
+    const t = Math.max(0, since(st, 0)), n = NUC.n, tm = 3.0, Pn = NUC.xyz, cn = NUC.col;
+    const Po = this.oct.update(T, [0, 0.35, 0], 1.35), co = this.oct.col, io = this.oct.inten;
+    for (let i = 0; i < n; i++) {
+      const u = REDUCED ? 1 : ease(t - this.delay[i], 0.3, 3.6), m = REDUCED ? 1 : ease(t - this.md[i], tm, tm + 3.2), j = this.map[i];
+      for (let d = 0; d < 3; d++) {
+        const pn = this.P0[3 * i + d] * (1 - u) + Pn[3 * i + d] * u;
+        this.P[3 * i + d] = pn * (1 - m) + Po[3 * j + d] * m;
+        this.col[3 * i + d] = cn[3 * i + d] * (1 - m) + co[3 * j + d] * m;
+      }
+      this.I[i] = (0.15 + 0.17 * (1 - u)) * (1 - m) + 0.13 * io[j] * m;
+    }
+    const e = REDUCED ? 1 : 0;
+    const az = -60 + 70 * Math.max(e, ease(t, 0, tm + 3)) + 12 * Math.sin(T * 0.25);
+    const cam = Camera.orbit(az, 6 + 6 * Math.max(e, ease(t, 0, 12)), 10.5 - 2.8 * Math.max(e, ease(t, 0, tm + 2)), [0, 0.2 - 0.62 * Math.max(e, ease(t, 4.5, 6.5)), 0]);
+    dust(fr, cam, T, 0.12);
+    fr.pts(cam, this.P, { col: this.col, inten: this.I, size: 0.0042, maxR: 4 });
+  },
+  layout(st) {
+    const t = since(st, 0);
+    $("op-title").style.letterSpacing = (6 + 40 * (1 - (REDUCED ? 1 : easeOut(t, 4.6, 7.0)))).toFixed(1) + "px";
+  },
+};
+
+// ---------------------------------------------------------------- 1 need: papers in 3D
+SCENES.need = {
+  notes: ["In every field, dozens of groups profile tissue one nucleus at a time, and every paper reports its own conclusions.",
+    "Most studies include only a handful of donors, often from a single region, each analysed with its own pipeline.",
+    "When results disagree, or appear only once, it is hard to tell what describes the disease, and what describes a single cohort."],
+  init() {
+    const host = $("need-cloud"), R = rng(4);
+    this.cards = DATA.need.cards.map((p, i) => {
+      const el = document.createElement("div"); el.className = "card paper";
+      el.innerHTML = `<div class="au">${p.author} et al. ${p.year}</div><div class="jn">${p.journal}</div><div class="ti">${p.title}</div>` +
+        (p.donors ? `<span class="ch">${p.donors} donors${p.regions ? " · " + p.regions : ""}</span>` : "");
+      host.appendChild(el);
+      const ang = i / DATA.need.cards.length * 2 * PI + R.u() * 0.3;
+      return { el, x: Math.cos(ang) * (560 + R.u() * 330), y: Math.sin(ang) * (300 + R.u() * 120) + 40, z: -1150 + R.u() * 1150,
+        ry: (R.u() - 0.5) * 50, rx: (R.u() - 0.5) * 16, ph: R.u() * 6.28 };
+    });
+    $("need-s1").textContent = fmt(DATA.need.median_donors);
+    $("need-s2").textContent = `${DATA.need.one_two} of ${DATA.need.n_datasets}`;
+    $("need-s3").textContent = DATA.need.n_datasets;
+    const R2 = rng(7), m = 1400; this.P = new Float32Array(m * 3); this.col = new Float32Array(m * 3);
+    const pal = [C.teal, C.amber, C.coral, C.pale];
+    for (let i = 0; i < m; i++) { this.P.set([R2.u() * 14 - 7, R2.u() * 8 - 4, -R2.u() * 8], 3 * i); this.col.set(pal[Math.floor(R2.u() * 4)], 3 * i); }
+    this.Q = new Float32Array(m * 3);
+  },
+  draw(fr, st, T) {
+    const cam = Camera.orbit(4 * Math.sin(T * 0.1), 3, 9, [0, 0, -2], 40);
+    dust(fr, cam, T);
+    for (let i = 0; i < this.P.length / 3; i++) {
+      this.Q[3 * i] = this.P[3 * i] + 0.25 * Math.sin(T * 0.15 + i);
+      this.Q[3 * i + 1] = this.P[3 * i + 1] + 0.18 * Math.sin(T * 0.21 + i * 1.7);
+      this.Q[3 * i + 2] = this.P[3 * i + 2];
+    }
+    fr.pts(cam, this.Q, { col: this.col, inten: 0.22 * (1 - 0.5 * E(st, 2, 0, 1)), size: 0.02, maxR: 4 });
+  },
+  layout(st, T) {
+    const dim = 1 - 0.75 * E(st, 2, 0, 0.8);
+    this.cards.forEach((c, i) => {
+      const g = E(st, 0, 0.05 * i, 0.05 * i + 1.6);
+      const x = c.x + 22 * Math.sin(0.2 * T + c.ph), y = c.y + 12 * Math.sin(0.27 * T + c.ph * 1.3), z = c.z - 2400 * (1 - g);
+      const ry = c.ry + 7 * Math.sin(0.15 * T + c.ph);
+      c.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(0)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${c.rx.toFixed(2)}deg)`;
+      c.el.style.opacity = (g * (0.4 + 0.6 * clamp01((c.z + 1150) / 1150)) * dim).toFixed(3);
+    });
+  },
+};
+
+// ---------------------------------------------------------------- 2 donors: nuclei -> 32 donor spheres
+SCENES.donors = {
+  notes: ["There is also a statistical trap. This dataset holds ninety thousand nuclei, yet they come from just thirty-two people.",
+    "Nuclei from one person are not independent. Counting them as replicates makes almost any difference look significant.",
+    "So in oktopy, the unit of evidence is always the donor."],
+  init() {
+    const n = NUC.n, nd = NUC.counts.length, cnt = NUC.counts, R = rng(2);
+    const order = [...Array(nd).keys()].sort((a, b) => (NUC.disease[a] < NUC.disease[b] ? -1 : NUC.disease[a] > NUC.disease[b] ? 1 : cnt[b] - cnt[a]));
+    const pos = new Array(nd), cmax = Math.max(...cnt);
+    order.forEach((d, k) => { const r = Math.floor(k / 8), c = k % 8; pos[d] = [(c - 3.5) * 0.9, (1.5 - r) * 0.9, -0.25 * ((c - 3.5) / 3.5) ** 2 * 3]; });
+    this.focus = [...Array(nd).keys()].sort((a, b) => cnt[a] - cnt[b])[Math.floor(nd / 2)];
+    $("don-one").textContent = `one person: ${fmt(cnt[this.focus])} nuclei`;
+    $("don-n").textContent = `${fmt(NUC.total)} nuclei`; $("don-not").textContent = `not ${fmt(NUC.total)} nuclei`;
+    this.T = new Float32Array(n * 3); this.dc = new Float32Array(n * 3); this.sc = new Float32Array(n * 3); this.dl = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const d = NUC.donor[i], rad = 0.08 + 0.17 * Math.sqrt(cnt[d] / cmax);
+      let v = [R.n(), R.n(), R.n()]; const l = Math.hypot(...v), s = Math.cbrt(R.u()) * rad;
+      for (let k = 0; k < 3; k++) this.T[3 * i + k] = pos[d][k] + v[k] / l * s;
+      this.dc.set(hsv(d / nd * 0.92 + 0.03, 0.62, 1.0), 3 * i);
+      this.sc.set(NUC.disease[d] === "control" ? C.sky : C.coral, 3 * i);
+      this.dl[i] = R.u() * 0.8;
+    }
+    this.P = new Float32Array(n * 3); this.col = new Float32Array(n * 3); this.I = new Float32Array(n);
+  },
+  draw(fr, st, T) {
+    const n = NUC.n, rc = E(st, 1, 0, 1.6), foc = E(st, 1, 0.8, 1.8), dis = E(st, 2, 2.4, 3.6);
+    const t2 = since(st, 2);
+    for (let i = 0; i < n; i++) {
+      const g = st.step < 2 ? 0 : REDUCED ? 1 : ease(t2 - this.dl[i], 0.2, 2.4);
+      for (let k = 0; k < 3; k++) {
+        this.P[3 * i + k] = NUC.xyz[3 * i + k] * (1 - g) + this.T[3 * i + k] * g;
+        const c1 = NUC.col[3 * i + k] * (1 - rc) + this.dc[3 * i + k] * rc;
+        this.col[3 * i + k] = c1 * (1 - dis) + this.sc[3 * i + k] * dis;
+      }
+      const isF = NUC.donor[i] === this.focus;
+      this.I[i] = 0.17 * (isF ? 1 + 1.4 * foc * (1 - g) * (0.8 + 0.2 * Math.sin(T * 3)) : 1 - 0.6 * foc * (1 - g));
+    }
+    const k2 = E(st, 2, 0, 2.5);
+    const cam = Camera.orbit(-20 + 10 * Math.sin(T * 0.1) + 20 * k2, 10 - 6 * k2, 7.4 + 1.6 * k2, [0, 0.1 - 0.25 * k2, 0], 40);
+    dust(fr, cam, T);
+    fr.pts(cam, this.P, { col: this.col, inten: this.I, size: 0.0045, maxR: 4 });
+  },
+};
+
+// ---------------------------------------------------------------- 3 framework: the octopus reaches the four pieces
+SCENES.framework = {
+  notes: ["Okto-pie connects four pieces.", "A claim database, where every published conclusion becomes a structured, testable record.",
+    "A data corpus: public datasets, harmonised, with donors as the unit.",
+    "A method registry, which picks every test from community best practices, and is updated as they change.",
+    "And an AI agent, which reads, tests and answers through all three."].map(s => s.replace("Okto-pie", "oktopy")),
+  init() {
+    this.oct = new Octopus(30000, 2); this.cards = pieceCards($("fw-cards"));
+    const R = rng(6); this.ph = new Float32Array(120).map(() => R.u());
+  },
+  state(st) {
+    const reach = [0, 1, 2, 3].map(i => E(st, i + 1, 0, 1.8)), appear = [0, 1, 2, 3].map(i => E(st, i + 1, 0, 0.9));
+    const glow = [0, 1, 2, 3].map(i => E(st, i + 1, 0, 0.6) * (1 - E(st, i + 2, 0, 0.6)));
+    return { reach, appear, glow };
+  },
+  draw(fr, st, T) {
+    const cam = Camera.orbit(10 * Math.sin(T * 0.18), 7, 9.0, [0, -0.05, 0], 40); this.cam = cam;
+    const { reach } = this.state(st), center = [0, 0.05, 0], tw = cardTargets(PIECES, reach);
+    dust(fr, cam, T);
+    const P = this.oct.update(T, center, 1, tw.targets, tw.weights);
+    fr.pts(cam, P, { col: this.oct.col, inten: this.oct.inten, mul: 0.095, size: 0.0045, maxR: 5 });
+    tentaclePulses(fr, cam, this.oct, T, tw, center, reach, this.ph);
+  },
+  layout(st) { if (!this.cam) return; const s = this.state(st); layoutCards(this.cards, this.cam, s.appear, s.glow); },
+};
+
+// ---------------------------------------------------------------- 4 claims: from a quote to a record
+SCENES.claims = {
+  notes: ["Claims are extracted from each paper by AI agents, and checked against a common schema.",
+    "Each records what changes, in which cells, regions and direction, in which comparison, the genes involved, and a short quote showing exactly where it came from.",
+    "Five hundred and eighty-one claims from twenty-six papers, in two fields."],
+  init() {
+    const words = "Several genes were concordantly differentially increased in both regions, such as SPP1, CSTB, and CSTD".split(" ");
+    $("cl-quote").innerHTML = words.map((w, i) => `<span>${i === 0 ? "“" : ""}${w}${i === words.length - 1 ? "”" : ""}</span>`).join(" ");
+    this.words = [...$("cl-quote").children];
+    const fields = [["CLAIM", "ma2025-C11", "first"], ["WHAT CHANGES", "SPP1 · CSTB · CTSD expression"], ["DIRECTION", "<span class='teal'>&#9650;</span> increased"],
+      ["CELLS", "activated microglia"], ["REGIONS", "substantia nigra · cingulate cortex"], ["COMPARISON", "Parkinson's disease vs control"],
+      ["SOURCE", "“…concordantly differentially increased in both regions…”", "q"]];
+    $("cl-card").innerHTML = fields.map(f => `<div class="cf"><div class="k">${f[0]}</div><div class="v ${f[2] || ""}">${f[1]}</div></div>`).join("");
+    this.fields = [...$("cl-card").children];
+    // 581 claims as a wall of dots, coloured by verdict (Parkinson's then Alzheimer's)
+    const v = []; for (const fld of ["pd", "ad"]) for (const k of VERDICT_ORDER) for (let j = 0; j < (F[fld].verdicts[k] || 0); j++) v.push(k);
+    const n = v.length, cols = 34, R = rng(3), per = 5;
+    this.n = n * per; this.P = new Float32Array(this.n * 3); this.col = new Float32Array(this.n * 3); this.wave = new Float32Array(this.n);
+    for (let i = 0; i < n; i++) {
+      const r = Math.floor(i / cols), c = i % cols, x = (c - (cols - 1) / 2) * 0.42, y = 2.6 - r * 0.42;
+      for (let j = 0; j < per; j++) {
+        const o = i * per + j; this.P.set([x + R.n() * 0.025, y + R.n() * 0.025, -3 + R.n() * 0.025], 3 * o);
+        this.col.set(VERDICT_COL[v[i]], 3 * o); this.wave[o] = c / cols;
+      }
+    }
+    this.I = new Float32Array(this.n);
+  },
+  draw(fr, st, T) {
+    const cam = Camera.orbit(5 * Math.sin(T * 0.08), 2, 9.5, [0, 0, -1], 40);
+    dust(fr, cam, T);
+    const t2 = since(st, 2);
+    for (let i = 0; i < this.n; i++) this.I[i] = 0.06 + 0.22 * (st.step < 2 ? 0 : REDUCED ? 1 : ease(t2 - this.wave[i] * 1.2, 0, 0.8));
+    fr.pts(cam, this.P, { col: this.col, inten: this.I, size: 0.026, maxR: 4 });
+  },
+  layout(st) {
+    this.words.forEach((w, i) => { w.style.opacity = E(st, 0, 0.4 + 0.11 * i, 0.8 + 0.11 * i).toFixed(3); });
+    this.fields.forEach((f, i) => { const g = E(st, 1, 0.3 + 0.3 * i, 0.8 + 0.3 * i); f.style.opacity = g.toFixed(3); f.style.transform = `translateX(${(16 * (1 - g)).toFixed(1)}px)`; });
+  },
+};
+
+// ---------------------------------------------------------------- 5 corpus: 18 datasets -> one schema -> donor profiles
+SCENES.corpus = {
+  notes: ["Each dataset enters the corpus through one small loader: raw counts, donor metadata, and the same cell classes, checked against marker genes.",
+    "",
+    "Nuclei are then summed into one profile per donor, region and cell type, the unit every test uses."],
+  init() {
+    const ds = DATA.corpus.datasets, R = rng(9), host = $("co-labels");
+    this.blobs = ds.map((d, b) => {
+      const r = Math.floor(b / 6), c = b % 6, home = [(c - 2.5) * 1.3, (1 - r) * 1.18 + 0.45, 0];
+      const m = Math.round(320 + 620 * Math.sqrt(Math.min(d.donors, 401) / 401));
+      const cls = Object.keys(d.comp), tot = cls.reduce((s, k) => s + d.comp[k], 0);
+      const P = new Float32Array(m * 3), L = new Float32Array(m * 3), own = new Float32Array(m * 3), cc = new Float32Array(m * 3), lat = new Float32Array(m * 3);
+      const nrow = Math.max(2, Math.min(d.donors, 9)), hue = R.u();
+      for (let i = 0; i < m; i++) {
+        let v = [R.n(), R.n(), R.n()]; const l = Math.hypot(...v), s = 0.44 * Math.cbrt(R.u());
+        P.set([v[0] / l * s, v[1] / l * s, v[2] / l * s], 3 * i);
+        let x = R.u() * tot, ci = 0; while (ci < cls.length - 1 && (x -= d.comp[cls[ci]]) > 0) ci++;
+        cc.set(CLASS_COL[cls[ci]] || C.muted, 3 * i);
+        own.set(hsv(hue + 0.25 * R.u(), 0.45, 1), 3 * i);
+        const row = Math.floor(R.u() * nrow);
+        lat.set([(ci - (cls.length - 1) / 2) * 0.1 + R.n() * 0.008, ((nrow - 1) / 2 - row) * 0.085 + R.n() * 0.008, R.n() * 0.008], 3 * i);
+      }
+      const el = document.createElement("div"); el.className = "lab shadow"; el.style.textAlign = "center";
+      el.innerHTML = `<div style="font:600 19px/1.1 var(--display)">${d.name}</div><div class="small" style="font-size:16px">${d.donors} donors</div>`;
+      host.appendChild(el);
+      return { home, m, P, own, cc, lat, el, spin: R.u() * 6.28 };
+    });
+    this.Q = new Float32Array(1200 * 3); this.cq = new Float32Array(1200 * 3);
+    $("co-c1").textContent = fmt(DATA.corpus.donors); $("co-c2").textContent = DATA.corpus.regions;
+    $("co-c3").textContent = (DATA.corpus.total_nuclei / 1e6).toFixed(1);
+  },
+  draw(fr, st, T) {
+    const cam = Camera.orbit(6 * Math.sin(T * 0.12), 8, 8.8, [0, 0.2, 0], 40); this.cam = cam;
+    dust(fr, cam, T);
+    const rec = E(st, 1, 0.3, 2.0), snap = E(st, 2, 0, 2.2);
+    this.blobs.forEach((b, k) => {
+      const g = E(st, 0, 0.06 * k, 0.06 * k + 1.2), a = T * 0.25 + b.spin, ca = Math.cos(a), sa = Math.sin(a);
+      for (let i = 0; i < b.m; i++) {
+        const x = b.P[3 * i], y = b.P[3 * i + 1], z = b.P[3 * i + 2];
+        const rx = ca * x + sa * z, rz = -sa * x + ca * z;
+        this.Q[3 * i] = b.home[0] + (rx * (1 - snap) + b.lat[3 * i] * snap) * g;
+        this.Q[3 * i + 1] = b.home[1] + (y * (1 - snap) + b.lat[3 * i + 1] * snap) * g + 4 * (1 - g);
+        this.Q[3 * i + 2] = b.home[2] + (rz * (1 - snap) + b.lat[3 * i + 2] * snap) * g;
+        for (let d = 0; d < 3; d++) this.cq[3 * i + d] = b.own[3 * i + d] * (1 - rec) + b.cc[3 * i + d] * rec;
+      }
+      fr.pts(cam, this.Q, { n: b.m, col: this.cq, inten: (0.12 + 0.06 * snap) * g, size: 0.007 + 0.006 * snap, maxR: 4 });
+    });
+  },
+  layout(st) {
+    if (!this.cam) return;
+    this.blobs.forEach((b, k) => { const [x, y] = this.cam.project([b.home[0], b.home[1] - 0.66, 0]); placeLab(b.el, x, y, E(st, 0, 0.5 + 0.05 * k, 1.3 + 0.05 * k)); });
+    const c0 = E(st, 2, 0.2, 1.8); $("co-c0").textContent = fmt(18 * c0);
+    $("co-c1").textContent = fmt(DATA.corpus.donors * E(st, 2, 0.6, 2.2)); $("co-c2").textContent = fmt(DATA.corpus.regions * E(st, 2, 1.0, 2.6));
+    $("co-c3").textContent = (DATA.corpus.total_nuclei / 1e6 * E(st, 2, 1.4, 3.0)).toFixed(1);
+  },
+};
+
+// ---------------------------------------------------------------- 6 registry: tasks x tiers, calibration, versions
+const TIER_COL = { primary: "var(--teal)", sensitivity: "var(--sky)", exploratory: "var(--violet)", excluded: "var(--coral)" };
+const LABEL = { edger_ql: "edgeR QL", deseq2: "DESeq2", limma_voom: "limma-voom", dreamlet: "dreamlet", nebula: "NEBULA", wilcoxon_pseudobulk: "Wilcoxon",
+  cell_level_tests: "cell-level tests", edger_ql_stage: "edgeR QL", spearman_pseudobulk: "Spearman", donor_score: "donor score", random_set_competitive: "random gene sets",
+  camera: "camera", single_gene_fdr: "single genes", donor_score_adjusted: "adjusted score", decoupler_ulm: "decoupler", second_resource: "2nd resource",
+  cell_scores_per_donor: "cell scores", clr_mwu: "CLR test", sccoda: "scCODA", propeller: "propeller", sccomp: "sccomp", milo: "Milo", cell_count_tests: "cell counts",
+  state_coherence: "co-expression", leiden_resolutions: "Leiden", trajectory_gene_proxy: "gene proxy", lamian: "Lamian", squidpy_nhood_per_donor: "Squidpy / donor",
+  squidpy_co_occurrence: "co-occurrence", pooled_sections: "pooled sections", atac_pseudobulk_edger: "pseudobulk edgeR", chromvar_per_donor: "chromVAR",
+  limma_proteomics: "limma", deqms: "DEqMS" };
+const FOCUS = new Set(["de.case_control", "geneset.shift", "composition.case_control"]);
+SCENES.registry = {
+  notes: ["For every kind of claim, the registry names a primary test and its alternatives, ranked by the single-cell best-practices book and independent benchmarks.",
+    "Expression changes use donor-level pseudobulk models, gene programmes a donor score, and cell proportions a compositional test.",
+    "And every test is itself tested, on shuffled labels. A popular gene-set test raised false alarms in twelve percent of shuffled comparisons...",
+    "...so it was replaced by a donor score, at four percent.",
+    "When best practice changes, the registry changes, every claim is re-tested, and every verdict that moves is explained."],
+  init() {
+    const reg = DATA.registry, host = $("reg-table"), COLX = [560, 860, 1160, 1460], tiers = Object.keys(TIER_COL);
+    const hd = document.createElement("div"); hd.className = "rrow hd";
+    hd.innerHTML = `<span class="hdt">ANALYSIS TASK</span>` + tiers.map((t, i) => `<span class="tier h" style="left:${COLX[i]}px;color:${TIER_COL[t]};--c:${TIER_COL[t]}"><i></i>${t.toUpperCase()}</span>`).join("");
+    host.appendChild(hd);
+    this.rows = [hd];
+    for (const r of reg.rows) {
+      const el = document.createElement("div"); el.className = "rrow"; el.dataset.task = r.id;
+      let h = `<span class="rt">${r.title}</span>`;
+      tiers.forEach((t, i) => {
+        const ms = r.methods.filter(m => m.tier === t); let used = 0, out = "";
+        for (let j = 0; j < ms.length; j++) {
+          const lab = LABEL[ms[j].id] || ms[j].id.replace(/_/g, " "), w = lab.length * 9.3 + 30;
+          if (used + w > 290) { out += `<span class="chip more">+${ms.length - j}</span>`; break; }
+          out += `<span class="chip ${ms[j].status === "implemented" ? "impl" : "plan"} ${t}" style="--c:${TIER_COL[t]}">${lab}</span>`; used += w + 8;
+        }
+        h += `<span class="tier" style="left:${COLX[i]}px">${out}</span>`;
+      });
+      el.innerHTML = h; host.appendChild(el); this.rows.push(el);
+    }
+    $("reg-foot").textContent = `registry ${reg.version}: ${reg.n_tasks} tasks, ${reg.n_methods} methods · filled = implemented, outline = planned`;
+    $("reg-ver").innerHTML = `registry 0.2.0 &rarr; ${reg.version}`;
+    const c = DATA.calibration, mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+    this.dr = c.random.hist.map(v => v / mean(c.random.hist)); this.ds = c.score.hist.map(v => v / mean(c.score.hist));
+    this.sr = c.random.share05; this.ss = c.score.share05;
+    this.P = new Float32Array(20 * 9 * 140 * 3); this.top = new Float32Array(20 * 3);
+  },
+  draw(fr, st, T) {
+    const hist = E(st, 2, 0.3, 1.4) * (1 - E(st, 4, 0, 1.0));
+    const cam = Camera.orbit(-12 + 6 * Math.sin(T * 0.12), 9, 10.2, [0, -0.45, 0], 40);
+    dust(fr, cam, T);
+    if (hist > 0.01) {
+      const hcam = Camera.orbit(-20 + 4 * Math.sin(T * 0.1), 16, 7.4, [0, 0.7, 0], 40); this.hcam = hcam;
+      const u = E(st, 3, 0, 1.8), col = mix3(C.coral, C.teal, u);
+      let n = 0;
+      for (let i = 0; i < 20; i++) {
+        const g = easeOut(since(st, 2), 0.5 + 0.05 * i, 1.4 + 0.05 * i), d = this.dr[i] * (1 - u) + this.ds[i] * u;
+        const x = (i - 9.5) * 0.32, h = 0.9 * d * g, m = Math.max(3, Math.floor(h / 0.035));
+        for (const dx of [-0.08, 0, 0.08]) for (const dz of [-0.08, 0, 0.08]) for (let j = 0; j < m; j++) { this.P[3 * n] = x + dx; this.P[3 * n + 1] = h * j / (m - 1); this.P[3 * n + 2] = dz; n++; }
+        this.top.set([x, h, 0], 3 * i);
+      }
+      fr.pts(hcam, this.P, { n, col, inten: 0.06 * hist, size: 0.012, maxR: 3 });
+      fr.pts(hcam, this.top, { col, inten: 0.9 * hist, size: 0.05, maxR: 10 });
+      fr.line3d(hcam, [-3.4, 0.9, 0], [3.4, 0.9, 0], C.ink, 0.45 * hist, 0.8);
+      this.u = u; this.hist = hist;
+    } else this.hist = 0;
+  },
+  layout(st) {
+    const tab = (1 - E(st, 2, 0, 0.9)) + E(st, 4, 0, 1.0), foc = st.step === 1 ? E(st, 1, 0, 0.6) : 0;
+    $("reg-top").style.opacity = (E(st, 0, 0.5, 1.4) * tab).toFixed(3); $("reg-foot").style.opacity = (E(st, 0, 1, 2) * tab).toFixed(3);
+    this.rows.forEach((el, i) => {
+      const g = easeOut(since(st, 0), 0.4 + 0.12 * i, 1.3 + 0.12 * i), task = el.dataset.task, hl = foc > 0 && FOCUS.has(task);
+      el.classList.toggle("focus", hl);
+      el.style.opacity = (g * tab * (foc > 0 && i > 0 && !hl ? 1 - 0.6 * foc : 1)).toFixed(3);
+      el.style.transform = `translateZ(${(-700 * (1 - g)).toFixed(0)}px) rotateX(${(10 * (1 - g)).toFixed(2)}deg)`;
+    });
+    const sw = since(st, 4), sweep = (sw - 1.2) / 2.4, swEl = $("reg-sweep");
+    if (sw > 0 && sweep > 0 && sweep < 1.15 && !REDUCED) { swEl.style.opacity = 1; swEl.style.top = (150 + 790 * sweep).toFixed(0) + "px"; } else swEl.style.opacity = 0;
+    const h = this.hist || 0, share = $("reg-share"), ex = $("reg-exp"), me = $("reg-method");
+    if (h > 0.01 && this.hcam) {
+      const u = this.u, d0 = this.dr[0] * (1 - u) + this.ds[0] * u;
+      const p1 = this.hcam.project([3.5, 0.9, 0]), p2 = this.hcam.project([-3.04, 0.9 * d0 + 0.32, 0]);
+      share.textContent = (100 * (this.sr * (1 - u) + this.ss * u)).toFixed(1) + "%"; share.style.color = css(mix3(C.coral, C.teal, u));
+      placeLab(share, p2[0], p2[1], h); placeLab(ex, p1[0] + 12, p1[1], h, "l");
+      me.textContent = u < 0.5 ? "random-gene set test, 2–4 genes" : "donor score, 2–4 genes"; me.style.opacity = h.toFixed(3);
+    } else { share.style.opacity = 0; ex.style.opacity = 0; me.style.opacity = 0; }
+  },
+};
+
+// ---------------------------------------------------------------- 7 retest: claims x datasets as light pillars
+SCENES.retest = {
+  notes: ["Then every claim is re-tested: first in its own data, and then in every other dataset that can test it.",
+    "", "Each test has a clear outcome: reproduced, same direction only, not reproduced, or contradicted."],
+  init() {
+    const M = DATA.matrix, code = unb64(M.code, Uint8Array), az = unb64(M.az, Uint8Array), nr = M.rows.length, nc = M.cols.length;
+    this.cells = [];
+    for (let r = 0; r < nr; r++) for (let c = 0; c < nc; c++) {
+      const k = code[r * nc + c], own = M.rows[r].split("-")[0] === M.cols[c];
+      this.cells.push({ x: (c - (nc - 1) / 2) * 0.55, z: -r * 0.2, k, h: 0.06 + 0.09 * az[r * nc + c] / 255, own, a: own ? 0.3 + 2.4 * r / nr : 0.2 + 7 * r / nr + 0.4 * c / nc });
+    }
+    this.base = new Float32Array(this.cells.length * 3); this.cells.forEach((c, i) => this.base.set([c.x, 0, c.z], 3 * i));
+    this.P = new Float32Array(this.cells.length * 7 * 3); this.col = new Float32Array(this.cells.length * 7 * 3); this.I = new Float32Array(this.cells.length * 7);
+    this.Pt = new Float32Array(this.cells.length * 3); this.ct = new Float32Array(this.cells.length * 3); this.It = new Float32Array(this.cells.length);
+    const o = F.pd.outcomes, items = [["reproduced", "teal", o.reproduced], ["same direction only", "pale", o.direction_only], ["not reproduced", "slate", o.not_reproduced], ["contradicted", "coral", o.contradicted]];
+    $("rt-legend").innerHTML = items.map(([l, c, n]) => `<div style="display:flex;gap:14px;align-items:baseline"><span style="color:var(--${c});font-size:26px;text-shadow:0 0 12px currentColor">&#9679;</span><span class="mid shadow">${fmt(n)}</span><span class="small shadow">${l}</span></div>`).join("");
+  },
+  draw(fr, st, T) {
+    const fly = REDUCED ? 1 : ease(Math.max(0, st.t), 0, 22), zc = -2 - 24 * fly;
+    const cam = new Camera([6 - 4 * fly + 0.4 * Math.sin(T * 0.2), 3.2 + 1.2 * E(st, 1, 0, 4), zc + 7.5], [0, 0.2, zc - 4], 44);
+    dust(fr, cam, T);
+    const untested = [], t0 = since(st, 0), t1 = since(st, 1);
+    let n = 0, m = 0;
+    this.cells.forEach((c, i) => {
+      if (c.k === 0) { untested.push(i); return; }
+      const tt = c.own ? t0 : t1;
+      const g = tt < 0 ? 0 : REDUCED ? 1 : easeOut(tt - c.a, 0, 0.7);
+      if (g <= 0.01) { untested.push(i); return; }
+      const col = OUTCOME_COL[c.k], flash = 1 + 2.5 * Math.exp(-Math.max(0, tt - c.a) * 4), h = c.h * g;
+      for (let s = 0; s < 6; s++) { const f = (s + 0.5) / 6; this.P.set([c.x, h * f, c.z], 3 * n); this.col.set(col, 3 * n); this.I[n] = 0.16 * flash; n++; }
+      this.Pt.set([c.x, h, c.z], 3 * m); this.ct.set(col, 3 * m); this.It[m] = 0.55 * flash * (c.own && st.step === 0 ? 1.6 : 1); m++;
+    });
+    const U = new Float32Array(untested.length * 3); untested.forEach((i, j) => U.set(this.base.subarray(3 * i, 3 * i + 3), 3 * j));
+    fr.pts(cam, U, { col: C.faint, inten: 0.10, size: 0.012, maxR: 2.5, fade: [2, 40] });
+    fr.pts(cam, this.P, { n, col: this.col, inten: this.I, size: 0.016, maxR: 3, fade: [2, 40] });
+    fr.pts(cam, this.Pt, { n: m, col: this.ct, inten: this.It, size: 0.03, maxR: 6, fade: [2, 40] });
+  },
+  layout(st) { $("rt-count").textContent = fmt(F.pd.tests * E(st, 1, 0.5, 9)); },
+};
+
+// ---------------------------------------------------------------- 8 rating: forest plot, verdict, certainty
+SCENES.rating = {
+  notes: ["The results are pooled across datasets by meta-analysis, and each claim receives a verdict and a certainty, in the spirit of the GRADE framework.",
+    "Here, three microglial genes rise in sixteen datasets. Pooled, the increase holds: supported, with high certainty.",
+    "Certainty drops when datasets disagree, when the evidence comes from other regions, when there are too few donors, or when it comes from the source cohort itself."],
+  init() {
+    const f = DATA.forest; this.rows = f.rows.slice().sort((a, b) => b.effect - a.effect); this.pool = f.pooled;
+    let lo = 0, hi = this.pool.hi;
+    this.rows.forEach(r => { lo = Math.min(lo, r.effect - 1.96 * r.se); hi = Math.max(hi, r.effect + 1.96 * r.se); });
+    lo = Math.max(lo, -0.6); hi = Math.min(hi, 1.8);
+    this.X = v => 620 + (v - lo) / (hi - lo) * 620; this.lo = lo; this.hi = hi;
+    const n = this.rows.length; this.Y = i => 214 + i * (560 / (n - 1));
+    this.poolY = this.Y(n - 1) + 74;
+    $("ra-sub").textContent = `${f.claim_id} · Parkinson's disease vs control · ${n} datasets`;
+    const host = $("ra-labels"), mk = (txt, cls, x, y, anchor, st, d) => { const el = document.createElement("div"); el.className = "lab " + cls; el.innerHTML = txt; host.appendChild(el); return { el, x, y, anchor, st, d }; };
+    this.labs = this.rows.map((r, i) => mk(r.dataset, "small shadow", 596, this.Y(i), "r", 0, 0.2 + 0.08 * i));
+    this.labs.forEach(l => { l.el.style.fontSize = "19px"; });
+    this.labs.push(mk("pooled", "teal shadow", 596, this.poolY, "r", 1, 0.2), mk(`${this.pool.est.toFixed(2)} &nbsp;[${this.pool.lo.toFixed(2)}, ${this.pool.hi.toFixed(2)}]`, "shadow", this.X(this.pool.hi) + 26, this.poolY, "l", 1, 0.6));
+    this.labs[this.labs.length - 2].el.style.font = "700 22px/1 var(--display)"; this.labs[this.labs.length - 1].el.style.font = "600 22px/1 var(--display)";
+    this.labs.push(mk("lower in PD", "small shadow", this.X(lo) + 60, this.poolY + 72, "c", 0, 0.4), mk("higher in PD", "small shadow", this.X(hi) - 60, this.poolY + 72, "c", 0, 0.4));
+    const R = rng(8); this.fl = new Float32Array(n * 12).map(() => R.u());
+  },
+  draw(fr, st, T) {
+    const cam = Camera.orbit(0, 0, 9, [0, 0, 0], 40); dust(fr, cam, T);
+    const a0 = E(st, 0, 0.3, 1.2), x0 = this.X(0), yb = this.poolY + 40;
+    fr.line2d(x0, 190, x0, yb, C.muted, 0.5 * a0, 0.8);
+    fr.line2d(this.X(this.lo), yb, this.X(this.hi), yb, C.faint, 0.6 * a0, 0.7);
+    const pool = E(st, 1, 0, 1.2), px = this.X(this.pool.est), py = this.poolY;
+    this.rows.forEach((r, i) => {
+      const g = E(st, 0, 0.2 + 0.08 * i, 0.9 + 0.08 * i), y = this.Y(i), col = OUTCOME_COL[{ reproduced: 4, direction_only: 3, not_reproduced: 2, contradicted: 1 }[r.outcome] || 2];
+      if (g <= 0.01) return;
+      const a = this.X(r.effect - 1.96 * r.se), b = this.X(r.effect + 1.96 * r.se), xm = this.X(r.effect);
+      fr.line2d(lerp(xm, a, g), y, lerp(xm, b, g), y, col, 0.9 * g, 0.9);
+      fr.splat(xm, y, col, 1.6 * g, 3.2 + 2 * Math.min(1, 0.08 / r.se));
+      if (pool > 0 && pool < 1) for (let j = 0; j < 12; j++) {
+        const u = clamp01(pool * 1.4 - this.fl[i * 12 + j] * 0.4), k = smooth(u);
+        if (u <= 0 || u >= 1) continue;
+        fr.splat(lerp(xm, px, k) + 30 * Math.sin(PI * k) * (this.fl[i * 12 + j] - 0.5), lerp(y, py, k), col, 0.9 * Math.sin(PI * u), 2.2);
+      }
+    });
+    if (pool > 0.01) {
+      const lo = this.X(this.pool.lo), hi = this.X(this.pool.hi), h = 16 * pool;
+      for (let j = 0; j <= 40; j++) { const u = j / 40, x = lerp(lo, hi, u), hh = h * (1 - Math.abs(2 * u - 1)); fr.line2d(x, py - hh, x, py + hh, C.teal, 0.5 * pool, 1.0, 2); }
+      fr.splat(px, py, C.teal, 2.2 * pool, 6);
+    }
+  },
+  layout(st) {
+    this.labs.forEach(l => placeLab(l.el, l.x, l.y, E(st, l.st, l.d, l.d + 0.6), l.anchor));
+    const t2 = since(st, 2), dots = [...$("ra-dots").children];
+    let meter = 4;
+    for (let k = 0; k < 4; k++) meter -= 0.75 * (st.step < 2 ? 0 : REDUCED ? 1 : easeOut(t2, 0.3 + 1.0 * k, 0.9 + 1.0 * k));
+    dots.forEach((d, i) => { d.style.opacity = (0.15 + 0.85 * clamp01(meter - i)).toFixed(2); });
+    $("ra-cert").textContent = st.step < 2 ? "HIGH CERTAINTY" : meter > 3 ? "HIGH CERTAINTY" : meter > 2 ? "MODERATE CERTAINTY" : meter > 1.2 ? "LOW CERTAINTY" : "VERY LOW CERTAINTY";
+  },
+};
+
+// ---------------------------------------------------------------- 9 results: two verdict rings
+function ringPoints(counts, per, seed) {
+  const R = rng(seed), keys = VERDICT_ORDER.filter(k => counts[k]), tot = keys.reduce((s, k) => s + counts[k], 0);
+  const n = tot * per, P = new Float32Array(n * 3), col = new Float32Array(n * 3), grp = new Uint8Array(n), h = new Float32Array(n);
+  let a0 = 0, o = 0;
+  keys.forEach((k, gi) => {
+    const c = counts[k], span = 2 * PI * c / tot;
+    for (let j = 0; j < c; j++) for (let q = 0; q < per; q++) {
+      const ang = a0 + (j + R.u()) / c * span * 0.985 + span * 0.0075, r = 1.45 + 0.9 * R.u();
+      P.set([Math.cos(ang) * r, R.u(), Math.sin(ang) * r], 3 * o); col.set(VERDICT_COL[k], 3 * o); grp[o] = VERDICT_ORDER.indexOf(k); h[o] = R.u(); o++;
+    }
+    a0 += span;
+  });
+  return { n, P, col, grp, h };
+}
+SCENES.results = {
+  notes: ["One framework, two diseases. In Parkinson's disease, three hundred and seventy-seven published claims meet eighteen datasets: one hundred and thirty-six are supported, one hundred and four inconclusive, and only a handful contradicted.",
+    "In Alzheimer's disease, two hundred and four claims from eight papers, set up with configuration and a few hundred lines of field-specific code.",
+    "Untested does not mean false: it shows where new data are needed."],
+  init() {
+    this.pd = ringPoints(F.pd.verdicts, 34, 1); this.ad = ringPoints(F.ad.verdicts, 34, 2);
+    this.Q = new Float32Array(Math.max(this.pd.n, this.ad.n) * 3); this.I = new Float32Array(Math.max(this.pd.n, this.ad.n));
+    const leg = (id, v) => { $(id).innerHTML = VERDICT_ORDER.filter(k => v[k]).map(k => `<i style="color:${css(VERDICT_COL[k])};background:${css(VERDICT_COL[k])}"></i><b class="shadow">${v[k]}</b><span class="shadow">${k.toLowerCase()}</span>`).join(""); };
+    leg("leg-pd", F.pd.verdicts); leg("leg-ad", F.ad.verdicts);
+    $("res-pd").innerHTML = `<div class="shadow" style="font:700 56px/1 var(--display)">${F.pd.claims}</div><div class="small shadow" style="font-size:18px">Parkinson's claims &middot; ${F.pd.datasets} datasets</div>`;
+    $("res-ad").innerHTML = `<div class="shadow" style="font:700 46px/1 var(--display)">${F.ad.claims}</div><div class="small shadow" style="font-size:17px">Alzheimer's claims &middot; ${F.ad.datasets} datasets</div>`;
+  },
+  ring(fr, cam, R, center, scale, rise, T, untestedPulse) {
+    const spin = T * 0.06;
+    for (let i = 0; i < R.n; i++) {
+      const g = rise(R.grp[i]), unt = R.grp[i] === 6;
+      const x = R.P[3 * i], z = R.P[3 * i + 2], ca = Math.cos(spin), sa = Math.sin(spin);
+      this.Q[3 * i] = (ca * x - sa * z) * scale + center[0];
+      this.Q[3 * i + 1] = R.h[i] * 0.55 * (0.25 + 0.75 * g) * (unt ? 0.35 : 1) * scale + center[1];
+      this.Q[3 * i + 2] = (sa * x + ca * z) * scale + center[2];
+      this.I[i] = 0.11 * (0.35 + 0.65 * g) * (g > 0.01 ? 1 : 0) * (unt ? 1 + untestedPulse * (0.6 + 0.4 * Math.sin(T * 3)) : 1);
+    }
+    fr.pts(cam, this.Q, { n: R.n, col: R.col, inten: this.I, size: 0.012, maxR: 4 });
+  },
+  draw(fr, st, T) {
+    const cam = Camera.orbit(3 * Math.sin(T * 0.1), 24, 10.4, [0, -0.2, 0], 40); this.cam = cam;
+    dust(fr, cam, T);
+    const up = E(st, 2, 0, 1);
+    this.ring(fr, cam, this.pd, [-2.25, 0, 0], 0.82, k => E(st, 0, 0.25 * k, 0.25 * k + 1.2), T, up);
+    this.ring(fr, cam, this.ad, [2.25, 0, 0], 0.66, k => E(st, 1, 0.25 * k, 0.25 * k + 1.2), T, up);
+  },
+  layout(st) {
+    if (!this.cam) return;
+    const a = this.cam.project([-2.25, 0.12, 0]), b = this.cam.project([2.25, 0.1, 0]);
+    placeLab($("res-pd"), a[0], a[1], E(st, 0, 0.3, 1.3)); placeLab($("res-ad"), b[0], b[1], E(st, 1, 0.3, 1.3));
+  },
+};
+
+// ---------------------------------------------------------------- 10 living: two datasets become five
+const LIVING_BEFORE = { "Supported": 62, "Supported (no effect)": 1, "Partly supported": 2, "Inconclusive": 57, "No effect": 0, "Contradicted": 1, "Untested": 81 };
+const LIVING_MOVES = [["Supported", "Inconclusive", 13], ["Inconclusive", "Supported", 6], ["Inconclusive", "No effect", 3], ["Inconclusive", "Contradicted", 1],
+  ["Partly supported", "Inconclusive", 1], ["Untested", "Inconclusive", 1], ["Contradicted", "Untested", 1]];
+const HIGH_AFTER = { "Supported": 11, "Supported (no effect)": 1, "Inconclusive": 5, "No effect": 1 };
+SCENES.living = {
+  notes: ["Because every test is code and every dataset is harmonised, the evidence stays alive.",
+    "When the Alzheimer's corpus grew from two datasets to five, twenty-six claims changed verdict: thirteen supported claims became inconclusive, six inconclusive ones became supported, and eighteen claims reached high certainty for the first time.",
+    "And any new idea can be tested across every dataset at once."],
+  init() {
+    const before = []; for (const [v, n] of Object.entries(LIVING_BEFORE)) for (let j = 0; j < n; j++) before.push(v);
+    const after = before.slice();
+    for (const [a, b, n] of LIVING_MOVES) { let k = 0; for (let i = 0; i < before.length && k < n; i++) if (before[i] === a && after[i] === a) { after[i] = b; k++; } }
+    const n = before.length, moved = before.map((v, i) => v !== after[i]);
+    const slots = v => { const ang = new Float32Array(n); let a0 = 0; for (const k of VERDICT_ORDER) { const idx = []; v.forEach((x, i) => { if (x === k) idx.push(i); }); const span = 2 * PI * idx.length / n; idx.forEach((i, j) => { ang[i] = a0 + (j + 0.5) / idx.length * span; }); a0 += span; }
+      return [...Array(n).keys()].map(i => { const r = 1.75 + 0.22 * (i % 3); return [Math.cos(ang[i]) * r, 0, Math.sin(ang[i]) * r]; }); };
+    this.s0 = slots(before); this.s1 = slots(after);
+    const high = new Array(n).fill(false);
+    for (const [v, k] of Object.entries(HIGH_AFTER)) { const idx = [...Array(n).keys()].filter(i => after[i] === v && moved[i]).concat([...Array(n).keys()].filter(i => after[i] === v && !moved[i])).slice(0, k); idx.forEach(i => { high[i] = true; }); }
+    Object.assign(this, { before, after, moved, high, n });
+    let r = 0; this.rank = moved.map(m => m ? r++ : -1);
+    const R = rng(5); this.ball = new Float32Array(n * 30 * 3).map(() => R.n() * 0.05);
+    const names = [["SEA-AD", 84], ["PsychAD", 634], ["Leng 2021", 10], ["Lau 2020", 21], ["Sun 2023", 424]], host = $("lv-labels");
+    this.blobs = names.map(([nm, dn], k) => { const m = Math.round(400 + 900 * Math.sqrt(dn / 634)), B = new Float32Array(m * 3);
+      for (let i = 0; i < m; i++) { let v = [R.n(), R.n(), R.n()]; const l = Math.hypot(...v), s = 0.30 * Math.cbrt(R.u()); B.set(v.map(x => x / l * s), 3 * i); }
+      const el = document.createElement("div"); el.className = "lab shadow"; el.style.font = "600 20px/1 var(--display)"; el.style.color = k < 2 ? "var(--ink)" : "var(--amber)"; el.textContent = nm; host.appendChild(el);
+      return { nm, m, B, hue: hsv(0.08 + 0.17 * k, 0.5, 1), el }; });
+    this.vl = ["Supported", "Inconclusive", "Untested", "No effect"].map(v => { const el = document.createElement("div"); el.className = "lab shadow"; el.style.font = "600 26px/1 var(--display)"; el.style.color = css(VERDICT_COL[v]); host.appendChild(el); return { v, el }; });
+    this.Q = new Float32Array(1400 * 3); this.P = new Float32Array(n * 30 * 3); this.C = new Float32Array(n * 30 * 3); this.I = new Float32Array(n * 30);
+  },
+  mv(st) { const t1 = since(st, 1); return this.moved.map((m, i) => !m || st.step < 1 ? 0 : REDUCED ? 1 : ease(t1, 1.8 + 0.16 * this.rank[i], 3.6 + 0.16 * this.rank[i])); },
+  draw(fr, st, T) {
+    const cam = Camera.orbit(8 * Math.sin(T * 0.15), 30, 9.0, [0, 0.3, 0], 40); this.cam = cam;
+    dust(fr, cam, T);
+    this.blobs.forEach((b, k) => {
+      const joined = k < 2 ? E(st, 0, 0.2, 1.2) : E(st, 1, 0.5 * (k - 2), 1.6 + 0.5 * (k - 2));
+      b.j = joined;
+      if (joined <= 0) return;
+      const home = [(k - 2) * 1.25, 2.55, -0.6], c = home.map((v, d) => v + [6, 2.5, -4][d] * (1 - (k < 2 ? 1 : joined)));
+      for (let i = 0; i < b.m; i++) for (let d = 0; d < 3; d++) this.Q[3 * i + d] = c[d] + b.B[3 * i + d] * (1 + 0.04 * Math.sin(T * 2 + k));
+      fr.pts(cam, this.Q, { n: b.m, col: b.hue, inten: 0.14 * (k < 2 ? joined : 1), size: 0.008, maxR: 4 });
+      b.c = c;
+    });
+    const mv = this.mv(st), at = (i, m) => { const a = this.s0[i], b = this.s1[i]; return [lerp(a[0], b[0], m), 1.1 * Math.sin(PI * m), lerp(a[2], b[2], m)]; };
+    for (const lag of [0.04, 0.08, 0.12, 0.16, 0.2]) for (let i = 0; i < this.n; i++) {
+      if (!this.moved[i] || mv[i] <= lag || mv[i] >= 1) continue;
+      const p = at(i, Math.max(0, mv[i] - lag)); fr.pts(cam, p, { col: VERDICT_COL[this.after[i]], inten: 0.5 * (1 - lag * 4), size: 0.03, maxR: 5 });
+    }
+    const hi = E(st, 1, 4.0, 5.2); let o = 0;
+    for (let i = 0; i < this.n; i++) {
+      const p = at(i, mv[i]), c = mix3(VERDICT_COL[this.before[i]], VERDICT_COL[this.after[i]], mv[i]);
+      const I = (0.14 + 0.35 * (this.moved[i] ? Math.sin(PI * mv[i]) : 0) + 0.25 * (this.high[i] ? hi : 0)) * E(st, 0, 0.3, 1.3);
+      for (let q = 0; q < 30; q++, o++) { for (let d = 0; d < 3; d++) { this.P[3 * o + d] = p[d] + this.ball[3 * o + d]; this.C[3 * o + d] = c[d]; } this.I[o] = I; }
+    }
+    fr.pts(cam, this.P, { n: o, col: this.C, inten: this.I, size: 0.014, maxR: 4 });
+    const q = E(st, 2, 0.2, 1.0);
+    if (q > 0.01) {
+      const src = [3.8, 1.5, 0.8];
+      this.blobs.forEach((b, k) => {
+        const home = [(k - 2) * 1.25, 2.55, -0.6], L = new Float32Array(40 * 3);
+        for (let j = 0; j < 40; j++) for (let d = 0; d < 3; d++) L[3 * j + d] = src[d] + (home[d] - src[d]) * j / 39;
+        fr.pts(cam, L, { col: C.lilac, inten: 0.25 * q, size: 0.012, maxR: 3 });
+        const ph = ((T * 0.9) + k * 0.13) % 1; fr.pts(cam, src.map((v, d) => v + (home[d] - v) * ph), { col: C.lilac, inten: 1.4 * q, size: 0.05, maxR: 8 });
+      });
+    }
+    this.mvNow = mv;
+  },
+  layout(st) {
+    if (!this.cam) return;
+    this.blobs.forEach((b, k) => { if (!b.c || !(b.j > 0)) { b.el.style.opacity = 0; return; } const [x, y] = this.cam.project([b.c[0], b.c[1] - 0.45, b.c[2]]); placeLab(b.el, x, y, k < 2 ? E(st, 0, 0.5, 1.3) : b.j); });
+    $("lv-n").textContent = since(st, 1) > 1.6 || (st.step >= 1 && REDUCED) ? "5 datasets" : "2 datasets"; $("lv-n").style.color = $("lv-n").textContent[0] === "5" ? "var(--amber)" : "";
+    const mv = this.mvNow || new Array(this.n).fill(0);
+    this.vl.forEach(({ v, el }) => {
+      let cur = 0; for (let i = 0; i < this.n; i++) cur += (this.before[i] === v ? 1 - mv[i] : 0) + (this.after[i] === v ? mv[i] : 0);
+      const idx = [...Array(this.n).keys()].filter(i => this.after[i] === v); if (!idx.length) { el.style.opacity = 0; return; }
+      let sx = 0, sz = 0; idx.forEach(i => { const a = Math.atan2(this.s1[i][2], this.s1[i][0]); sx += Math.cos(a); sz += Math.sin(a); });
+      const am = Math.atan2(sz, sx), [x, y] = this.cam.project([Math.cos(am) * 2.8, 0, Math.sin(am) * 2.8]);
+      el.textContent = `${v.toLowerCase()}  ${Math.round(cur)}`;
+      placeLab(el, x, y, E(st, 0, 0.6, 1.4) * (v === "No effect" ? E(st, 1, 1.8, 3.8) : 1));
+    });
+    const [qx, qy] = this.cam.project([3.8, 1.5, 0.8]); placeLab($("lv-q"), qx, qy + 44, E(st, 2, 0.2, 1.0));
+  },
+};
+
+// ---------------------------------------------------------------- 11 question: the agent at work
+SCENES.question = {
+  notes: ["This is where the AI agent comes in. Ask a question, in plain language.",
+    "If the claim database already holds the answer, the agent replies with the verdict, its certainty, and the claims it rests on.",
+    "If not, it designs a new donor-level analysis with the registry's methods, runs it across the whole corpus, rates the result like any other claim, and stores it, so the next person gets the answer at once."],
+  init() { this.oct = new Octopus(28000, 3); this.cards = pieceCards($("q-cards")); const R = rng(12); this.ph = new Float32Array(120).map(() => R.u()); },
+  ev(st) {
+    const ev = [];
+    if (st.step >= 1) ev.push([1, 0.4, "user", "agent"], [1, 1.6, "agent", "db"], [1, 3.4, "db", "agent"], [1, 4.5, "agent", "user"]);
+    if (st.step >= 2) ev.push([2, 0.6, "user", "agent"], [2, 2.0, "agent", "db"], [2, 4.0, "agent", "registry"], [2, 5.6, "registry", "engine"], [2, 7.2, "engine", "corpus"], [2, 9.0, "engine", "db"], [2, 10.6, "db", "agent"]);
+    return ev;
+  },
+  draw(fr, st, T) {
+    const c0 = Camera.orbit(4 * Math.sin(T * 0.15), 7, 11.8, [0, -0.05, 0], 40), cam = c0.shifted(2.3); this.cam = cam;
+    dust(fr, cam, T);
+    const busy = { db: 0, corpus: 0, registry: 0, agent: 0 }, ev = this.ev(st);
+    for (const [k, t0, , b] of ev) if (b in busy) { const t = since(st, k); busy[b] = Math.max(busy[b], fade(t, t0 + 0.8, t0 + 1.1, t0 + 2.0, t0 + 2.6)); }
+    this.glow = PIECES.map(p => busy[p.key]);
+    const center = [0, 0.05, 0], tw = cardTargets(PIECES, [1, 1, 1, 1]);
+    const P = this.oct.update(T, center, 1, tw.targets, tw.weights);
+    fr.pts(cam, P, { col: this.oct.col, inten: this.oct.inten, mul: 0.1, size: 0.0045, maxR: 5 });
+    tentaclePulses(fr, cam, this.oct, T, tw, center, [1, 1, 1, 1], this.ph, this.glow.map(g => g > 0.2));
+    const scr = {}; PIECES.forEach(p => { const q = cam.project(p.pos); scr[p.key] = [q[0], q[1]]; });
+    const e = cam.project([0, 0.3, 0]); scr.engine = [e[0], e[1]]; scr.user = [1565, 960]; this.scr = scr;
+    for (const [k, t0, a, b] of ev) {
+      const u = clamp01((since(st, k) - t0) / 1.0); if (u <= 0 || u >= 1 || REDUCED) continue;
+      const A = scr[a], B = scr[b], mid = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2 - 90], col = k === 2 ? C.lilac : C.agent;
+      const kq = smooth(u), bz = s => [(1 - s) ** 2 * A[0] + 2 * (1 - s) * s * mid[0] + s * s * B[0], (1 - s) ** 2 * A[1] + 2 * (1 - s) * s * mid[1] + s * s * B[1]];
+      for (let j = 0; j < 14; j++) { const s = Math.max(0, kq - 0.12) + (kq - Math.max(0, kq - 0.12)) * j / 13, p = bz(s); fr.splat(p[0], p[1], col, 0.2 + 1.4 * j / 13, 2 + 5 * j / 13); }
+      const p = bz(kq); fr.splat(p[0], p[1], C.ink, 2.5, 5);
+    }
+    const ua = E(st, 0, 0.4, 1.2); fr.splat(1565, 916, C.ink, 1.6 * ua, 12); fr.line2d(1531, 966, 1599, 966, C.ink, 1.2 * ua, 1.2);
+    const t2 = since(st, 2), run = st.step >= 2 ? (REDUCED ? 0 : fade(t2, 7.8, 8.2, 9.0, 9.6)) : 0;
+    if (run > 0.01) { const c = scr.corpus; for (let k = 0; k < 23; k++) fr.splat(c[0] - 150 + (k % 8) * 42, c[1] + 120 + Math.floor(k / 8) * 34, C.sky, 2.2 * run * ease(t2, 7.8 + 0.05 * k, 8.1 + 0.05 * k), 6); }
+  },
+  layout(st) {
+    if (!this.cam) return;
+    layoutCards(this.cards, this.cam, [1, 1, 1, 1].map(() => E(st, 0, 0.2, 1.0)), this.glow || [0, 0, 0, 0]);
+    const s = this.scr, t1 = since(st, 1), t2 = since(st, 2), last = st.step >= 2 && st.at[2] < -100;
+    const lab = (id, key, a, dy = -175) => placeLab($(id), s[key][0], s[key][1] + dy, a);
+    lab("q-l1", "db", st.step < 1 ? 0 : st.step === 1 ? (REDUCED ? 1 : ease(t1, 4.2, 4.8)) : 1 - ease(t2, 0, 0.6));
+    lab("q-l2", "db", st.step < 2 || REDUCED ? 0 : fade(t2, 2.9, 3.3, 4.4, 5.0));
+    lab("q-l3", "registry", st.step < 2 || REDUCED ? 0 : fade(t2, 4.9, 5.3, 7.2, 7.8));
+    lab("q-l4", "corpus", st.step < 2 || REDUCED ? 0 : fade(t2, 7.8, 8.2, 9.0, 9.6), 225);
+    lab("q-l5", "db", st.step < 2 ? 0 : REDUCED || last ? 1 : ease(t2, 9.9, 10.3));
+  },
+};
+
+// ---------------------------------------------------------------- 12 the whole picture (the framework drawing)
+SCENES.picture = {
+  notes: ["The whole framework on one page: papers become claims, public datasets become the corpus, best practice becomes the registry, and the agent works through all three.",
+    "1. You ask a question in plain language; the AI agent takes it.", "2. The agent searches the claim database.",
+    "3. Found: it answers with the verdict, its certainty and the claims it rests on.", "4. Not found: it picks calibrated methods from the method registry,",
+    "5. runs a new donor-level analysis in every dataset of the corpus,", "6. rates the result like a claim, stores it as a finding, and answers you."],
+  CARDS: { db: [330, 300], corpus: [330, 780], registry: [1590, 300], agent: [1590, 780] },
+  init() {
+    this.oct = new Octopus(36000, 9);
+    const host = $("dr-cards");
+    this.cards = pieceCards(host);
+    this.cards.forEach((el, i) => { const [cx, cy] = this.CARDS[PIECES[i].key]; el.style.transform = `translate(${cx - 220}px, ${cy - 131}px) scale(1.182)`; });
+    const svg = $("dr-svg"), pk = "#FF7EB6";
+    const paths = [
+      [[1550, 990], [1550, 975], [1550, 935], true], [[1330, 690], [960, 180], [590, 300], true], null,
+      [[1680, 627], [1680, 540], [1680, 453], false], [[905, 560], [760, 660], [592, 735], false], [[905, 395], [760, 330], [592, 300], false]];
+    const badges = [[1516, 985], [960, 230], [640, 230], [1712, 540], [800, 600], [780, 330]];
+    let h = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${pk}"/></marker>` +
+      `<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+    paths.forEach((p, i) => { if (!p) return; const [a, c, b, two] = p;
+      h += `<path id="dp${i}" d="M${a[0]},${a[1]} Q${c[0]},${c[1]} ${b[0]},${b[1]}" fill="none" stroke="${pk}" stroke-width="2.4" stroke-dasharray="10 9" marker-end="url(#ah)" ${two ? 'marker-start="url(#ah)"' : ""} filter="url(#gl)" opacity="0"/>`; });
+    badges.forEach(([x, y], i) => { h += `<g id="db${i}" opacity="0" filter="url(#gl)"><circle cx="${x}" cy="${y}" r="17" fill="#0A0E1A" stroke="${pk}" stroke-width="3"/><text x="${x}" y="${y + 6.5}" text-anchor="middle" fill="${pk}" font-family="Red Hat Display, sans-serif" font-weight="700" font-size="19">${i + 1}</text></g>`; });
+    svg.innerHTML = h;
+    $("dr-legend").innerHTML = `<div class="tag pink" style="font-size:15px;margin-bottom:8px">When you ask a question</div>` +
+      this.notes.slice(1).map((s, i) => `<div class="row" id="dl${i}"><b>${i + 1}</b><span>${s.slice(3)}</span></div>`).join("");
+  },
+  world(x, y) { const dist = 9.6, f = 0.5 * H / Math.tan(38 * PI / 360); return [(x - W / 2) * dist / f, -(y - H / 2) * dist / f, 0]; },
+  draw(fr, st, T) {
+    const cam = new Camera([0, 0, 9.6], [0, 0, 0], 38);
+    dust(fr, cam, T, 0.07);
+    const targets = new Array(8).fill(null), weights = new Float32Array(8);
+    PIECES.forEach(p => { const [cx, cy] = this.CARDS[p.key], ex = cx + (cx < 960 ? 260 : -260) - (cx < 960 ? 14 : -14); targets[p.k] = this.world(ex, cy + 40); weights[p.k] = 1; });
+    const P = this.oct.update(T, this.world(960, 470), 1.0, targets, weights);
+    fr.pts(cam, P, { col: this.oct.col, inten: this.oct.inten, mul: 0.1, size: 0.0045, maxR: 5 });
+    fr.splat(1590, 994, C.ink, 1.6 * E(st, 0, 0.3, 1), 10); fr.line2d(1564, 1028, 1616, 1028, C.ink, 1.2 * E(st, 0, 0.3, 1), 1.2);
+  },
+  layout(st) {
+    const a = E(st, 0, 0, 0.8); this.cards.forEach(el => { el.style.opacity = a; });
+    const map = [0, 1, 1, 3, 4, 5];
+    for (let i = 0; i < 6; i++) {
+      const on = E(st, i + 1, 0, 0.6), hot = st.step === i + 1;
+      const pth = document.getElementById("dp" + map[i]); if (pth && i !== 2) pth.setAttribute("opacity", on.toFixed(2));
+      document.getElementById("db" + i).setAttribute("opacity", on.toFixed(2));
+      const row = $("dl" + i); if (row) row.classList.toggle("hot", hot || st.step === 0);
+    }
+  },
+};
+
+// ---------------------------------------------------------------- 13 open outputs: the knowledge graph
+SCENES.outputs = {
+  notes: ["Everything is open: the claim database, a knowledge graph that links claims, genes, cell types, regions and datasets, a browsable atlas, and a server that any AI assistant can query, with cited evidence."],
+  KC: { claim: C.teal, gene: C.violet, dataset: C.amber, cell: C.coral, region: C.sky, statement: C.ink, paper: hex("#FFE082"), theme: C.pale, background: C.muted },
+  init() {
+    const g = DATA.kg, n = g.nodes.length; this.n = n;
+    this.P0 = new Float32Array(n * 3); this.col = new Float32Array(n * 3); this.size = new Float32Array(n); this.deg = new Float32Array(n);
+    g.nodes.forEach((v, i) => { this.P0.set(v.xyz.map(x => x * 2), 3 * i); this.col.set(this.KC[v.kind] || C.muted, 3 * i); this.size[i] = 0.02 + 0.012 * Math.sqrt(v.deg); });
+    const order = [...Array(n).keys()].sort((a, b) => Math.hypot(...g.nodes[a].xyz) - Math.hypot(...g.nodes[b].xyz));
+    this.rank = new Float32Array(n); order.forEach((i, r) => { this.rank[i] = r / n; });
+    this.E = g.edges; this.P = new Float32Array(n * 3); this.I = new Float32Array(n);
+    $("kg-legend").innerHTML = [["claim", "claims"], ["gene", "genes"], ["cell", "cell types"], ["region", "regions"], ["dataset", "datasets"]]
+      .map(([k, l]) => `<span><span style="color:${css(this.KC[k])};text-shadow:0 0 10px currentColor">&#9679;</span> ${l}</span>`).join("");
+  },
+  draw(fr, st, T) {
+    const t = Math.max(0, since(st, 0)), az = -20 + 4.5 * t, c0 = Camera.orbit(az, 14 + 6 * Math.sin(T * 0.2), 6.6 - 1.3 * E(st, 0, 0, 12), [0, 0, 0], 40);
+    const cam = c0.shifted(1.25); dust(fr, cam, T);
+    const grow = E(st, 0, 0.3, 3.5), sc = 0.3 + 0.7 * EO(st, 0, 0.2, 3.0);
+    for (let i = 0; i < this.n; i++) {
+      const vis = clamp01((grow * 1.15 - this.rank[i]) / 0.15);
+      for (let d = 0; d < 3; d++) this.P[3 * i + d] = this.P0[3 * i + d] * sc;
+      this.I[i] = 0.6 * vis * (1 + 0.25 * Math.sin(T * 2.5 + i));
+    }
+    const visOf = i => clamp01((grow * 1.15 - this.rank[i]) / 0.15);
+    for (const [a, b] of this.E) {
+      const ev = Math.min(visOf(a), visOf(b)); if (ev <= 0.05) continue;
+      const pa = [this.P[3 * a], this.P[3 * a + 1], this.P[3 * a + 2]], pb = [this.P[3 * b], this.P[3 * b + 1], this.P[3 * b + 2]];
+      fr.line3d(cam, pa, pb, mix3(this.col.subarray(3 * a, 3 * a + 3), this.col.subarray(3 * b, 3 * b + 3), 0.5), 0.10 * ev, 0.7, 3.5);
+    }
+    fr.pts(cam, this.P, { col: this.col, inten: this.I, size: this.size, maxR: 12 });
+  },
+};
+
+// ---------------------------------------------------------------- 14 where each piece lives
+const HOMES = [
+  { name: "Claim database", c: "var(--teal)", icon: "db",
+    form: "One YAML file per paper, checked against the claim schema, built into a <b>SQLite claim store</b> with TSV tables, JSON-LD (schema.org ClaimReview) and an RO-Crate.",
+    where: `GitHub: <a href="https://github.com/sergiomarco25/pd-sc-claims/tree/main/release" target="_blank" rel="noopener">pd-sc-claims / release</a> and <a href="https://github.com/sergiomarco25/ad-sc-claims/tree/main/claims" target="_blank" rel="noopener">ad-sc-claims / claims</a>`,
+    pills: [["pub", "Public"], ["nxt", "Zenodo DOI per release: next"]] },
+  { name: "Data corpus", c: "var(--sky)", icon: "corpus",
+    form: "Raw data stay in their public archives (GEO, CELLxGENE, Synapse, ASAP CRN Cloud, Zenodo, Figshare). <b>One Python loader per dataset</b> and an inventory table rebuild the harmonised data, donor pseudobulk and edgeR fits with Snakemake.",
+    where: `Loaders and <span class="ccode">inventory/datasets.tsv</span> on GitHub; rebuilt objects on the HPC cluster`,
+    pills: [["pub", "Loaders public"], ["loc", "Harmonised objects: not hosted yet"]] },
+  { name: "Method registry", c: "var(--gold)", icon: "registry",
+    form: `One TOML file, <span class="ccode">methods.toml</span>: ${DATA.registry.n_tasks} analysis tasks, ${DATA.registry.n_methods} methods in tiers (primary, sensitivity, exploratory, excluded), each with its evidence, plus shuffled-label calibration.`,
+    where: `In the engine, <span class="ccode">src/claimstore/methods.toml</span>; rendered with <span class="ccode">cli.py registry</span>`,
+    pills: [["wip", "v" + DATA.registry.version + " in the working repository"], ["nxt", "Public with the next export"]] },
+  { name: "AI agent", c: "var(--pink)", icon: "agent",
+    form: "<b>Claude Code skills</b> (claim-replication, atlas-questions), an <b>MCP server</b> any assistant can query (stdio or HTTP), and an Ask box in the atlas.",
+    where: `Skills in <span class="ccode">.claude/skills</span> (<a href="https://github.com/sergiomarco25/pd-sc-claims/tree/main/.claude/skills/claim-replication" target="_blank" rel="noopener">claim-replication</a>); the server runs locally against a release store`,
+    pills: [["pub", "Skill public"], ["loc", "Server local until publication"]] },
+  { name: "Engine and workflow", c: "var(--violet)", icon: "registry",
+    form: "Python package <b>claimstore</b> with R scripts (edgeR, DESeq2, limma), a Snakemake workflow with a SLURM profile, pinned conda environments, and a template that starts a new field.",
+    where: `GitHub: <a href="https://github.com/sergiomarco25/pd-sc-claims" target="_blank" rel="noopener">pd-sc-claims</a> (<span class="ccode">src/claimstore</span>, <span class="ccode">workflow/</span>, <span class="ccode">template/</span>)`,
+    pills: [["pub", "Public"], ["pub", "Apache-2.0"]] },
+  { name: "Atlas and knowledge graph", c: "var(--lilac)", icon: "corpus",
+    form: "A static atlas page per field to browse, search and compare; the knowledge graph as GraphML and node-link JSON.",
+    where: `GitHub Pages: <a href="https://sergiomarco25.github.io/pd-sc-claims/" target="_blank" rel="noopener">pd-sc-claims</a> and <a href="https://sergiomarco25.github.io/ad-sc-claims/" target="_blank" rel="noopener">ad-sc-claims</a>; graph in pd-sc-claims / release`,
+    pills: [["pub", "Public"], ["pub", "Data CC BY 4.0"]] },
+];
+SCENES.homes = {
+  notes: ["Where each building block lives today.",
+    "The claim database is public in the two GitHub repositories, as YAML, a SQLite store, tables and linked data; a Zenodo DOI per release is the next step.",
+    "The data corpus stays in its public archives; what is shared is one loader per dataset, so anyone can rebuild it.",
+    "The method registry is one versioned TOML file in the engine; the AI agent is a set of Claude Code skills plus an MCP server; the engine, workflow, atlas and graph are public."],
+  init() {
+    $("homes").innerHTML = HOMES.map((h, i) => `<div class="card home-card" style="--c:${h.c}" data-in="0" data-d="${(0.3 + 0.18 * i).toFixed(2)}">` +
+      `<div class="hh">${icon(h.icon, h.c)}<div class="hn">${h.name}</div></div>` +
+      `<div class="lbl">Form</div><p>${h.form}</p><div class="lbl">Where</div><p>${h.where}</p>` +
+      `<div class="pills">${h.pills.map(([k, l]) => `<span class="pill ${k}">${l}</span>`).join("")}</div></div>`).join("");
+    this.oct = new Octopus(9000, 5);
+  },
+  draw(fr, st, T) {
+    const cam = new Camera([0, 0, 9.6], [0, 0, 0], 38), f = 0.5 * H / Math.tan(38 * PI / 360);
+    dust(fr, cam, T, 0.08);
+    const P = this.oct.update(T, [(170 - 960) * 9.6 / f, -(150 - 540) * 9.6 / f, 0], 0.42);
+    fr.pts(cam, P, { col: this.oct.col, inten: this.oct.inten, mul: 0.16 * E(st, 0, 0, 1), size: 0.004, maxR: 4 });
+  },
+};
+
+// ---------------------------------------------------------------- 15 close
+SCENES.end = {
+  notes: ["oktopy. Every claim. Every dataset. Donor by donor.", "A living record of what single-cell studies agree on, ready for the next field."],
+  init() { this.oct = new Octopus(34000, 4); },
+  draw(fr, st, T) {
+    const cam = Camera.orbit(-10 + 15 * Math.sin(T * 0.08), 6, 7.8, [2.15, 0.1, 0], 40); dust(fr, cam, T);
+    const P = this.oct.update(T, [0, 0.1, 0], 1.15);
+    fr.pts(cam, P, { col: this.oct.col, inten: this.oct.inten, mul: 0.1 * E(st, 0, 0, 1.2), size: 0.0045, maxR: 5 });
+  },
+};
+
+// ================================================================= deck controller
+const stage = $("stage"), slides = [...document.querySelectorAll(".slide")];
+const deck = slides.map((el, i) => {
+  const id = el.dataset.id, sc = SCENES[id];
+  return { el, id, i, title: el.dataset.title, sub: el.dataset.sub, sc, steps: stepsOf(id), anim: null, ready: false };
+});
+function stepsOf(id) { return { start: 1, need: 3, donors: 3, framework: 5, claims: 3, corpus: 3, registry: 5, retest: 3, rating: 3, results: 3, living: 3, question: 3, picture: 7, outputs: 1, homes: 1, end: 1 }[id] || 1; }
+function prep(d) {
+  if (d.ready) return; d.ready = true;
+  try { d.sc.init && d.sc.init(); } catch (e) { console.error("init " + d.id, e); }
+  d.anim = [...d.el.querySelectorAll("[data-in],[data-out]")].map(el => ({ el, inK: el.dataset.in != null ? +el.dataset.in : null, outK: el.dataset.out != null ? +el.dataset.out : null,
+    d: +(el.dataset.d || 0), fx: el.dataset.fx || "up", last: "" }));
+}
+let cur = 0, st = { t: 0, step: 0, at: [0] }, out = null, transAt = -10, T0 = performance.now() / 1000, lastT = 0;
+const fr = new Frame(), canvas = $("gl");
+let R = null; try { R = makeRenderer(canvas); } catch (e) { console.error(e); R = null; }
+if (!R) $("nogl").hidden = false;
+
+function domAnim(d, s, alpha) {
+  for (const a of d.anim) {
+    const p = a.inK == null ? 1 : E(s, a.inK, a.d, a.d + 0.7), q = a.outK == null ? 1 : 1 - E(s, a.outK, 0, 0.5), o = p * q;
+    let tr = "";
+    if (a.fx === "up") tr = `translateY(${(22 * (1 - p)).toFixed(1)}px)`; else if (a.fx === "left") tr = `translateX(${(-30 * (1 - p)).toFixed(1)}px)`;
+    else if (a.fx === "right") tr = `translateX(${(30 * (1 - p)).toFixed(1)}px)`; else if (a.fx === "scale") tr = `scale(${(0.92 + 0.08 * p).toFixed(3)})`;
+    const key = o.toFixed(3) + tr;
+    if (key !== a.last) { a.el.style.opacity = o.toFixed(3); if (a.fx !== "none") a.el.style.transform = tr; a.last = key; }
+  }
+  d.el.style.opacity = alpha.toFixed(3);
+}
+function setChrome() {
+  const d = deck[cur];
+  $("chapter").innerHTML = cur > 0 && cur < deck.length - 1 ? `<b>${String(cur).padStart(2, "0")}</b><i></i><span>${d.title}</span>` : "";
+  $("b-pos").innerHTML = `<b>${cur + 1}</b> / ${deck.length}`;
+  $("prog").firstElementChild.style.width = ((cur + (st.step + 1) / d.steps) / deck.length * 100).toFixed(2) + "%";
+  const notes = d.sc.notes || [];
+  $("notes").innerHTML = `<h3>${String(cur + 1).padStart(2, "0")} · ${d.title}</h3>` + notes.map((s, i) => s ? `<p${i === st.step ? ' style="color:var(--ink)"' : ""}>${s}</p>` : "").join("");
+  stage.setAttribute("aria-label", `Slide ${cur + 1} of ${deck.length}: ${d.title}`);
+  document.querySelectorAll("#ov-grid button").forEach((b, i) => b.classList.toggle("cur", i === cur));
+  try { history.replaceState(null, "", "#" + d.id); } catch (e) { /* hash routing is a convenience */ }
+}
+function go(i, complete) {
+  i = Math.max(0, Math.min(deck.length - 1, i));
+  if (i === cur && !complete) return;
+  const prev = deck[cur]; prep(deck[i]);
+  if (i !== cur) {
+    if (out && out.d !== deck[i]) { out.d.el.classList.remove("on"); out.d.el.style.opacity = 0; }
+    out = { d: prev, st }; transAt = performance.now() / 1000;
+  }
+  cur = i; const d = deck[i];
+  st = complete ? { t: 0, step: d.steps - 1, at: new Array(d.steps).fill(-1e3) } : { t: 0, step: 0, at: [0] };
+  d.el.classList.add("on"); setChrome();
+}
+function next() { const d = deck[cur]; if (st.step < d.steps - 1) { st.step++; st.at[st.step] = st.t; setChrome(); } else if (cur < deck.length - 1) go(cur + 1); }
+function prev() { if (st.step > 0) { st.step--; st.at[st.step] = -1e3; setChrome(); } else if (cur > 0) go(cur - 1, true); }
+function replay() { st = { t: 0, step: 0, at: [0] }; setChrome(); }
+
+function fit() {
+  const app = $("app"), cs = getComputedStyle(app), pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
+  const aw = app.clientWidth - pl - pr, ah = app.clientHeight, s = Math.min(aw / W, ah / H);
+  stage.style.transform = `translate(${(pl + (aw - W * s) / 2).toFixed(1)}px, ${((ah - H * s) / 2).toFixed(1)}px) scale(${s.toFixed(5)})`;
+  if (R) { const dpr = Math.min(window.devicePixelRatio || 1, 2); let w = Math.round(W * s * dpr), h = Math.round(H * s * dpr);
+    const cap = 2560 / w; if (cap < 1) { w = Math.round(w * cap); h = Math.round(h * cap); } R.resize(Math.max(64, w), Math.max(36, h)); }
+}
+window.addEventListener("resize", fit);
+
+function loop(now) {
+  const T = now / 1000 - T0, dt = Math.min(0.1, T - lastT); lastT = T;
+  st.t += dt; if (out) out.st.t += dt;
+  fr.reset();
+  const u = out ? clamp01((now / 1000 - transAt) / 0.8) : 1, k = smooth(u);
+  if (out) {
+    fr.alpha = 1 - k;
+    try { out.d.sc.draw(fr, out.st, T); } catch (e) { console.error(e); }
+    try { domAnim(out.d, out.st, 1 - k); out.d.sc.layout && out.d.sc.layout(out.st, T); } catch (e) { console.error(e); }
+    if (u >= 1) { out.d.el.classList.remove("on"); out = null; }
+  }
+  const d = deck[cur]; fr.alpha = out ? k : 1;
+  try { d.sc.draw(fr, st, T); } catch (e) { console.error(e); }
+  try { domAnim(d, st, out ? k : 1); d.sc.layout && d.sc.layout(st, T); } catch (e) { console.error(e); }
+  if (R) R.render(fr, T);
+  requestAnimationFrame(loop);
+}
+
+// ---------------------------------------------------------------- input
+const isUI = el => !!(el && el.closest && el.closest("a, button, input, #bar, #notes, #overview, #help"));
+window.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (!$("overview").hidden) { if (k === "Escape" || k === "o" || k === "O") { e.preventDefault(); toggleOv(false); } return; }
+  if (k === "ArrowRight" || k === "PageDown" || (k === " " && !e.shiftKey) || k === "ArrowDown" || k === "Enter") { if (k === "Enter" && isUI(document.activeElement)) return; e.preventDefault(); next(); }
+  else if (k === "ArrowLeft" || k === "PageUp" || (k === " " && e.shiftKey) || k === "ArrowUp" || k === "Backspace") { e.preventDefault(); prev(); }
+  else if (k === "Home") { e.preventDefault(); go(0); } else if (k === "End") { e.preventDefault(); go(deck.length - 1, true); }
+  else if (k === "n" || k === "N") toggleNotes(); else if (k === "o" || k === "O") toggleOv(true);
+  else if (k === "f" || k === "F") fullscreen(); else if (k === "r" || k === "R") replay();
+  else if (k === "b" || k === "B") { barPinnedHidden = !barPinnedHidden; showBar(); } else if (k === "?") toggleHelp();
+  else if (k === "Escape") { $("help").hidden = true; $("b-help").setAttribute("aria-pressed", "false"); }
+});
+stage.addEventListener("click", e => { if (isUI(e.target)) return; if (e.clientX < innerWidth * 0.18) prev(); else next(); });
+let tx = null, ty = null;
+stage.addEventListener("touchstart", e => { const t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
+stage.addEventListener("touchend", e => { if (tx == null) return; const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; tx = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); dx < 0 ? next() : prev(); } }, { passive: false });
+$("b-next").onclick = next; $("b-prev").onclick = prev; $("b-notes").onclick = () => toggleNotes(); $("b-ov").onclick = () => toggleOv(true);
+$("b-fs").onclick = fullscreen; $("b-help").onclick = toggleHelp;
+function toggleNotes() { const n = $("notes"); n.hidden = !n.hidden; $("b-notes").setAttribute("aria-pressed", String(!n.hidden)); }
+function toggleHelp() { const h = $("help"); h.hidden = !h.hidden; $("b-help").setAttribute("aria-pressed", String(!h.hidden)); }
+function toggleOv(on) { $("overview").hidden = !on; if (on) { const b = $("ov-grid").children[cur]; b && b.focus(); } }
+function fullscreen() {
+  try { if (document.fullscreenElement) document.exitFullscreen(); else { const p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); p && p.catch(() => {}); } } catch (e) { /* optional */ }
+}
+$("ov-grid").innerHTML = deck.map((d, i) => `<button type="button"><span class="n">${String(i + 1).padStart(2, "0")}</span><span class="t">${d.title}</span><span class="s">${d.sub || ""}</span></button>`).join("");
+[...$("ov-grid").children].forEach((b, i) => { b.onclick = () => { toggleOv(false); go(i); }; });
+let barTimer = null, barPinnedHidden = false;
+function showBar() { const b = $("bar"); if (barPinnedHidden) { b.classList.add("hide"); return; } b.classList.remove("hide"); clearTimeout(barTimer); barTimer = setTimeout(() => { if (!b.matches(":hover") && !b.contains(document.activeElement)) b.classList.add("hide"); }, 2600); }
+window.addEventListener("mousemove", showBar, { passive: true });
+window.addEventListener("hashchange", () => { const i = deck.findIndex(d => "#" + d.id === location.hash); if (i >= 0 && i !== cur) go(i); });
+
+// ---------------------------------------------------------------- start
+(function start() {
+  const i0 = Math.max(0, deck.findIndex(d => "#" + d.id === location.hash));
+  deck.forEach(d => { d.el.style.opacity = 0; });
+  cur = i0; prep(deck[cur]); deck[cur].el.classList.add("on"); st = { t: 0, step: 0, at: [0] };
+  fit(); setChrome(); showBar();
+  requestAnimationFrame(t => { lastT = t / 1000 - T0; requestAnimationFrame(loop); });
+  // build the other slides' scenes in idle time so that the first step of each is instant
+  let j = 0; const idle = window.requestIdleCallback || (f => setTimeout(f, 60));
+  const warm = () => { while (j < deck.length && deck[j].ready) j++; if (j < deck.length) { prep(deck[j]); idle(warm); } };
+  idle(warm);
+})();
+</script>

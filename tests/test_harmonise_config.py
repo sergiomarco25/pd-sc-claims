@@ -1,4 +1,4 @@
-"""config/harmonise.toml (claimstore.harmonise: harmonised data schema, cell classes, marker rules) is consistent with
+"""config/harmonise.toml (oktopy.harmonise: harmonised data schema, cell classes, marker rules) is consistent with
 itself and with the stage of config/contrasts.toml, and holds the values the PD pipeline was built with.
 
 Standard library only:  python3 -I tests/test_harmonise_config.py   or   pytest tests/

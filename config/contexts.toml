@@ -1,10 +1,10 @@
-# Claim contexts and the store's contrast vocabulary (claimstore.contexts, claimstore.build_store).
+# Claim contexts and the store's contrast vocabulary (oktopy.contexts, oktopy.build_store).
 # A claim's comparison text (lower case) is matched against `rules` in order; the first match gives its contrast
 # code (claims/contrast_overrides.tsv takes precedence). Claims whose statement matches `null_pattern` and whose
 # direction is NA are no-difference claims. `cell_class_expand` maps a claim cell type to the classes tested;
 # `region_map` maps a claim region to the harmonised dataset regions it covers.
 
-null_pattern = "not significantly|no significant|not changed|unchanged|no difference|not (?:reduced|increased|altered|different|depleted|enriched)|comparable|did not differ|does not differ|no change"
+null_pattern = 'not significantly|no significant|not changed|unchanged|no difference|not (?:reduced|increased|altered|different|depleted|enriched)|comparable|did not differ|does not differ|no change|do not differ|do(?:es)? not change|no selective|\bno\b[^.;]{0,80}\b(?:changes|differs)\b'
 
 rules = [
     ["aged control vs young|aged vs young|young control|cpp", "aged_vs_youngcontrol"],

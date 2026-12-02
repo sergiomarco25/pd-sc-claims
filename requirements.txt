@@ -1,0 +1,3 @@
+# The claim-replication engine, pinned ([project] oktopy in config/project.toml). Install it in the analysis
+# environment ([envs] python) and in the workflow environment (envs/workflow.yml): pip install -r requirements.txt
+oktopy @ git+https://github.com/sergiomarco25/oktopy@v0.3.2

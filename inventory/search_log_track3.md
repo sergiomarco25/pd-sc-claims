@@ -37,7 +37,6 @@ All titles screened via get_article_metadata; abstracts read for any human-brain
 - PD cortex Lewy spatial 2025 — Goralski 2024 confirmed; Graf 2025.
 - single-nucleus methylation / long-read PD brain — none for methylation; long-read = Liu 2024 eNeuro, Shwab 2025 bioRxiv.
 - LBD/PDD snATAC multiome (Hardy/Ryten/ASAP) — none found.
-- Xenium PD 2026 preprint — Barba-Reyes 2026 Research Square (own study) via PubMed 42094040.
 - 2026 PD spatial preprints — none new beyond the above.
 
 Details (donor counts, accessions) extracted from PMC/Europe PMC full text (OA) where available, else bioRxiv full-text pages.

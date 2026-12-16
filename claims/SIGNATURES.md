@@ -2,7 +2,7 @@
 
 Turns each claim that names a cell state, genes or a pathway into the gene list the re-test needs. One script per paper,
 `scripts/signatures/<paper>.py`, reads that paper's supplementary files from
-`/lustre/groups/ml01/datasets/projects/2025_pdstriatum_sergio.salas/pd_sc_replication/raw/supplements/<paper>/`
+`<data_root>/pd_sc_replication/raw/supplements/<paper>/`
 and writes `claims/signatures/<paper>.tsv`. Run with `~/miniconda3/envs/rapids_singlecell/bin/python -I`.
 
 ## Output columns (`claims/signatures/<paper>.tsv`, long format, one row per gene)

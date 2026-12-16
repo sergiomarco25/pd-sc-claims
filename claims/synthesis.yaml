@@ -1,0 +1,620 @@
+statements:
+- id: CS01
+  statement: Glia in PD mount a heat-shock and unfolded-protein response (HSP70/HSP90 chaperones up)
+  short: glial heat-shock / UPR response
+  stratum: across
+  supporting:
+  - barbareyes2025-C02
+  - barbareyes2025-C10
+  - barbareyes2025-C29
+  - barbareyes2025-C32
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - chia2025-C07
+  - clarence2025-C02
+  - clarence2025-C27
+  - lee2023-C07
+  - lee2023-C19
+  - martirosyan2024-C12
+  - menon2026-C14
+  - smajic2022-C11
+  - smajic2022-C12
+  - smajic2022-C15
+  - smajic2022-C17
+  - smajic2022-C18
+  - smajic2022-C20
+  - wang2024-C10
+  - wang2024-C16
+  - xu2023-C15
+  - zhu2024-C09
+  - zhu2024-C10
+  - adams2024-C14
+  - adams2024-C20
+  - adams2024-C21
+  - ma2025-C21
+  - volpato2025-C15
+  opposing:
+  - martirosyan2024-C20
+  note: 'Joint analysis of the PD manuscript: Consensus HSP genes up in 5-8 of 8 cell types; HSF1 activation top pathway in
+    all eight; stress-defined states of three studies higher in PD (Figs. 3, 6) (verdict there: established).'
+- id: CS01-SN
+  statement: 'In the substantia nigra and midbrain: glia in PD mount a heat-shock and unfolded-protein response (HSP70/HSP90
+    chaperones up)'
+  short: glial heat-shock / UPR response (SN)
+  stratum: sn
+  supporting:
+  - lee2023-C07
+  - lee2023-C19
+  - martirosyan2024-C12
+  - smajic2022-C11
+  - smajic2022-C12
+  - smajic2022-C15
+  - smajic2022-C17
+  - smajic2022-C18
+  - smajic2022-C20
+  - wang2024-C10
+  - wang2024-C16
+  - adams2024-C14
+  - adams2024-C20
+  - adams2024-C21
+  - volpato2025-C15
+  opposing:
+  - martirosyan2024-C20
+- id: CS01-ST
+  statement: 'In the striatum (putamen, caudate) and pallidum: glia in PD mount a heat-shock and unfolded-protein response
+    (HSP70/HSP90 chaperones up)'
+  short: glial heat-shock / UPR response (striatum)
+  stratum: striatum
+  supporting:
+  - barbareyes2025-C02
+  - barbareyes2025-C10
+  - barbareyes2025-C29
+  - barbareyes2025-C32
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - xu2023-C15
+  opposing: []
+- id: CS01-CX
+  statement: 'In the cortex: glia in PD mount a heat-shock and unfolded-protein response (HSP70/HSP90 chaperones up)'
+  short: glial heat-shock / UPR response (cortex)
+  stratum: cortex
+  supporting:
+  - chia2025-C07
+  - zhu2024-C09
+  - zhu2024-C10
+  - ma2025-C21
+  opposing: []
+- id: CS02
+  statement: The stress response is shared by many cell types of a patient and across regions, not confined to one cell type
+  short: shared across cell types and regions
+  stratum: across
+  supporting:
+  - ''
+  - ''
+  - ''
+  - ''
+  - menon2026-C09
+  - clarence2025-C03
+  - adams2024-C26
+  - wang2024-C08
+  opposing:
+  - feleke2021-C07
+  note: 'Joint analysis of the PD manuscript: Cell types of a donor correlate (glia r = 0.64-0.73); regions of a donor correlate
+    (r = 0.50-0.83) (Figs. 8, 9) (verdict there: established).'
+- id: CS02-SN
+  statement: 'In the substantia nigra and midbrain: the stress response is shared by many cell types of a patient and across
+    regions, not confined to one cell type'
+  short: shared across cell types and regions (SN)
+  stratum: sn
+  supporting:
+  - adams2024-C26
+  - wang2024-C08
+  opposing: []
+- id: CS02-ST
+  statement: 'In the striatum (putamen, caudate) and pallidum: the stress response is shared by many cell types of a patient
+    and across regions, not confined to one cell type'
+  short: shared across cell types and regions (striatum)
+  stratum: striatum
+  supporting:
+  - ''
+  - ''
+  - ''
+  - ''
+  opposing: []
+- id: CS03
+  statement: Neurons do not raise, or repress, chaperones in PD
+  short: neuronal chaperone repression
+  stratum: cortex
+  supporting:
+  - zhu2024-C12
+  - zhu2024-C13
+  - zhu2024-C14
+  opposing: []
+  note: 'Joint analysis of the PD manuscript: Chaperones are consensus-up in excitatory and inhibitory neurons; HSF1 activation
+    enriched in neurons (Fig. 3) (verdict there: contradicted).'
+- id: CS04
+  statement: Microglia increase in number in PD
+  short: more microglia
+  stratum: across
+  supporting:
+  - smajic2022-C04
+  - smajic2022-C05
+  - feleke2021-C01
+  - feleke2021-C02
+  - feleke2021-C03
+  - chia2025-C01
+  - chia2025-C02
+  - zhu2024-C02
+  - adams2024-C13
+  - martirosyan2024-C02
+  opposing:
+  - menon2026-C12
+  - xu2023-C21
+  - jin2024-C01
+  note: 'Joint analysis of the PD manuscript: Pooled logit share +0.24, 17 datasets, FDR = 0.02; small per study (Figs. 2,
+    4) (verdict there: supported when pooled).'
+- id: CS04-SN
+  statement: 'In the substantia nigra and midbrain: microglia increase in number in PD'
+  short: more microglia (SN)
+  stratum: sn
+  supporting:
+  - smajic2022-C04
+  - smajic2022-C05
+  - adams2024-C13
+  - martirosyan2024-C02
+  opposing: []
+- id: CS04-CX
+  statement: 'In the cortex: microglia increase in number in PD'
+  short: more microglia (cortex)
+  stratum: cortex
+  supporting:
+  - feleke2021-C01
+  - feleke2021-C02
+  - feleke2021-C03
+  - chia2025-C01
+  - chia2025-C02
+  - zhu2024-C02
+  opposing:
+  - jin2024-C01
+- id: CS05
+  statement: Microglia switch on activation genes in PD (IL1B, GPNMB, SPP1, cathepsins)
+  short: microglial activation genes
+  stratum: across
+  supporting:
+  - smajic2022-C10
+  - smajic2022-C11
+  - ma2025-C11
+  - ma2025-C12
+  - ma2025-C15
+  - lee2023-C06
+  - martirosyan2024-C17
+  - martirosyan2024-C18
+  - ''
+  - zhu2024-C08
+  opposing:
+  - wang2024-C14
+  - xu2023-C13
+  - xu2023-C14
+  - lee2023-C05
+  note: 'Joint analysis of the PD manuscript: Individual activation genes replicate; activation-state signatures only weakly
+    higher (g 0.13-0.21) and track age (Fig. 6) (verdict there: partly supported).'
+- id: CS05-SN
+  statement: 'In the substantia nigra and midbrain: microglia switch on activation genes in PD (IL1B, GPNMB, SPP1, cathepsins)'
+  short: microglial activation genes (SN)
+  stratum: sn
+  supporting:
+  - smajic2022-C10
+  - smajic2022-C11
+  - ma2025-C15
+  - lee2023-C06
+  - martirosyan2024-C17
+  - martirosyan2024-C18
+  opposing:
+  - wang2024-C14
+  - lee2023-C05
+- id: CS05-ST
+  statement: 'In the striatum (putamen, caudate) and pallidum: microglia switch on activation genes in PD (IL1B, GPNMB, SPP1,
+    cathepsins)'
+  short: microglial activation genes (striatum)
+  stratum: striatum
+  supporting:
+  - ''
+  opposing:
+  - xu2023-C13
+  - xu2023-C14
+- id: CS06
+  statement: Inflammatory or activated glial states expand in PD
+  short: inflammatory glial states expand
+  stratum: across
+  supporting:
+  - kamath2022-C10
+  - ma2025-C16
+  - ''
+  - ''
+  - clarence2025-C21
+  - clarence2025-C23
+  - ''
+  - kamath2022-C11
+  - martirosyan2024-C14
+  - ma2025-C25
+  - volpato2025-C14
+  - ''
+  - chia2025-C09
+  - xu2023-C12
+  opposing: []
+  note: 'Joint analysis of the PD manuscript: Inflammatory and activation state signatures of six studies do not separate
+    PD from controls; AR2 astrocytes lower in PD; claims of single states hold in 4 of 14, by the combined test only (Fig.
+    6) (verdict there: largely not supported).'
+- id: CS06-SN
+  statement: 'In the substantia nigra and midbrain: inflammatory or activated glial states expand in PD'
+  short: inflammatory glial states expand (SN)
+  stratum: sn
+  supporting:
+  - kamath2022-C10
+  - ma2025-C16
+  - kamath2022-C11
+  - martirosyan2024-C14
+  - ma2025-C25
+  - volpato2025-C14
+  opposing: []
+- id: CS06-ST
+  statement: 'In the striatum (putamen, caudate) and pallidum: inflammatory or activated glial states expand in PD'
+  short: inflammatory glial states expand (striatum)
+  stratum: striatum
+  supporting:
+  - ''
+  - ''
+  - ''
+  - ''
+  - xu2023-C12
+  opposing: []
+- id: CS07
+  statement: PD astrocytes become reactive with CD44, GFAP and metallothioneins
+  short: astrocyte CD44 / GFAP / metallothioneins
+  stratum: across
+  supporting:
+  - smajic2022-C13
+  - smajic2022-C14
+  - ma2025-C18
+  - ma2025-C19
+  - ma2025-C23
+  - ma2025-C24
+  - zhu2024-C06
+  - wang2024-C09
+  - martirosyan2024-C13
+  - xu2023-C03
+  - xu2023-C07
+  opposing:
+  - ma2025-C20
+  note: 'Joint analysis of the PD manuscript: CD44 and metallothioneins up in astrocytes across datasets; part of the stress
+    family (Fig. 3) (verdict there: supported).'
+- id: CS07-SN
+  statement: 'In the substantia nigra and midbrain: pD astrocytes become reactive with CD44, GFAP and metallothioneins'
+  short: astrocyte CD44 / GFAP / metallothioneins (SN)
+  stratum: sn
+  supporting:
+  - smajic2022-C13
+  - smajic2022-C14
+  - ma2025-C18
+  - ma2025-C23
+  - ma2025-C24
+  - wang2024-C09
+  - martirosyan2024-C13
+  opposing:
+  - ma2025-C20
+- id: CS07-ST
+  statement: 'In the striatum (putamen, caudate) and pallidum: pD astrocytes become reactive with CD44, GFAP and metallothioneins'
+  short: astrocyte CD44 / GFAP / metallothioneins (striatum)
+  stratum: striatum
+  supporting:
+  - xu2023-C03
+  - xu2023-C07
+  opposing: []
+- id: CS07-CX
+  statement: 'In the cortex: pD astrocytes become reactive with CD44, GFAP and metallothioneins'
+  short: astrocyte CD44 / GFAP / metallothioneins (cortex)
+  stratum: cortex
+  supporting:
+  - ma2025-C19
+  - zhu2024-C06
+  opposing: []
+- id: CS08
+  statement: Oligodendrocytes lose myelinating identity and myelin genes
+  short: oligodendrocytes lose myelin genes
+  stratum: across
+  supporting:
+  - smajic2022-C16
+  - smajic2022-C19
+  - adams2024-C15
+  - adams2024-C19
+  - adams2024-C22
+  - adams2024-C24
+  - adams2024-C25
+  - barbareyes2025-C30
+  - barbareyes2025-C31
+  - barbareyes2025-C07
+  - barbareyes2025-C08
+  - lee2023-C18
+  opposing:
+  - martirosyan2024-C22
+  note: 'Joint analysis of the PD manuscript: Myelin-gene loss reproduced as gene-set shifts; consensus down-regulated oligodendrocyte
+    genes (Fig. 3) (verdict there: supported).'
+- id: CS08-SN
+  statement: 'In the substantia nigra and midbrain: oligodendrocytes lose myelinating identity and myelin genes'
+  short: oligodendrocytes lose myelin genes (SN)
+  stratum: sn
+  supporting:
+  - smajic2022-C16
+  - smajic2022-C19
+  - adams2024-C15
+  - adams2024-C19
+  - adams2024-C22
+  - adams2024-C24
+  - adams2024-C25
+  - lee2023-C18
+  opposing:
+  - martirosyan2024-C22
+- id: CS08-ST
+  statement: 'In the striatum (putamen, caudate) and pallidum: oligodendrocytes lose myelinating identity and myelin genes'
+  short: oligodendrocytes lose myelin genes (striatum)
+  stratum: striatum
+  supporting:
+  - barbareyes2025-C30
+  - barbareyes2025-C31
+  - barbareyes2025-C07
+  - barbareyes2025-C08
+  opposing: []
+- id: CS09
+  statement: Specific disease-associated oligodendroglial subpopulations expand in PD
+  short: oligodendroglial subpopulations expand
+  stratum: across
+  supporting:
+  - barbareyes2025-C01
+  - barbareyes2025-C03
+  - barbareyes2025-C04
+  - barbareyes2025-C05
+  - barbareyes2025-C06
+  - martirosyan2024-C21
+  - martirosyan2024-C23
+  - adams2024-C04
+  opposing:
+  - smajic2022-C08
+  - zhu2024-C03
+  - volpato2025-C08
+  note: 'Joint analysis of the PD manuscript: Proportion claims for subpopulations rarely replicate; the disease-associated
+    oligodendrocyte signature itself is strongly higher in PD (g = 0.95) (Fig. 6) (verdict there: not supported as proportions).'
+- id: CS09-SN
+  statement: 'In the substantia nigra and midbrain: specific disease-associated oligodendroglial subpopulations expand in
+    PD'
+  short: oligodendroglial subpopulations expand (SN)
+  stratum: sn
+  supporting:
+  - martirosyan2024-C21
+  - martirosyan2024-C23
+  - adams2024-C04
+  opposing:
+  - smajic2022-C08
+  - volpato2025-C08
+- id: CS09-ST
+  statement: 'In the striatum (putamen, caudate) and pallidum: specific disease-associated oligodendroglial subpopulations
+    expand in PD'
+  short: oligodendroglial subpopulations expand (striatum)
+  stratum: striatum
+  supporting:
+  - barbareyes2025-C01
+  - barbareyes2025-C03
+  - barbareyes2025-C04
+  - barbareyes2025-C05
+  - barbareyes2025-C06
+  opposing: []
+- id: CS10
+  statement: Dopaminergic neurons are lost from the substantia nigra
+  short: nigral DA neuron loss
+  stratum: sn
+  supporting:
+  - smajic2022-C03
+  - ma2025-C04
+  - kamath2022-C05
+  - martirosyan2024-C01
+  - martirosyan2024-C04
+  opposing: []
+  note: 'Joint analysis of the PD manuscript: Share among nigral neurons −0.56, 6 datasets, p = 0.02; not significant in single
+    studies (Fig. 2b) (verdict there: supported when pooled).'
+- id: CS11
+  statement: The loss is selective for SOX6/AGTR1-positive dopaminergic neurons
+  short: AGTR1-selective DA loss
+  stratum: sn
+  supporting:
+  - kamath2022-C06
+  - kamath2022-C09
+  - kamath2022-C12
+  - lee2023-C01
+  - menon2026-C01
+  - volpato2025-C06
+  - volpato2025-C09
+  - wang2024-C04
+  - kamath2022-C07
+  - kamath2022-C08
+  - kamath2022-C13
+  - lee2023-C02
+  opposing: []
+  note: 'Joint analysis of the PD manuscript: AGTR1-positive loss supported; sparing of AGTR1-negative neurons contradicted
+    in 5 of 7 datasets (Extended Data Fig. 9) (verdict there: AGTR1 loss yes, selectivity no).'
+- id: CS12
+  statement: T cells infiltrate the PD brain
+  short: T-cell infiltration
+  stratum: across
+  supporting:
+  - ma2025-C01
+  - ma2025-C06
+  - ma2025-C07
+  - ma2025-C08
+  - ma2025-C26
+  - martirosyan2024-C03
+  - zhu2024-C01
+  - zhu2024-C11
+  opposing:
+  - ma2025-C05
+  note: 'Joint analysis of the PD manuscript: T-cell shares do not differ consistently; T-cell claims 50% supported (Fig.
+    2; Extended Data Fig. 4) (verdict there: not supported).'
+- id: CS12-SN
+  statement: 'In the substantia nigra and midbrain: t cells infiltrate the PD brain'
+  short: T-cell infiltration (SN)
+  stratum: sn
+  supporting:
+  - ma2025-C01
+  - ma2025-C06
+  - ma2025-C07
+  - ma2025-C08
+  - ma2025-C26
+  - martirosyan2024-C03
+  opposing: []
+- id: CS12-CX
+  statement: 'In the cortex: t cells infiltrate the PD brain'
+  short: T-cell infiltration (cortex)
+  stratum: cortex
+  supporting:
+  - zhu2024-C01
+  - zhu2024-C11
+  opposing:
+  - ma2025-C05
+- id: CS13
+  statement: Neurons lose synaptic, mitochondrial and metabolic gene expression
+  short: neuronal synaptic / mitochondrial loss
+  stratum: across
+  supporting:
+  - jin2024-C03
+  - jin2024-C05
+  - jin2024-C06
+  - jin2024-C07
+  - jin2024-C08
+  - jin2024-C09
+  - jin2024-C10
+  - wang2024-C11
+  - feleke2021-C10
+  - xu2023-C19
+  - lee2023-C03
+  - wang2024-C07
+  opposing:
+  - jin2024-C04
+  - zhu2024-C05
+  note: 'Joint analysis of the PD manuscript: Oxidative phosphorylation and DNA repair fall in neurons, lowest where neurons
+    are fewest (Figs. 3, 9) (verdict there: supported).'
+- id: CS13-SN
+  statement: 'In the substantia nigra and midbrain: neurons lose synaptic, mitochondrial and metabolic gene expression'
+  short: neuronal synaptic / mitochondrial loss (SN)
+  stratum: sn
+  supporting:
+  - wang2024-C11
+  - lee2023-C03
+  - wang2024-C07
+  opposing: []
+- id: CS13-CX
+  statement: 'In the cortex: neurons lose synaptic, mitochondrial and metabolic gene expression'
+  short: neuronal synaptic / mitochondrial loss (cortex)
+  stratum: cortex
+  supporting:
+  - jin2024-C03
+  - jin2024-C05
+  - jin2024-C06
+  - jin2024-C07
+  - jin2024-C08
+  - jin2024-C09
+  - jin2024-C10
+  - feleke2021-C10
+  opposing:
+  - jin2024-C04
+  - zhu2024-C05
+- id: CS14
+  statement: Cortical neuron composition changes in Lewy-body disease
+  short: cortical neuron composition
+  stratum: across
+  supporting:
+  - chia2025-C03
+  - clarence2025-C19
+  opposing:
+  - chia2025-C04
+  - lee2026-C03
+  - lee2026-C04
+  - menon2026-C11
+  note: 'Joint analysis of the PD manuscript: Excitatory neurons reduced (−0.15, 14 datasets, FDR = 0.02, I² = 4%); inhibitory
+    increases not reproduced (Fig. 2) (verdict there: excitatory loss supported).'
+- id: CS15
+  statement: Familial PD genes point to dopaminergic neurons
+  short: familial genes in DA neurons
+  stratum: sn
+  supporting:
+  - kamath2022-C14
+  - martirosyan2024-C28
+  - wang2024-C18
+  - kamath2022-C18
+  opposing: []
+  note: 'Joint analysis of the PD manuscript: 3 of 6 datasets, binomial p = 0.002 (Fig. 11) (verdict there: established).'
+- id: CS16
+  statement: Common-variant PD risk acts through dopaminergic-neuron identity
+  short: common variants in DA neurons
+  stratum: across
+  supporting:
+  - kamath2022-C15
+  - kamath2022-C17
+  - volpato2025-C02
+  - volpato2025-C03
+  - wang2024-C23
+  opposing:
+  - martirosyan2024-C30
+  note: 'Joint analysis of the PD manuscript: Not enriched in DA-neuron-specific genes; enriched in oligodendrocyte identity
+    and in genes microglia and vascular cells induce in PD (Fig. 11) (verdict there: not supported).'
+- id: CS17
+  statement: Common-variant risk involves oligodendroglia and microglia
+  short: common variants in glia
+  stratum: across
+  supporting:
+  - lee2023-C13
+  - lee2023-C14
+  - smajic2022-C23
+  - dehestani2024-C01
+  - lee2023-C10
+  - lee2023-C09
+  opposing:
+  - smajic2022-C22
+  - martirosyan2024-C29
+  note: 'Joint analysis of the PD manuscript: Oligodendrocyte identity p = 0.006; PD-induced genes in microglia, vascular
+    cells and OPCs p = 0.0002-0.006 (Fig. 11) (verdict there: supported).'
+- id: CS18
+  statement: SNCA expression changes in PD
+  short: SNCA expression
+  stratum: across
+  supporting:
+  - feleke2021-C11
+  - feleke2021-C12
+  - wang2024-C22
+  - zhu2024-C16
+  opposing:
+  - wang2024-C20
+  note: 'Joint analysis of the PD manuscript: SNCA claims supported in glia, unresolved in DA neurons (Table S9) (verdict
+    there: partly supported).'
+- id: CS18-SN
+  statement: 'In the substantia nigra and midbrain: sNCA expression changes in PD'
+  short: SNCA expression (SN)
+  stratum: sn
+  supporting:
+  - wang2024-C22
+  opposing:
+  - wang2024-C20
+- id: CS18-CX
+  statement: 'In the cortex: sNCA expression changes in PD'
+  short: SNCA expression (cortex)
+  stratum: cortex
+  supporting:
+  - feleke2021-C11
+  - feleke2021-C12
+  - zhu2024-C16
+  opposing: []

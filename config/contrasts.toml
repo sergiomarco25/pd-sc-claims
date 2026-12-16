@@ -102,3 +102,33 @@ ref = { disease = "control" }
 [contrasts.LRRK2_vs_control]
 case = { disease = ["PD", "PDD"], genotype = { contains = "LRRK2" } }
 ref = { disease = "control" }
+
+# ---- mouse models (2026-12-12, the user: test the claims in mouse models; each model kept apart, never pooled).
+# Mouse age is in years (weeks / 52). These are the counterparts of the human claims' contrasts
+# ([tests.cross_species] in config/project.toml).
+[contrasts.ohda_lesioned_vs_intact]
+# 6-OHDA: lesioned vs contralateral intact side of the same mouse (units carry `pair`: fitted within animals)
+case = { disease = "6-OHDA" }
+ref = { disease = "6-OHDA_intact" }
+
+[contrasts.ohda_vs_control]
+# 6-OHDA vs untreated mice of the same study
+case = { disease = "6-OHDA" }
+ref = { disease = "control" }
+
+[contrasts.mitopark_vs_control]
+# MitoPark from 15 weeks (dopamine neuron loss under way) vs Cre-negative littermates
+case = { disease = "MitoPark", age = { min = 0.28 } }
+ref = { disease = "MitoPark_control" }
+
+[contrasts.gba_vs_control]
+case = { disease = "Gba_L444P" }
+ref = { disease = "control" }
+
+[contrasts.a30p_vs_control]
+case = { disease = "SNCA_A30P" }
+ref = { disease = "control" }
+
+[contrasts.gba_a30p_vs_control]
+case = { disease = "Gba_L444P+SNCA_A30P" }
+ref = { disease = "control" }

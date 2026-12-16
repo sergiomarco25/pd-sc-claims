@@ -5,7 +5,7 @@ Each dataset gets a loader `src/pdrep/build/<dataset>.py` with:
 - `load() -> AnnData`: raw integer counts in X (cells × genes, HGNC symbols as var_names; keep Ensembl IDs in `var["gene_ids"]` when available), obs with the columns in `pdrep.harmonise.OBS`.
 
 Build: `sbatch -J h_<dataset> --mem=<GB>G slurm/run_py.sbatch scripts/09_build_dataset.py <dataset>`. Outputs go to
-`/lustre/groups/ml01/datasets/projects/2025_pdstriatum_sergio.salas/pd_sc_replication/harmonised/` (see `harmonise.py` docstring).
+`<data_root>/pd_sc_replication/harmonised/` (see `harmonise.py` docstring).
 
 ## obs rules
 

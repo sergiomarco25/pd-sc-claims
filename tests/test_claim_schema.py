@@ -14,7 +14,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CLAIMS = ROOT / "claims"
 SCHEMA_DIR = CLAIMS / "schema"
-NOT_PAPERS = {"claims", "findings", "background", "questions"}
+NOT_PAPERS = {"claims", "findings", "background", "questions", "synthesis"}
 
 
 def _load(name):

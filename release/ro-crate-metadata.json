@@ -16,8 +16,8 @@
    "@type": "Dataset",
    "name": "PD single-cell claim store",
    "description": "Claims of human post-mortem brain Parkinson's disease single-cell studies, each re-tested donor-level across harmonised datasets and rated for certainty (rules: RATING.md).",
-   "version": "0.10.0",
-   "datePublished": "2026-12-02",
+   "version": "0.11.0",
+   "datePublished": "2026-12-16",
    "license": {
     "@id": "https://creativecommons.org/licenses/by/4.0/"
    },
@@ -97,6 +97,21 @@
      "@id": "tables/claim_dataset.tsv"
     },
     {
+     "@id": "tables/claim_dataset_region.tsv"
+    },
+    {
+     "@id": "tables/claim_dataset_species.tsv"
+    },
+    {
+     "@id": "tables/claim_group.tsv"
+    },
+    {
+     "@id": "tables/claim_group_diff.tsv"
+    },
+    {
+     "@id": "tables/claim_rating_scope.tsv"
+    },
+    {
      "@id": "tables/claim_relation.tsv"
     },
     {
@@ -127,6 +142,24 @@
      "@id": "tables/source_discrepancy.tsv"
     },
     {
+     "@id": "tables/synthesis_claim_stratum.tsv"
+    },
+    {
+     "@id": "tables/synthesis_dataset_stratum.tsv"
+    },
+    {
+     "@id": "tables/synthesis_member.tsv"
+    },
+    {
+     "@id": "tables/synthesis_section.tsv"
+    },
+    {
+     "@id": "tables/synthesis_statement.tsv"
+    },
+    {
+     "@id": "tables/synthesis_stratum.tsv"
+    },
+    {
      "@id": "tables/vocab_assays.tsv"
     },
     {
@@ -151,7 +184,7 @@
    "@type": "File",
    "name": "CHANGES.md",
    "encodingFormat": "text/markdown",
-   "contentSize": "4125"
+   "contentSize": "43448"
   },
   {
    "@id": "CITATION.cff",
@@ -172,35 +205,35 @@
    "@type": "File",
    "name": "changes.tsv",
    "encodingFormat": "text/tab-separated-values",
-   "contentSize": "7246"
+   "contentSize": "183309"
   },
   {
    "@id": "claim_store.sqlite",
    "@type": "File",
    "name": "claim_store.sqlite",
    "encodingFormat": "application/vnd.sqlite3",
-   "contentSize": "12324864"
+   "contentSize": "15536128"
   },
   {
    "@id": "claims.jsonld",
    "@type": "File",
    "name": "claims.jsonld",
    "encodingFormat": "application/ld+json",
-   "contentSize": "980632"
+   "contentSize": "975502"
   },
   {
    "@id": "knowledge_graph.graphml",
    "@type": "File",
    "name": "knowledge_graph.graphml",
    "encodingFormat": "application/graphml+xml",
-   "contentSize": "1959169"
+   "contentSize": "1997713"
   },
   {
    "@id": "knowledge_graph.json",
    "@type": "File",
    "name": "knowledge_graph.json",
    "encodingFormat": "application/json",
-   "contentSize": "1421463"
+   "contentSize": "1451593"
   },
   {
    "@id": "tables/background.tsv",
@@ -221,21 +254,56 @@
    "@type": "File",
    "name": "claim.tsv",
    "encodingFormat": "text/tab-separated-values",
-   "contentSize": "961147"
+   "contentSize": "941771"
   },
   {
    "@id": "tables/claim_dataset.tsv",
    "@type": "File",
    "name": "claim_dataset.tsv",
    "encodingFormat": "text/tab-separated-values",
-   "contentSize": "1305256"
+   "contentSize": "1547335"
+  },
+  {
+   "@id": "tables/claim_dataset_region.tsv",
+   "@type": "File",
+   "name": "claim_dataset_region.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "771508"
+  },
+  {
+   "@id": "tables/claim_dataset_species.tsv",
+   "@type": "File",
+   "name": "claim_dataset_species.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "866711"
+  },
+  {
+   "@id": "tables/claim_group.tsv",
+   "@type": "File",
+   "name": "claim_group.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "529872"
+  },
+  {
+   "@id": "tables/claim_group_diff.tsv",
+   "@type": "File",
+   "name": "claim_group_diff.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "56114"
+  },
+  {
+   "@id": "tables/claim_rating_scope.tsv",
+   "@type": "File",
+   "name": "claim_rating_scope.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "553518"
   },
   {
    "@id": "tables/claim_relation.tsv",
    "@type": "File",
    "name": "claim_relation.tsv",
    "encodingFormat": "text/tab-separated-values",
-   "contentSize": "16461"
+   "contentSize": "27276"
   },
   {
    "@id": "tables/claim_signature.tsv",
@@ -249,21 +317,21 @@
    "@type": "File",
    "name": "consensus_statement.tsv",
    "encodingFormat": "text/tab-separated-values",
-   "contentSize": "2077"
+   "contentSize": "11877"
   },
   {
    "@id": "tables/dataset.tsv",
    "@type": "File",
    "name": "dataset.tsv",
    "encodingFormat": "text/tab-separated-values",
-   "contentSize": "15190"
+   "contentSize": "16842"
   },
   {
    "@id": "tables/donor_group.tsv",
    "@type": "File",
    "name": "donor_group.tsv",
    "encodingFormat": "text/tab-separated-values",
-   "contentSize": "1829"
+   "contentSize": "2358"
   },
   {
    "@id": "tables/question.tsv",
@@ -301,6 +369,48 @@
    "contentSize": "3232"
   },
   {
+   "@id": "tables/synthesis_claim_stratum.tsv",
+   "@type": "File",
+   "name": "synthesis_claim_stratum.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "8163"
+  },
+  {
+   "@id": "tables/synthesis_dataset_stratum.tsv",
+   "@type": "File",
+   "name": "synthesis_dataset_stratum.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "374"
+  },
+  {
+   "@id": "tables/synthesis_member.tsv",
+   "@type": "File",
+   "name": "synthesis_member.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "16543"
+  },
+  {
+   "@id": "tables/synthesis_section.tsv",
+   "@type": "File",
+   "name": "synthesis_section.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "48"
+  },
+  {
+   "@id": "tables/synthesis_statement.tsv",
+   "@type": "File",
+   "name": "synthesis_statement.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "16814"
+  },
+  {
+   "@id": "tables/synthesis_stratum.tsv",
+   "@type": "File",
+   "name": "synthesis_stratum.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "276"
+  },
+  {
    "@id": "tables/vocab_assays.tsv",
    "@type": "File",
    "name": "vocab_assays.tsv",
@@ -319,7 +429,7 @@
    "@type": "File",
    "name": "vocab_contrasts.tsv",
    "encodingFormat": "text/tab-separated-values",
-   "contentSize": "1436"
+   "contentSize": "1644"
   },
   {
    "@id": "tables/vocab_diseases.tsv",

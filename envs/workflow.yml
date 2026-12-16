@@ -10,4 +10,4 @@ dependencies:
   - snakemake-executor-plugin-slurm
   - pip
   - pip:
-      - "oktopy @ git+https://github.com/sergiomarco25/oktopy@v0.3.2"   # the Snakefile reads the config through pdrep.config
+      - "oktopy @ git+https://github.com/sergiomarco25/oktopy@v0.7.0"   # the Snakefile reads the config through pdrep.config

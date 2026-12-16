@@ -1,0 +1,877 @@
+claim_id	grouping	n_groups	pattern	q	df	p_between	larger_in	few
+F-axis2-shift	species	1	one group tested					0
+F-axis2-shift	model	1	one group tested					0
+F-axis2-shift	comparison	1	one group tested					0
+F-cirbp-ad	species	1	one group tested					1
+F-cirbp-ad	model	1	one group tested					1
+F-cirbp-ad	comparison	1	one group tested					1
+F-cirbp-scz-null	species	1	one group tested					1
+F-cirbp-scz-null	model	1	one group tested					1
+F-cirbp-scz-null	comparison	1	one group tested					1
+F-comp-da-neurons	species	1	one group tested					0
+F-comp-da-neurons	model	1	one group tested					0
+F-comp-da-neurons	comparison	1	one group tested					0
+F-comp-excitatory	species	1	one group tested					0
+F-comp-excitatory	model	1	one group tested					0
+F-comp-excitatory	comparison	1	one group tested					0
+F-comp-microglia	species	1	one group tested					0
+F-comp-microglia	model	1	one group tested					0
+F-comp-microglia	comparison	1	one group tested					0
+F-heat-dmnx	species	1	one group tested					1
+F-heat-dmnx	model	1	one group tested					1
+F-heat-dmnx	comparison	1	one group tested					1
+F-heat-lewy-stage	species	1	one group tested					0
+F-heat-lewy-stage	model	1	one group tested					0
+F-heat-lewy-stage	comparison	1	one group tested					0
+F-heat-pmi-null	species	1	one group tested					0
+F-heat-pmi-null	model	1	one group tested					0
+F-heat-pmi-null	comparison	1	one group tested					0
+F-heat-sn	species	1	one group tested					0
+F-heat-sn	model	1	one group tested					0
+F-heat-sn	comparison	1	one group tested					0
+F-heat-stage-early-null	species	1	one group tested					0
+F-heat-stage-early-null	model	1	one group tested					0
+F-heat-stage-early-null	comparison	1	one group tested					0
+F-heat-stage-mid	species	1	one group tested					0
+F-heat-stage-mid	model	1	one group tested					0
+F-heat-stage-mid	comparison	1	one group tested					0
+F-prog-chaperone	species	1	one group tested					0
+F-prog-chaperone	model	1	one group tested					0
+F-prog-chaperone	comparison	1	one group tested					0
+F-prog-cirbp	species	1	one group tested					0
+F-prog-cirbp	model	1	one group tested					0
+F-prog-cirbp	comparison	1	one group tested					0
+F-prog-heat	species	1	one group tested					0
+F-prog-heat	model	1	one group tested					0
+F-prog-heat	comparison	1	one group tested					0
+F-prog-hypoxia	species	1	one group tested					0
+F-prog-hypoxia	model	1	one group tested					0
+F-prog-hypoxia	comparison	1	one group tested					0
+F-q-complex1-odc	species	1	one group tested					0
+F-q-complex1-odc	model	1	one group tested					0
+F-q-complex1-odc	comparison	1	one group tested					0
+F-q-heat-sex	species	1	one group tested					0
+F-q-heat-sex	model	1	one group tested					0
+F-q-heat-sex	comparison	1	one group tested					0
+F-state-dao	species	1	one group tested					0
+F-state-dao	model	1	one group tested					0
+F-state-dao	comparison	1	one group tested					0
+adams2024-C01	species	1	one group tested					1
+adams2024-C01	model	1	one group tested					1
+adams2024-C01	comparison	1	one group tested					1
+adams2024-C02	species	2	holds in human only					1
+adams2024-C02	model	5	holds in human: PD and related, mouse: MitoPark only					1
+adams2024-C02	comparison	7	holds in human, mouse: MitoPark only					1
+adams2024-C03	species	2	holds in all					1
+adams2024-C03	model	5	holds in human: PD and related, mouse: 6-OHDA and MitoPark, mouse: MitoPark only					1
+adams2024-C03	comparison	7	holds in human, mouse: MitoPark only					1
+adams2024-C04	species	2	not shown in any					1
+adams2024-C04	model	5	not shown in any					1
+adams2024-C04	comparison	7	not shown in any					1
+adams2024-C05	species	2	holds in mouse only					1
+adams2024-C05	model	5	holds in mouse: 6-OHDA and MitoPark, mouse: MitoPark only					1
+adams2024-C05	comparison	7	holds in mouse: MitoPark only					1
+adams2024-C12	species	2	opposite between groups					1
+adams2024-C12	model	5	opposite between groups					1
+adams2024-C12	comparison	7	opposite between groups					1
+adams2024-C13	species	2	not shown in any					1
+adams2024-C13	model	5	not shown in any					1
+adams2024-C13	comparison	7	not shown in any					1
+adams2024-C14	species	1	one group tested					1
+adams2024-C14	model	1	one group tested					1
+adams2024-C14	comparison	1	one group tested					1
+adams2024-C15	species	1	one group tested					1
+adams2024-C15	model	1	one group tested					1
+adams2024-C15	comparison	1	one group tested					1
+adams2024-C16	species	1	one group tested					1
+adams2024-C16	model	1	one group tested					1
+adams2024-C16	comparison	1	one group tested					1
+adams2024-C17	species	2	holds in human only					1
+adams2024-C17	model	5	holds in human: PD and related, mouse: 6-OHDA, mouse: 6-OHDA and MitoPark, mouse: Gba L444P and SNCA A30P only					1
+adams2024-C17	comparison	7	holds in human, mouse: 6-OHDA (lesioned vs intact side), mouse: 6-OHDA vs untreated, mouse: Gba L444P, mouse: Gba L444P x SNCA A30P, mouse: SNCA A30P only					1
+adams2024-C18	species	2	holds in all					1
+adams2024-C18	model	5	holds in all					1
+adams2024-C18	comparison	7	holds in all					1
+adams2024-C19	species	2	holds in human only					0
+adams2024-C19	model	5	opposite between groups					1
+adams2024-C19	comparison	1	one group tested					0
+adams2024-C20	species	2	holds in human only					1
+adams2024-C20	model	5	holds in human: PD and related only					1
+adams2024-C20	comparison	7	holds in human only					1
+adams2024-C21	species	1	one group tested					1
+adams2024-C21	model	1	one group tested					1
+adams2024-C21	comparison	1	one group tested					1
+adams2024-C22	species	2	holds in mouse only					1
+adams2024-C22	model	5	holds in mouse: 6-OHDA and MitoPark, mouse: MitoPark only					1
+adams2024-C22	comparison	7	holds in mouse: MitoPark only					1
+adams2024-C24	species	2	holds in all					1
+adams2024-C24	model	5	holds in human: PD and related, mouse: MitoPark only					1
+adams2024-C24	comparison	7	holds in human, mouse: MitoPark only					1
+adams2024-C25	species	1	one group tested					1
+adams2024-C25	model	1	one group tested					1
+adams2024-C25	comparison	1	one group tested					1
+adams2024-C26	species	1	one group tested					1
+adams2024-C26	model	1	one group tested					1
+adams2024-C26	comparison	1	one group tested					1
+barbareyes2025-C01	species	2	against the claim in mouse	5.892557864424902	1.0	0.01520499958276685	human	0
+barbareyes2025-C01	model	5	against the claim in mouse: 6-OHDA					1
+barbareyes2025-C01	comparison	7	against the claim in mouse: 6-OHDA (lesioned vs intact side)					1
+barbareyes2025-C02	species	2	holds in all					0
+barbareyes2025-C02	model	5	holds in human: PD and related, mouse: 6-OHDA, mouse: 6-OHDA and MitoPark, mouse: Gba L444P and SNCA A30P only					1
+barbareyes2025-C02	comparison	1	one group tested					0
+barbareyes2025-C03	species	2	not shown in any	0.5329808589885991	1.0	0.4653563335245817		0
+barbareyes2025-C03	model	5	not shown in any					1
+barbareyes2025-C03	comparison	7	not shown in any					1
+barbareyes2025-C04	species	2	holds in human only	3.097160146279818	1.0	0.07842899670149475		0
+barbareyes2025-C04	model	5	holds in human: PD and related only					1
+barbareyes2025-C04	comparison	7	holds in human only					1
+barbareyes2025-C05	species	2	against the claim in human	0.013300016243940619	1.0	0.9081869714848693		0
+barbareyes2025-C05	model	5	against the claim in human: PD and related					1
+barbareyes2025-C05	comparison	7	against the claim in human					1
+barbareyes2025-C06	species	2	not shown in any	3.628664542179585	1.0	0.05679237058210865		0
+barbareyes2025-C06	model	5	holds in mouse: MitoPark only					1
+barbareyes2025-C06	comparison	7	holds in mouse: MitoPark only					1
+barbareyes2025-C07	species	2	holds in all	5.677131097455705	1.0	0.017187449379859273	mouse	0
+barbareyes2025-C07	model	5	holds in human: PD and related, mouse: MitoPark only					1
+barbareyes2025-C07	comparison	7	holds in human, mouse: MitoPark only					1
+barbareyes2025-C08	species	2	holds in all	1.0179184143159774	1.0	0.3130132764636197		0
+barbareyes2025-C08	model	5	holds in human: PD and related only					1
+barbareyes2025-C08	comparison	7	holds in human, mouse: MitoPark only					1
+barbareyes2025-C10	species	2	holds in all					0
+barbareyes2025-C10	model	5	holds in all					1
+barbareyes2025-C10	comparison	1	one group tested					0
+barbareyes2025-C11	species	2	holds in all					0
+barbareyes2025-C11	model	5	holds in all					1
+barbareyes2025-C11	comparison	1	one group tested					0
+barbareyes2025-C29	species	2	holds in human only	0.5156962965564775	1.0	0.4726833156240572		0
+barbareyes2025-C29	model	5	holds in human: PD and related, mouse: MitoPark only					1
+barbareyes2025-C29	comparison	7	holds in human, mouse: MitoPark only					1
+barbareyes2025-C30	species	2	holds in human only	0.8150728718291542	1.0	0.36662469214434645		0
+barbareyes2025-C30	model	5	holds in human: PD and related only					1
+barbareyes2025-C30	comparison	7	holds in human only					1
+barbareyes2025-C31	species	2	holds in all					0
+barbareyes2025-C31	model	5	holds in human: PD and related, mouse: 6-OHDA, mouse: Gba L444P and SNCA A30P only					1
+barbareyes2025-C31	comparison	1	one group tested					0
+barbareyes2025-C32	species	2	holds in human only					1
+barbareyes2025-C32	model	2	holds in human: PD and related only					1
+barbareyes2025-C32	comparison	1	one group tested					0
+chia2025-C01	species	2	not shown in any	0.8958255846331202	1.0	0.3439034968727851		0
+chia2025-C01	model	5	not shown in any					1
+chia2025-C01	comparison	7	not shown in any					1
+chia2025-C02	species	2	holds in human only	0.12637848075112104	1.0	0.7222169088020466		0
+chia2025-C02	model	5	holds in human: PD and related only					1
+chia2025-C02	comparison	7	holds in human only					1
+chia2025-C03	species	2	not shown in any	1.2848156729046578	1.0	0.25700555886020177		0
+chia2025-C03	model	5	not shown in any					1
+chia2025-C03	comparison	7	not shown in any					1
+chia2025-C04	species	2	not shown in any	2.4060336459192757	1.0	0.12086826485963792		0
+chia2025-C04	model	5	not shown in any					1
+chia2025-C04	comparison	7	holds in mouse: MitoPark only					1
+chia2025-C05	species	2	holds in mouse only	0.28155603419868996	1.0	0.5956831459177152		0
+chia2025-C05	model	5	holds in mouse: MitoPark only					1
+chia2025-C05	comparison	7	holds in mouse: MitoPark only					1
+chia2025-C06	species	2	not shown in any	0.16471489595099686	1.0	0.6848522083376922		0
+chia2025-C06	model	5	not shown in any					1
+chia2025-C06	comparison	7	not shown in any					1
+chia2025-C07	species	2	holds in human only	18.971642930501645	1.0	1.3267568437088978e-05	human	0
+chia2025-C07	model	5	holds in human: PD and related, mouse: MitoPark only					1
+chia2025-C07	comparison	7	holds in human only					1
+chia2025-C08	species	2	holds in human only	0.2756568199140562	1.0	0.5995621249137242		0
+chia2025-C08	model	5	holds in human: PD and related only					1
+chia2025-C08	comparison	7	holds in human only					1
+chia2025-C09	species	2	not shown in any	0.5754301920178835	1.0	0.4481091352154366		0
+chia2025-C09	model	5	not shown in any					1
+chia2025-C09	comparison	7	holds in mouse: MitoPark only					1
+chia2025-C11	species	2	holds in human only	2.0784323850354665	1.0	0.14939353331766295		0
+chia2025-C11	model	5	holds in human: PD and related only					1
+chia2025-C11	comparison	7	holds in human only					1
+chia2025-C12	species	2	holds in human only	0.03517787243539916	1.0	0.8512234266256293		0
+chia2025-C12	model	5	holds in human: PD and related only					1
+chia2025-C12	comparison	7	holds in human only					1
+chia2025-C13	species	1	one group tested					0
+chia2025-C13	model	1	one group tested					0
+chia2025-C13	comparison	1	one group tested					0
+clarence2025-C02	species	1	one group tested					0
+clarence2025-C02	model	1	one group tested					0
+clarence2025-C02	comparison	1	one group tested					0
+clarence2025-C12	species	2	not shown in any	0.09015616211855512	1.0	0.763978721647334		0
+clarence2025-C12	model	5	against the claim in mouse: 6-OHDA					1
+clarence2025-C12	comparison	7	against the claim in mouse: 6-OHDA (lesioned vs intact side)					1
+clarence2025-C20	species	1	one group tested					0
+clarence2025-C20	model	1	one group tested					0
+clarence2025-C20	comparison	1	one group tested					0
+clarence2025-C21	species	1	one group tested					0
+clarence2025-C21	model	1	one group tested					0
+clarence2025-C21	comparison	1	one group tested					0
+clarence2025-C22	species	1	one group tested					0
+clarence2025-C22	model	1	one group tested					0
+clarence2025-C22	comparison	1	one group tested					0
+clarence2025-C23	species	1	one group tested					0
+clarence2025-C23	model	1	one group tested					0
+clarence2025-C23	comparison	1	one group tested					0
+clarence2025-C24	species	1	one group tested					0
+clarence2025-C24	model	1	one group tested					0
+clarence2025-C24	comparison	1	one group tested					0
+clarence2025-C25	species	1	one group tested					0
+clarence2025-C25	model	1	one group tested					0
+clarence2025-C25	comparison	1	one group tested					0
+clarence2025-C26	species	1	one group tested					0
+clarence2025-C26	model	1	one group tested					0
+clarence2025-C26	comparison	1	one group tested					0
+dehestani2024-C03	species	1	one group tested					0
+dehestani2024-C03	model	1	one group tested					0
+dehestani2024-C03	comparison	2	not shown in any					1
+dehestani2024-C05	species	1	one group tested					0
+dehestani2024-C05	model	1	one group tested					0
+dehestani2024-C05	comparison	2	not shown in any					1
+dehestani2024-C06	species	1	one group tested					0
+dehestani2024-C06	model	1	one group tested					0
+dehestani2024-C06	comparison	2	not shown in any					1
+feleke2021-C01	species	2	holds in human only	1.1696801281339573	1.0	0.2794669753058646		0
+feleke2021-C01	model	5	holds in human: PD and related only					1
+feleke2021-C01	comparison	7	holds in human only					1
+feleke2021-C02	species	2	not shown in any	0.9632544399143241	1.0	0.32636828379446536		0
+feleke2021-C02	model	5	not shown in any					1
+feleke2021-C02	comparison	7	not shown in any					1
+feleke2021-C03	species	2	holds in human only	0.12637848075112104	1.0	0.7222169088020466		0
+feleke2021-C03	model	5	holds in human: PD and related only					1
+feleke2021-C03	comparison	7	holds in human only					1
+feleke2021-C04	species	2	against the claim in human	0.8667811924211175	1.0	0.3518479546011094		0
+feleke2021-C04	model	5	against the claim in human: PD and related, mouse: 6-OHDA and MitoPark					1
+feleke2021-C04	comparison	7	against the claim in human					1
+feleke2021-C06	species	2	not shown in any	0.12484389686817583	1.0	0.7238391395111803		0
+feleke2021-C06	model	5	holds in mouse: MitoPark only					1
+feleke2021-C06	comparison	7	holds in mouse: MitoPark only					1
+feleke2021-C07	species	2	not shown in any	0.12484389686817583	1.0	0.7238391395111803		0
+feleke2021-C07	model	5	holds in mouse: MitoPark only					1
+feleke2021-C07	comparison	7	holds in mouse: MitoPark only					1
+feleke2021-C08	species	2	opposite between groups	10.022728818828384	1.0	0.0015462021791627773	human	0
+feleke2021-C08	model	5	opposite between groups					1
+feleke2021-C08	comparison	7	opposite between groups					1
+feleke2021-C09	species	1	one group tested					0
+feleke2021-C09	model	1	one group tested					0
+feleke2021-C09	comparison	1	one group tested					0
+feleke2021-C10	species	2	not shown in any	0.07447057270479536	1.0	0.784935491147711		0
+feleke2021-C10	model	5	holds in mouse: MitoPark only					1
+feleke2021-C10	comparison	7	holds in mouse: MitoPark only					1
+feleke2021-C11	species	2	not shown in any	0.06702097227099656	1.0	0.7957246738364979		0
+feleke2021-C11	model	5	not shown in any					1
+feleke2021-C11	comparison	7	not shown in any					1
+feleke2021-C12	species	2	opposite between groups	8.228650791814152	1.0	0.004123417280436669	human	0
+feleke2021-C12	model	5	opposite between groups					1
+feleke2021-C12	comparison	7	opposite between groups					1
+feleke2021-C13	species	2	opposite between groups	2.505264298526348	1.0	0.1134664475222224		0
+feleke2021-C13	model	5	opposite between groups					1
+feleke2021-C13	comparison	7	opposite between groups					1
+feleke2021-C17	species	1	one group tested					0
+feleke2021-C17	model	1	one group tested					0
+feleke2021-C17	comparison	1	one group tested					0
+jin2024-C03	species	2	holds in human only	36.06017915685296	1.0	1.9131676868322657e-09	human	0
+jin2024-C03	model	5	opposite between groups					1
+jin2024-C03	comparison	7	holds in human only					1
+jin2024-C04	species	2	holds in human only	36.06017915685296	1.0	1.9131676868322657e-09	human	0
+jin2024-C04	model	5	opposite between groups					1
+jin2024-C04	comparison	7	holds in human only					1
+jin2024-C05	species	2	holds in human only	36.06017915685296	1.0	1.9131676868322657e-09	human	0
+jin2024-C05	model	5	opposite between groups					1
+jin2024-C05	comparison	7	holds in human only					1
+jin2024-C06	species	2	holds in human only	36.06017915685296	1.0	1.9131676868322657e-09	human	0
+jin2024-C06	model	5	opposite between groups					1
+jin2024-C06	comparison	7	holds in human only					1
+jin2024-C07	species	2	holds in human only	36.06017915685296	1.0	1.9131676868322657e-09	human	0
+jin2024-C07	model	5	opposite between groups					1
+jin2024-C07	comparison	7	holds in human only					1
+jin2024-C08	species	2	holds in human only	36.00952462246398	1.0	1.9635537742389288e-09	human	0
+jin2024-C08	model	5	opposite between groups					1
+jin2024-C08	comparison	7	holds in human only					1
+jin2024-C09	species	2	holds in human only	38.14357512936946	1.0	6.572580240966662e-10	human	0
+jin2024-C09	model	5	opposite between groups					1
+jin2024-C09	comparison	7	holds in human only					1
+jin2024-C10	species	2	holds in human only	38.35429625008644	1.0	5.899805972050768e-10	human	0
+jin2024-C10	model	5	opposite between groups					1
+jin2024-C10	comparison	7	holds in human only					1
+jin2024-C11	species	2	holds in human only	38.14995291787063	1.0	6.55113223298148e-10	human	0
+jin2024-C11	model	5	holds in human: PD and related only					1
+jin2024-C11	comparison	7	holds in human only					1
+kamath2022-C01	species	2	holds in all					1
+kamath2022-C01	model	2	holds in all					1
+kamath2022-C01	comparison	1	one group tested					0
+kamath2022-C05	species	2	holds in mouse only					1
+kamath2022-C05	model	2	holds in mouse: MitoPark only					1
+kamath2022-C05	comparison	2	holds in mouse: MitoPark only					1
+kamath2022-C06	species	2	holds in all	7.816614241771537	1.0	0.005176808740568413	mouse	0
+kamath2022-C06	model	3	holds in all					1
+kamath2022-C06	comparison	3	holds in all					1
+kamath2022-C07	species	2	not shown in any	1.1859170552788931	1.0	0.27615468437741086		0
+kamath2022-C07	model	3	against the claim in mouse: 6-OHDA					1
+kamath2022-C07	comparison	3	against the claim in mouse: 6-OHDA (lesioned vs intact side)					1
+kamath2022-C08	species	2	against the claim in mouse	8.050998664092628	1.0	0.004547857743349493	human	0
+kamath2022-C08	model	3	against the claim in mouse: 6-OHDA, mouse: MitoPark					1
+kamath2022-C08	comparison	3	against the claim in mouse: 6-OHDA (lesioned vs intact side), mouse: MitoPark					1
+kamath2022-C09	species	2	holds in all	7.816614241771537	1.0	0.005176808740568413	mouse	0
+kamath2022-C09	model	3	holds in all					1
+kamath2022-C09	comparison	3	holds in all					1
+kamath2022-C10	species	1	one group tested					0
+kamath2022-C10	model	1	one group tested					0
+kamath2022-C10	comparison	1	one group tested					0
+kamath2022-C11	species	2	holds in human only	2.084765401700807	1.0	0.1487750767619489		0
+kamath2022-C11	model	4	holds in human: PD and related only					1
+kamath2022-C11	comparison	7	holds in human only					1
+kamath2022-C12	species	2	holds in all	8.842471762337688	1.0	0.002943002947461726	mouse	0
+kamath2022-C12	model	3	holds in all					1
+kamath2022-C12	comparison	3	holds in all					1
+kamath2022-C13	species	2	against the claim in mouse	6.347508759166421	1.0	0.011754625344526311	human	0
+kamath2022-C13	model	3	against the claim in mouse: 6-OHDA					1
+kamath2022-C13	comparison	3	against the claim in mouse: 6-OHDA (lesioned vs intact side)					1
+kamath2022-C14	species	1	one group tested					0
+kamath2022-C14	model	1	one group tested					0
+kamath2022-C14	comparison	1	one group tested					0
+kamath2022-C15	species	1	one group tested					0
+kamath2022-C15	model	1	one group tested					0
+kamath2022-C15	comparison	1	one group tested					0
+kamath2022-C18	species	2	holds in all					1
+kamath2022-C18	model	2	holds in all					1
+kamath2022-C18	comparison	1	one group tested					0
+kamath2022-C22	species	2	not shown in any	0.3455645804122718	1.0	0.5566347166692085		0
+kamath2022-C22	model	3	holds in mouse: MitoPark only					1
+kamath2022-C22	comparison	3	holds in mouse: MitoPark only					1
+lee2023-C01	species	2	holds in all	16.29196446524122	1.0	5.429370245453674e-05	mouse	0
+lee2023-C01	model	3	holds in all					1
+lee2023-C01	comparison	3	holds in all					1
+lee2023-C02	species	2	against the claim in all	16.29196446524122	1.0	5.429370245453674e-05	human	0
+lee2023-C02	model	3	against the claim in all					1
+lee2023-C02	comparison	3	against the claim in all					1
+lee2023-C03	species	2	against the claim in mouse	8.41298551322661	1.0	0.003725503658917383	human	0
+lee2023-C03	model	3	against the claim in mouse: MitoPark					1
+lee2023-C03	comparison	3	against the claim in mouse: MitoPark					1
+lee2023-C04	species	2	holds in human only	8.267835692464896e-05	1.0	0.9927451239700312		0
+lee2023-C04	model	5	holds in human: PD and related only					1
+lee2023-C04	comparison	7	holds in human only					1
+lee2023-C05	species	2	holds in human only	3.412809066463104	1.0	0.06469223461559268		0
+lee2023-C05	model	5	holds in human: PD and related only					1
+lee2023-C05	comparison	7	opposite between groups					1
+lee2023-C06	species	2	holds in human only	6.285516117130813	1.0	0.012172862375630443	human	0
+lee2023-C06	model	5	holds in human: PD and related only					1
+lee2023-C06	comparison	7	holds in human only					1
+lee2023-C07	species	2	holds in human only	2.9686186484025754	1.0	0.08489431623107947		0
+lee2023-C07	model	5	holds in human: PD and related, mouse: MitoPark only					1
+lee2023-C07	comparison	7	holds in human, mouse: MitoPark only					1
+lee2023-C08	species	2	against the claim in mouse	7.094315550373464	1.0	0.0077328817696365425	human	0
+lee2023-C08	model	3	against the claim in mouse: MitoPark					1
+lee2023-C08	comparison	3	against the claim in mouse: MitoPark					1
+lee2023-C09	species	2	holds in human only	7.203276809144035	1.0	0.007277058763083054	human	0
+lee2023-C09	model	5	opposite between groups					1
+lee2023-C09	comparison	7	opposite between groups					1
+lee2023-C10	species	2	holds in all	4.216522814212673	1.0	0.040032118006898716	human	0
+lee2023-C10	model	5	holds in human: PD and related, mouse: MitoPark only					1
+lee2023-C10	comparison	7	holds in human, mouse: MitoPark only					1
+lee2026-C01	species	2	holds in human only	65.01008066715563	1.0	7.451589627802849e-16	human	0
+lee2026-C01	model	5	opposite between groups					1
+lee2026-C01	comparison	7	holds in human only					1
+lee2026-C03	species	2	not shown in any	1.7139071587340577	1.0	0.19047922036925338		0
+lee2026-C03	model	3	not shown in any					1
+lee2026-C03	comparison	5	not shown in any					1
+lee2026-C04	species	2	against the claim in human	1.495115777068238	1.0	0.22142441149409609		0
+lee2026-C04	model	5	against the claim in human: PD and related					1
+lee2026-C04	comparison	7	against the claim in human					1
+lee2026-C05	species	2	holds in human only	8.195552019980502	1.0	0.004199321516551694	human	0
+lee2026-C05	model	3	holds in human: PD and related only					1
+lee2026-C05	comparison	5	holds in human only					1
+lee2026-C07	species	2	opposite between groups	28.72412557179978	1.0	8.345753594787056e-08	human	0
+lee2026-C07	model	5	opposite between groups					1
+lee2026-C07	comparison	7	opposite between groups					1
+lee2026-C08	species	2	holds in human only	0.20043081552623349	1.0	0.6543733286516396		0
+lee2026-C08	model	3	holds in human: PD and related, mouse: MitoPark only					1
+lee2026-C08	comparison	5	holds in human, mouse: MitoPark only					1
+lee2026-C09	species	2	against the claim in human	1.8358801685054755	1.0	0.17543458529042058		0
+lee2026-C09	model	5	against the claim in human: PD and related					1
+lee2026-C09	comparison	7	against the claim in human					1
+ma2025-C01	species	1	one group tested					0
+ma2025-C01	model	1	one group tested					0
+ma2025-C01	comparison	1	one group tested					0
+ma2025-C04	species	2	holds in mouse only					1
+ma2025-C04	model	2	holds in mouse: MitoPark only					1
+ma2025-C04	comparison	2	holds in mouse: MitoPark only					1
+ma2025-C05	species	1	one group tested					0
+ma2025-C05	model	1	one group tested					0
+ma2025-C05	comparison	1	one group tested					0
+ma2025-C06	species	1	one group tested					0
+ma2025-C06	model	1	one group tested					0
+ma2025-C06	comparison	1	one group tested					0
+ma2025-C07	species	1	one group tested					0
+ma2025-C07	model	1	one group tested					0
+ma2025-C07	comparison	1	one group tested					0
+ma2025-C08	species	1	one group tested					0
+ma2025-C08	model	1	one group tested					0
+ma2025-C08	comparison	1	one group tested					0
+ma2025-C09	species	2	against the claim in mouse	4.935783274998819	1.0	0.02630613768103211	human	0
+ma2025-C09	model	3	against the claim in mouse: MitoPark					1
+ma2025-C09	comparison	3	against the claim in mouse: MitoPark					1
+ma2025-C10	species	2	not shown in any	3.14159052647136	1.0	0.0763193489835995		0
+ma2025-C10	model	3	not shown in any					1
+ma2025-C10	comparison	3	not shown in any					1
+ma2025-C11	species	2	holds in human only	18.84087801779634	1.0	1.4208899439482336e-05	human	0
+ma2025-C11	model	5	holds in human: PD and related only					1
+ma2025-C11	comparison	7	holds in human only					1
+ma2025-C12	species	2	holds in human only	0.48595962547656857	1.0	0.48573518027692064		0
+ma2025-C12	model	5	holds in human: PD and related only					1
+ma2025-C12	comparison	7	holds in human only					1
+ma2025-C13	species	2	not shown in any	2.2312757296530528	1.0	0.13524214147579558		0
+ma2025-C13	model	5	not shown in any					1
+ma2025-C13	comparison	7	not shown in any					1
+ma2025-C14	species	2	not shown in any	0.011190825022590905	1.0	0.9157515927148628		0
+ma2025-C14	model	5	against the claim in mouse: MitoPark					1
+ma2025-C14	comparison	7	against the claim in mouse: MitoPark					1
+ma2025-C15	species	2	holds in human only	12.017388794506983	1.0	0.0005270649197127225	human	0
+ma2025-C15	model	5	holds in human: PD and related only					1
+ma2025-C15	comparison	7	holds in human only					1
+ma2025-C16	species	2	holds in human only	0.001990017284054452	1.0	0.9644184827959983		0
+ma2025-C16	model	5	holds in human: PD and related only					1
+ma2025-C16	comparison	7	holds in human only					1
+ma2025-C17	species	2	not shown in any	0.8087980509862678	1.0	0.3684758460327553		0
+ma2025-C17	model	2	not shown in any	0.8087980509862678	1.0	0.3684758460327553		0
+ma2025-C17	comparison	3	not shown in any					1
+ma2025-C18	species	2	holds in human only	0.8264927644352748	1.0	0.36328864723937726		0
+ma2025-C18	model	5	holds in human: PD and related, mouse: MitoPark only					1
+ma2025-C18	comparison	7	holds in human, mouse: MitoPark only					1
+ma2025-C19	species	2	holds in human only	7.317996931664441	1.0	0.006826745882496178	human	0
+ma2025-C19	model	5	holds in human: PD and related only					1
+ma2025-C19	comparison	7	holds in human only					1
+ma2025-C20	species	2	holds in human only	6.5517879996963275	1.0	0.010477881281089898	human	0
+ma2025-C20	model	5	holds in human: PD and related only					1
+ma2025-C20	comparison	7	opposite between groups					1
+ma2025-C21	species	2	holds in human only	7.317996931664441	1.0	0.006826745882496178	human	0
+ma2025-C21	model	5	holds in human: PD and related only					1
+ma2025-C21	comparison	7	holds in human only					1
+ma2025-C22	species	2	not shown in any	0.9546043453253849	1.0	0.3285500634310283		0
+ma2025-C22	model	5	not shown in any					1
+ma2025-C22	comparison	7	holds in mouse: MitoPark only					1
+ma2025-C23	species	2	holds in human only	4.206821508241829	1.0	0.04026171209400987	mouse	0
+ma2025-C23	model	5	holds in human: PD and related, mouse: MitoPark only					1
+ma2025-C23	comparison	7	holds in human only					1
+ma2025-C24	species	2	holds in human only	0.2569349615753965	1.0	0.6122337402632991		0
+ma2025-C24	model	5	holds in human: PD and related only					1
+ma2025-C24	comparison	7	holds in human only					1
+ma2025-C25	species	2	holds in human only	1.5872389053201617	1.0	0.20772106117255248		0
+ma2025-C25	model	5	holds in human: PD and related, mouse: MitoPark only					1
+ma2025-C25	comparison	7	holds in human, mouse: MitoPark only					1
+ma2025-C26	species	1	one group tested					0
+ma2025-C26	model	1	one group tested					0
+ma2025-C26	comparison	1	one group tested					0
+ma2025-C27	species	2	holds in human only	0.8264927644352748	1.0	0.36328864723937726		0
+ma2025-C27	model	5	holds in human: PD and related, mouse: MitoPark only					1
+ma2025-C27	comparison	7	holds in human, mouse: MitoPark only					1
+ma2025-C28	species	2	against the claim in mouse	6.626905708577473	1.0	0.010044961167388105	human	0
+ma2025-C28	model	3	against the claim in mouse: MitoPark					1
+ma2025-C28	comparison	3	against the claim in mouse: MitoPark					1
+ma2025-C29	species	2	not shown in any	0.3287199281169884	1.0	0.5664138146984317		0
+ma2025-C29	model	5	not shown in any					1
+ma2025-C29	comparison	7	not shown in any					1
+ma2025-C30	species	2	not shown in any	0.6958265180583627	1.0	0.4041896081674531		0
+ma2025-C30	model	5	holds in mouse: MitoPark only					1
+ma2025-C30	comparison	7	holds in mouse: MitoPark only					1
+martirosyan2024-C01	species	2	holds in human only	3.1327739540818853	1.0	0.07673307247859701		0
+martirosyan2024-C01	model	5	holds in human: PD and related only					1
+martirosyan2024-C01	comparison	7	holds in human only					1
+martirosyan2024-C02	species	2	not shown in any	6.958168641640984	1.0	0.008343739432187004	human	0
+martirosyan2024-C02	model	5	not shown in any					1
+martirosyan2024-C02	comparison	7	not shown in any					1
+martirosyan2024-C03	species	1	one group tested					0
+martirosyan2024-C03	model	1	one group tested					0
+martirosyan2024-C03	comparison	1	one group tested					0
+martirosyan2024-C04	species	2	against the claim in mouse	3.0004606837304517	1.0	0.0832408441757011		0
+martirosyan2024-C04	model	3	against the claim in mouse: MitoPark					1
+martirosyan2024-C04	comparison	3	against the claim in mouse: MitoPark					1
+martirosyan2024-C05	species	2	holds in human only	1.1544829817671847	1.0	0.28261266709525934		0
+martirosyan2024-C05	model	5	holds in human: PD and related only					1
+martirosyan2024-C05	comparison	7	holds in human only					1
+martirosyan2024-C06	species	2	opposite between groups	5.83020107835048	1.0	0.01575332277793023	human	0
+martirosyan2024-C06	model	5	opposite between groups					1
+martirosyan2024-C06	comparison	7	opposite between groups					1
+martirosyan2024-C07	species	2	holds in human only	1.865178110578241	1.0	0.1720283597362381		0
+martirosyan2024-C07	model	5	holds in human: PD and related only					1
+martirosyan2024-C07	comparison	7	holds in human only					1
+martirosyan2024-C08	species	2	against the claim in mouse	4.854502685390716	1.0	0.02757406181351195	human	0
+martirosyan2024-C08	model	3	against the claim in mouse: MitoPark					1
+martirosyan2024-C08	comparison	3	against the claim in mouse: MitoPark					1
+martirosyan2024-C09	species	2	holds in mouse only	4.04474030767617	1.0	0.04430919558163019	mouse	0
+martirosyan2024-C09	model	3	holds in mouse: MitoPark only					1
+martirosyan2024-C09	comparison	3	holds in mouse: MitoPark only					1
+martirosyan2024-C10	species	2	not shown in any	0.3933205779786377	1.0	0.5305591090041432		0
+martirosyan2024-C10	model	5	holds in mouse: 6-OHDA and MitoPark only					1
+martirosyan2024-C10	comparison	7	not shown in any					1
+martirosyan2024-C11	species	2	holds in human only	7.432765660889305	1.0	0.006404683416983681	human	0
+martirosyan2024-C11	model	5	holds in human: PD and related, mouse: 6-OHDA only					1
+martirosyan2024-C11	comparison	7	holds in human, mouse: 6-OHDA (lesioned vs intact side) only					1
+martirosyan2024-C12	species	2	holds in human only	8.98718787194635	1.0	0.002718790723285735	human	0
+martirosyan2024-C12	model	5	holds in human: PD and related only					1
+martirosyan2024-C12	comparison	7	holds in human only					1
+martirosyan2024-C13	species	2	not shown in any	1.3424979110757749	1.0	0.24659393652967515		0
+martirosyan2024-C13	model	5	against the claim in mouse: 6-OHDA					1
+martirosyan2024-C13	comparison	7	against the claim in mouse: 6-OHDA (lesioned vs intact side)					1
+martirosyan2024-C14	species	2	not shown in any	0.777904381416307	1.0	0.3777828216369986		0
+martirosyan2024-C14	model	5	against the claim in mouse: MitoPark					1
+martirosyan2024-C14	comparison	7	against the claim in mouse: MitoPark					1
+martirosyan2024-C15	species	2	not shown in any	0.7951684325111028	1.0	0.3725418661792743		0
+martirosyan2024-C15	model	5	not shown in any					1
+martirosyan2024-C15	comparison	7	not shown in any					1
+martirosyan2024-C16	species	2	holds in human only	0.14988079701850157	1.0	0.698649298960297		0
+martirosyan2024-C16	model	5	holds in human: PD and related only					1
+martirosyan2024-C16	comparison	7	holds in human only					1
+martirosyan2024-C17	species	2	holds in human only	0.10620340680702897	1.0	0.7445086095866454		0
+martirosyan2024-C17	model	5	holds in human: PD and related only					1
+martirosyan2024-C17	comparison	7	holds in human, mouse: MitoPark only					1
+martirosyan2024-C18	species	2	holds in human only	0.8632276391585236	1.0	0.35283703325429105		0
+martirosyan2024-C18	model	5	holds in human: PD and related only					1
+martirosyan2024-C18	comparison	7	holds in human only					1
+martirosyan2024-C19	species	2	holds in human only	2.5493559299307744	1.0	0.11033922753291561		0
+martirosyan2024-C19	model	5	holds in human: PD and related only					1
+martirosyan2024-C19	comparison	7	holds in human only					1
+martirosyan2024-C20	species	2	not shown in any	0.47431813621826996	1.0	0.4910073026506888		0
+martirosyan2024-C20	model	5	against the claim in mouse: MitoPark					1
+martirosyan2024-C20	comparison	7	against the claim in mouse: MitoPark					1
+martirosyan2024-C21	species	2	against the claim in all	0.8359648196791502	1.0	0.36055339044674983		0
+martirosyan2024-C21	model	5	against the claim in human: PD and related, mouse: 6-OHDA and MitoPark, mouse: MitoPark					1
+martirosyan2024-C21	comparison	7	against the claim in human, mouse: MitoPark					1
+martirosyan2024-C22	species	2	against the claim in all	0.7158509435591754	1.0	0.3975082564657223		0
+martirosyan2024-C22	model	5	against the claim in human: PD and related, mouse: 6-OHDA and MitoPark, mouse: MitoPark					1
+martirosyan2024-C22	comparison	7	against the claim in human, mouse: MitoPark					1
+martirosyan2024-C23	species	2	holds in human only	35.90899189994941	1.0	2.0675234762872566e-09	human	0
+martirosyan2024-C23	model	5	holds in human: PD and related, mouse: MitoPark only					1
+martirosyan2024-C23	comparison	7	holds in human, mouse: MitoPark only					1
+martirosyan2024-C24	species	2	holds in human only	1.0966393584215761	1.0	0.2950048093458836		0
+martirosyan2024-C24	model	5	holds in human: PD and related, mouse: 6-OHDA and MitoPark, mouse: MitoPark only					1
+martirosyan2024-C24	comparison	7	holds in human, mouse: MitoPark only					1
+martirosyan2024-C25	species	2	holds in all					0
+martirosyan2024-C25	model	5	holds in all					1
+martirosyan2024-C25	comparison	1	one group tested					0
+martirosyan2024-C26	species	2	holds in human only	0.12349259481829679	1.0	0.7252769319163888		0
+martirosyan2024-C26	model	5	holds in human: PD and related only					1
+martirosyan2024-C26	comparison	7	holds in human only					1
+martirosyan2024-C27	species	2	holds in all					1
+martirosyan2024-C27	model	2	holds in all					1
+martirosyan2024-C27	comparison	1	one group tested					0
+martirosyan2024-C28	species	2	holds in all					1
+martirosyan2024-C28	model	2	holds in all					1
+martirosyan2024-C28	comparison	1	one group tested					0
+martirosyan2024-C29	species	2	holds in mouse only					0
+martirosyan2024-C29	model	5	holds in mouse: 6-OHDA, mouse: 6-OHDA and MitoPark only					1
+martirosyan2024-C29	comparison	1	one group tested					0
+martirosyan2024-C30	species	1	one group tested					0
+martirosyan2024-C30	model	1	one group tested					0
+martirosyan2024-C30	comparison	1	one group tested					0
+menon2026-C01	species	1	one group tested					0
+menon2026-C01	model	1	one group tested					0
+menon2026-C01	comparison	1	one group tested					0
+menon2026-C02	species	2	holds in all	5.590794505948992	1.0	0.018055104986861217	human	0
+menon2026-C02	model	5	holds in human: PD and related, mouse: MitoPark only					1
+menon2026-C02	comparison	7	holds in human, mouse: MitoPark only					1
+menon2026-C03	species	2	holds in human only	15.046289800321798	1.0	0.00010490627350985149	human	0
+menon2026-C03	model	3	holds in human: PD and related only					1
+menon2026-C03	comparison	4	holds in human only					1
+menon2026-C04	species	2	holds in human only	31.64001928047577	1.0	1.8556584456515357e-08	human	0
+menon2026-C04	model	5	holds in human: PD and related only					1
+menon2026-C04	comparison	7	holds in human only					1
+menon2026-C05	species	2	holds in human only	18.705666636591694	1.0	1.5252853176574983e-05	human	0
+menon2026-C05	model	5	holds in human: PD and related only					1
+menon2026-C05	comparison	7	holds in human only					1
+menon2026-C06	species	2	holds in all	5.271091303731401	1.0	0.021682415645782355	mouse	0
+menon2026-C06	model	3	holds in all					1
+menon2026-C06	comparison	3	holds in all					1
+menon2026-C08	species	2	holds in all	46.87770513240406	1.0	7.55573797153469e-12	human	0
+menon2026-C08	model	5	holds in human: PD and related, mouse: MitoPark only					1
+menon2026-C08	comparison	7	holds in human, mouse: MitoPark only					1
+menon2026-C09	species	2	holds in human only	122.08887044177688	1.0	2.207260107837007e-28	human	0
+menon2026-C09	model	5	holds in human: PD and related, mouse: MitoPark only					1
+menon2026-C09	comparison	7	holds in human, mouse: MitoPark only					1
+menon2026-C10	species	2	holds in human only	17.84550078273285	1.0	2.395850727494923e-05	human	0
+menon2026-C10	model	5	holds in human: PD and related only					1
+menon2026-C10	comparison	7	holds in human, mouse: MitoPark only					1
+menon2026-C11	species	2	not shown in any	0.01430210508000721	1.0	0.904806825592595		0
+menon2026-C11	model	5	not shown in any					1
+menon2026-C11	comparison	7	not shown in any					1
+menon2026-C14	species	1	one group tested					0
+menon2026-C14	model	1	one group tested					0
+menon2026-C14	comparison	1	one group tested					0
+menon2026-C15	species	1	one group tested					0
+menon2026-C15	model	1	one group tested					0
+menon2026-C15	comparison	1	one group tested					0
+menon2026-C17	species	1	one group tested					1
+menon2026-C17	model	1	one group tested					1
+menon2026-C17	comparison	1	one group tested					1
+menon2026-C18	species	1	one group tested					1
+menon2026-C18	model	1	one group tested					1
+menon2026-C18	comparison	1	one group tested					1
+smajic2022-C01	species	2	opposite between groups	9.355345610508348	1.0	0.002223360387079987	human	0
+smajic2022-C01	model	5	opposite between groups					1
+smajic2022-C01	comparison	7	opposite between groups					1
+smajic2022-C02	species	2	holds in all					1
+smajic2022-C02	model	2	holds in all					1
+smajic2022-C02	comparison	1	one group tested					0
+smajic2022-C03	species	2	holds in mouse only					1
+smajic2022-C03	model	2	holds in mouse: MitoPark only					1
+smajic2022-C03	comparison	2	holds in mouse: MitoPark only					1
+smajic2022-C04	species	2	holds in human only	2.982876912865816	1.0	0.08414957550903142		0
+smajic2022-C04	model	5	holds in human: PD and related only					1
+smajic2022-C04	comparison	7	holds in human only					1
+smajic2022-C05	species	2	holds in human only	2.982876912865816	1.0	0.08414957550903142		0
+smajic2022-C05	model	5	holds in human: PD and related only					1
+smajic2022-C05	comparison	7	holds in human only					1
+smajic2022-C07	species	2	holds in human only	2.379549874610802	1.0	0.1229329641164838		0
+smajic2022-C07	model	5	holds in human: PD and related, mouse: MitoPark only					1
+smajic2022-C07	comparison	7	holds in human only					1
+smajic2022-C08	species	2	against the claim in mouse	2.6846054840925158	1.0	0.10132231688384596		0
+smajic2022-C08	model	5	against the claim in mouse: 6-OHDA and MitoPark					1
+smajic2022-C08	comparison	7	against the claim in mouse: MitoPark					1
+smajic2022-C10	species	2	holds in human only					0
+smajic2022-C10	model	5	holds in human: PD and related only					1
+smajic2022-C10	comparison	7	holds in human only					1
+smajic2022-C11	species	2	holds in human only	7.67908295409904	1.0	0.0055864550015452645	human	0
+smajic2022-C11	model	5	opposite between groups					1
+smajic2022-C11	comparison	7	holds in human only					1
+smajic2022-C12	species	2	holds in all					0
+smajic2022-C12	model	5	holds in human: PD and related, mouse: 6-OHDA, mouse: 6-OHDA and MitoPark, mouse: Gba L444P and SNCA A30P only					1
+smajic2022-C12	comparison	1	one group tested					0
+smajic2022-C13	species	2	holds in human only					0
+smajic2022-C13	model	5	holds in human: PD and related only					1
+smajic2022-C13	comparison	7	holds in human only					1
+smajic2022-C14	species	2	holds in human only	17.855679301056405	1.0	2.383069796524233e-05	human	0
+smajic2022-C14	model	5	holds in human: PD and related only					1
+smajic2022-C14	comparison	7	holds in human only					1
+smajic2022-C15	species	2	holds in human only	15.182881594301511	1.0	9.758405566345368e-05	human	0
+smajic2022-C15	model	5	holds in human: PD and related only					1
+smajic2022-C15	comparison	7	holds in human only					1
+smajic2022-C16	species	2	holds in human only	0.15900644289518162	1.0	0.6900729125418591		0
+smajic2022-C16	model	5	holds in human: PD and related only					1
+smajic2022-C16	comparison	7	holds in human only					1
+smajic2022-C17	species	2	holds in all	0.11221655192044935	1.0	0.7376345980238135		0
+smajic2022-C17	model	5	holds in human: PD and related, mouse: MitoPark only					1
+smajic2022-C17	comparison	7	holds in human, mouse: MitoPark only					1
+smajic2022-C18	species	2	holds in all	0.30005348215378924	1.0	0.5838488942104703		0
+smajic2022-C18	model	5	holds in human: PD and related, mouse: MitoPark only					1
+smajic2022-C18	comparison	7	holds in human, mouse: MitoPark only					1
+smajic2022-C19	species	2	holds in all	0.02054461947262319	1.0	0.8860264492412909		0
+smajic2022-C19	model	5	holds in human: PD and related, mouse: MitoPark only					1
+smajic2022-C19	comparison	7	holds in human, mouse: MitoPark only					1
+smajic2022-C20	species	2	holds in human only	12.581840394204672	1.0	0.00038951297773544757	human	0
+smajic2022-C20	model	5	opposite between groups					1
+smajic2022-C20	comparison	7	opposite between groups					1
+smajic2022-C22	species	1	one group tested					0
+smajic2022-C22	model	1	one group tested					0
+smajic2022-C22	comparison	1	one group tested					0
+smajic2022-C23	species	2	holds in all					0
+smajic2022-C23	model	5	holds in all					1
+smajic2022-C23	comparison	1	one group tested					0
+volpato2025-C01	species	2	not shown in any					0
+volpato2025-C01	model	5	not shown in any					1
+volpato2025-C01	comparison	1	one group tested					0
+volpato2025-C02	species	1	one group tested					0
+volpato2025-C02	model	1	one group tested					0
+volpato2025-C02	comparison	1	one group tested					0
+volpato2025-C06	species	2	holds in mouse only	2.1080108490207343	1.0	0.14652967698036862		0
+volpato2025-C06	model	3	holds in mouse: 6-OHDA, mouse: MitoPark only					1
+volpato2025-C06	comparison	3	holds in mouse: 6-OHDA (lesioned vs intact side), mouse: MitoPark only					1
+volpato2025-C07	species	2	holds in human only	0.1548286006515122	1.0	0.6939630314994291		0
+volpato2025-C07	model	5	holds in human: PD and related only					1
+volpato2025-C07	comparison	7	holds in human only					1
+volpato2025-C08	species	2	holds in human only	6.995398188295695	1.0	0.008171952795072471	human	0
+volpato2025-C08	model	5	holds in human: PD and related only					1
+volpato2025-C08	comparison	7	holds in human only					1
+volpato2025-C09	species	2	holds in mouse only	2.1080108490207343	1.0	0.14652967698036862		0
+volpato2025-C09	model	3	holds in mouse: 6-OHDA, mouse: MitoPark only					1
+volpato2025-C09	comparison	3	holds in mouse: 6-OHDA (lesioned vs intact side), mouse: MitoPark only					1
+volpato2025-C12	species	2	not shown in any	1.1639545962829085	1.0	0.2806468992594119		0
+volpato2025-C12	model	3	not shown in any					1
+volpato2025-C12	comparison	3	not shown in any					1
+volpato2025-C14	species	2	against the claim in human	0.1259040615016588	1.0	0.7227172344270372		0
+volpato2025-C14	model	5	against the claim in human: PD and related					1
+volpato2025-C14	comparison	7	against the claim in human					1
+volpato2025-C15	species	2	against the claim in mouse	4.28166820333505	1.0	0.03852551940022257	human	0
+volpato2025-C15	model	5	against the claim in mouse: 6-OHDA and MitoPark, mouse: MitoPark					1
+volpato2025-C15	comparison	7	against the claim in mouse: MitoPark					1
+volpato2025-C17	species	2	not shown in any					0
+volpato2025-C17	model	5	holds in mouse: MitoPark only					1
+volpato2025-C17	comparison	7	holds in mouse: MitoPark only					1
+volpato2025-C20	species	2	holds in all					1
+volpato2025-C20	model	2	holds in all					1
+volpato2025-C20	comparison	1	one group tested					0
+volpato2025-C24	species	2	holds in human only					1
+volpato2025-C24	model	2	holds in human: PD and related only					1
+volpato2025-C24	comparison	1	one group tested					0
+volpato2025-C25	species	2	holds in human only					1
+volpato2025-C25	model	2	holds in human: PD and related only					1
+volpato2025-C25	comparison	1	one group tested					0
+volpato2025-C26	species	2	not shown in any					1
+volpato2025-C26	model	2	not shown in any					1
+volpato2025-C26	comparison	1	one group tested					0
+wang2024-C01	species	2	opposite between groups	7.092002285093672	1.0	0.007742869246911446	mouse	0
+wang2024-C01	model	5	opposite between groups					1
+wang2024-C01	comparison	7	opposite between groups					1
+wang2024-C02	species	2	opposite between groups	21.999017696206323	1.0	2.7279004354473526e-06	mouse	0
+wang2024-C02	model	5	opposite between groups					1
+wang2024-C02	comparison	7	opposite between groups					1
+wang2024-C03	species	2	holds in all					0
+wang2024-C03	model	5	holds in all					1
+wang2024-C03	comparison	1	one group tested					0
+wang2024-C04	species	2	holds in all	22.808711105245443	1.0	1.789527405496793e-06	mouse	0
+wang2024-C04	model	3	holds in all					1
+wang2024-C04	comparison	3	holds in all					1
+wang2024-C05	species	2	not shown in any	0.38157355248471003	1.0	0.5367622985499687		0
+wang2024-C05	model	3	not shown in any					1
+wang2024-C05	comparison	3	not shown in any					1
+wang2024-C07	species	2	not shown in any	4.465381153926397e-05	1.0	0.9946682951872957		0
+wang2024-C07	model	5	not shown in any					1
+wang2024-C07	comparison	7	holds in mouse: MitoPark only					1
+wang2024-C08	species	2	holds in human only	0.33336983294851946	1.0	0.5636815134777404		0
+wang2024-C08	model	5	holds in human: PD and related only					1
+wang2024-C08	comparison	7	holds in human only					1
+wang2024-C09	species	2	holds in human only	0.33336983294851946	1.0	0.5636815134777404		0
+wang2024-C09	model	5	holds in human: PD and related only					1
+wang2024-C09	comparison	7	holds in human only					1
+wang2024-C10	species	2	holds in human only	0.1033417880261922	1.0	0.747855625495799		0
+wang2024-C10	model	5	holds in human: PD and related only					1
+wang2024-C10	comparison	7	holds in human only					1
+wang2024-C11	species	2	holds in human only	5.8344442933775	1.0	0.015715372787466757	human	0
+wang2024-C11	model	5	holds in human: PD and related only					1
+wang2024-C11	comparison	7	holds in human only					1
+wang2024-C12	species	2	not shown in any	0.13210699215451274	1.0	0.7162573626757188		0
+wang2024-C12	model	3	not shown in any					1
+wang2024-C12	comparison	3	not shown in any					1
+wang2024-C13	species	2	holds in mouse only	2.2207560366095542	1.0	0.13616636506777938		0
+wang2024-C13	model	3	holds in mouse: 6-OHDA only					1
+wang2024-C13	comparison	3	holds in mouse: 6-OHDA (lesioned vs intact side) only					1
+wang2024-C14	species	2	holds in human only	46.810390439713935	1.0	7.819771084373428e-12	human	0
+wang2024-C14	model	5	holds in human: PD and related only					1
+wang2024-C14	comparison	7	holds in human only					1
+wang2024-C15	species	2	holds in human only	0.33336983294851946	1.0	0.5636815134777404		0
+wang2024-C15	model	5	holds in human: PD and related only					1
+wang2024-C15	comparison	7	holds in human only					1
+wang2024-C18	species	1	one group tested					0
+wang2024-C18	model	1	one group tested					0
+wang2024-C18	comparison	1	one group tested					0
+wang2024-C19	species	2	holds in human only					0
+wang2024-C19	model	5	holds in human: PD and related only					1
+wang2024-C19	comparison	1	one group tested					0
+wang2024-C20	species	2	holds in mouse only	1.662232576728364	1.0	0.19730215525463954		0
+wang2024-C20	model	3	holds in mouse: 6-OHDA only					1
+wang2024-C20	comparison	3	holds in mouse: 6-OHDA (lesioned vs intact side) only					1
+wang2024-C21	species	2	not shown in any	4.465381153926397e-05	1.0	0.9946682951872957		0
+wang2024-C21	model	5	not shown in any					1
+wang2024-C21	comparison	7	holds in mouse: MitoPark only					1
+wang2024-C22	species	2	holds in human only	20.698739636622392	1.0	5.3751370257838e-06	human	0
+wang2024-C22	model	5	holds in human: PD and related only					1
+wang2024-C22	comparison	7	holds in human only					1
+wang2024-C24	species	2	holds in human only	2.561024926303345	1.0	0.10952755515944254		0
+wang2024-C24	model	5	holds in human: PD and related only					1
+wang2024-C24	comparison	7	holds in human only					1
+wang2024-C25	species	2	not shown in any	4.465381153926397e-05	1.0	0.9946682951872957		0
+wang2024-C25	model	5	not shown in any					1
+wang2024-C25	comparison	7	holds in mouse: MitoPark only					1
+xu2023-C01	species	2	holds in all					0
+xu2023-C01	model	5	holds in all					1
+xu2023-C01	comparison	1	one group tested					0
+xu2023-C02	species	2	holds in all					0
+xu2023-C02	model	5	holds in all					1
+xu2023-C02	comparison	1	one group tested					0
+xu2023-C03	species	2	holds in human only	9.62301264233769	1.0	0.0019215426724788435	human	0
+xu2023-C03	model	5	holds in human: PD and related only					1
+xu2023-C03	comparison	7	opposite between groups					1
+xu2023-C04	species	2	holds in human only	9.62301264233769	1.0	0.0019215426724788435	human	0
+xu2023-C04	model	5	holds in human: PD and related only					1
+xu2023-C04	comparison	7	opposite between groups					1
+xu2023-C05	species	2	holds in human only	21.453145646286917	1.0	3.625807155913761e-06	human	0
+xu2023-C05	model	5	opposite between groups					1
+xu2023-C05	comparison	7	opposite between groups					1
+xu2023-C06	species	1	one group tested					0
+xu2023-C06	model	1	one group tested					0
+xu2023-C06	comparison	1	one group tested					0
+xu2023-C07	species	2	holds in human only	9.62301264233769	1.0	0.0019215426724788435	human	0
+xu2023-C07	model	5	holds in human: PD and related only					1
+xu2023-C07	comparison	7	opposite between groups					1
+xu2023-C08	species	2	holds in human only	9.62301264233769	1.0	0.0019215426724788435	human	0
+xu2023-C08	model	5	holds in human: PD and related only					1
+xu2023-C08	comparison	7	opposite between groups					1
+xu2023-C09	species	2	holds in human only	10.075754281470536	1.0	0.001502331087387249	human	0
+xu2023-C09	model	5	holds in human: PD and related only					1
+xu2023-C09	comparison	7	opposite between groups					1
+xu2023-C10	species	1	one group tested					0
+xu2023-C10	model	1	one group tested					0
+xu2023-C10	comparison	1	one group tested					0
+xu2023-C11	species	2	holds in all					0
+xu2023-C11	model	5	holds in all					1
+xu2023-C11	comparison	1	one group tested					0
+xu2023-C12	species	2	not shown in any	1.5846346130400681	1.0	0.20809437594098942		0
+xu2023-C12	model	5	not shown in any					1
+xu2023-C12	comparison	7	holds in mouse: MitoPark only					1
+xu2023-C13	species	2	holds in human only	1.338551703970729	1.0	0.24728953968301465		0
+xu2023-C13	model	5	holds in human: PD and related only					1
+xu2023-C13	comparison	7	holds in human only					1
+xu2023-C14	species	2	holds in human only	1.338551703970729	1.0	0.24728953968301465		0
+xu2023-C14	model	5	holds in human: PD and related only					1
+xu2023-C14	comparison	7	holds in human only					1
+xu2023-C15	species	2	holds in human only	1.338551703970729	1.0	0.24728953968301465		0
+xu2023-C15	model	5	holds in human: PD and related only					1
+xu2023-C15	comparison	7	holds in human only					1
+xu2023-C17	species	2	holds in all					0
+xu2023-C17	model	3	holds in all					1
+xu2023-C17	comparison	1	one group tested					0
+xu2023-C18	species	2	holds in all					0
+xu2023-C18	model	3	holds in all					1
+xu2023-C18	comparison	1	one group tested					0
+xu2023-C19	species	2	holds in human only	1.2940494265394793	1.0	0.25530303191647946		0
+xu2023-C19	model	3	holds in human: PD and related only					1
+xu2023-C19	comparison	4	holds in human only					1
+xu2023-C20	species	2	not shown in any	0.16684818364949577	1.0	0.6829282532816037		0
+xu2023-C20	model	3	not shown in any					1
+xu2023-C20	comparison	4	not shown in any					1
+zhu2024-C01	species	1	one group tested					0
+zhu2024-C01	model	1	one group tested					0
+zhu2024-C01	comparison	1	one group tested					0
+zhu2024-C02	species	2	not shown in any	0.09919448914229244	1.0	0.7527984281465514		0
+zhu2024-C02	model	5	not shown in any					1
+zhu2024-C02	comparison	7	not shown in any					1
+zhu2024-C03	species	2	against the claim in mouse	3.9211148369961926	1.0	0.04768324950028087	human	0
+zhu2024-C03	model	5	against the claim in mouse: 6-OHDA and MitoPark					1
+zhu2024-C03	comparison	7	against the claim in mouse: MitoPark					1
+zhu2024-C05	species	2	opposite between groups	29.938079649600652	1.0	4.4606576641127305e-08	human	0
+zhu2024-C05	model	5	opposite between groups					1
+zhu2024-C05	comparison	7	opposite between groups					1
+zhu2024-C06	species	2	holds in human only	1.1411221814638728	1.0	0.28541532977189665		0
+zhu2024-C06	model	5	opposite between groups					1
+zhu2024-C06	comparison	7	opposite between groups					1
+zhu2024-C07	species	2	against the claim in human	2.0760056195478427	1.0	0.14963129092849836		0
+zhu2024-C07	model	5	against the claim in human: PD and related					1
+zhu2024-C07	comparison	7	against the claim in human					1
+zhu2024-C08	species	2	not shown in any	0.051013285686734466	1.0	0.821309369041232		0
+zhu2024-C08	model	5	not shown in any					1
+zhu2024-C08	comparison	7	not shown in any					1
+zhu2024-C09	species	2	holds in human only	2.1342276951919645	1.0	0.14404299135649457		0
+zhu2024-C09	model	5	holds in human: PD and related only					1
+zhu2024-C09	comparison	7	holds in human only					1
+zhu2024-C10	species	2	holds in human only	1.172050135162169	1.0	0.27898039306422		0
+zhu2024-C10	model	5	opposite between groups					1
+zhu2024-C10	comparison	7	holds in human, mouse: Gba L444P only					1
+zhu2024-C11	species	1	one group tested					0
+zhu2024-C11	model	1	one group tested					0
+zhu2024-C11	comparison	1	one group tested					0
+zhu2024-C12	species	2	against the claim in human	0.4466291986426123	1.0	0.5039400560603463		0
+zhu2024-C12	model	5	against the claim in human: PD and related					1
+zhu2024-C12	comparison	7	against the claim in human					1
+zhu2024-C13	species	2	not shown in any	0.3134563716808714	1.0	0.575566921988159		0
+zhu2024-C13	model	5	not shown in any					1
+zhu2024-C13	comparison	7	not shown in any					1
+zhu2024-C16	species	2	against the claim in mouse	3.9129922593994366	1.0	0.047914215109911555	human	0
+zhu2024-C16	model	5	against the claim in mouse: MitoPark					1
+zhu2024-C16	comparison	7	against the claim in mouse: MitoPark					1
+zhu2024-C17	species	2	holds in human only	5.6940616496146	1.0	0.017022411558201365	human	0
+zhu2024-C17	model	5	opposite between groups					1
+zhu2024-C17	comparison	7	holds in human only					1
+zhu2024-C19	species	2	holds in human only	3.7914567894099953	1.0	0.05151479466104937		0
+zhu2024-C19	model	5	holds in human: PD and related only					1
+zhu2024-C19	comparison	7	holds in human only					1
+zhu2024-C20	species	2	against the claim in mouse	2.6565853403129807	1.0	0.10312189894934534		0
+zhu2024-C20	model	5	not shown in any					1
+zhu2024-C20	comparison	7	against the claim in mouse: MitoPark					1
+zhu2024-C25	species	1	one group tested					0
+zhu2024-C25	model	1	one group tested					0
+zhu2024-C25	comparison	1	one group tested					0

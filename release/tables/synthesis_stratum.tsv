@@ -1,0 +1,6 @@
+stratum	label	order	claims	papers	datasets	statements	tested	supported
+mouse	Mouse models	0	0	0	5	0	0	0
+sn	Substantia nigra and midbrain	1	213	10	6	14	152	41
+striatum	Striatum and pallidum	2	58	3	1	7	36	1
+cortex	Cortex	3	93	8	6	7	61	11
+across	Across regions	4	45	5	0	14	19	11

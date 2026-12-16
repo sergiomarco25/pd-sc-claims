@@ -14,9 +14,6 @@ DLB_vs_PD	between_disease	DLB	PD
 DLB_vs_PDD	between_disease	DLB	PDD
 PD_vs_agedcontrol	case_control	PD or PDD	aged control
 aged_vs_youngcontrol	ageing	aged control	young control
-UPR_vs_other	donor_group	GLIAD UPR-high donors	other donors
-Reactive_vs_other	donor_group	GLIAD Reactive donors	other donors
-UPR_vs_other+Reactive_vs_other	donor_group	GLIAD UPR-high and Reactive donors	other donors
 GBA_vs_control	genotype	GBA1-PD	control
 LRRK2_vs_control	genotype	LRRK2-PD	control
 braak	continuous	higher Lewy body stage	lower Lewy body stage
@@ -27,4 +24,10 @@ pmi	covariate	longer post-mortem interval	shorter post-mortem interval
 age	covariate	older age	younger age
 SCZ_vs_control	case_control	schizophrenia	control
 not_available	not_available		
+ohda_lesioned_vs_intact	case_control	mouse 6-OHDA, lesioned side	intact side, same mouse
+ohda_vs_control	case_control	mouse 6-OHDA	untreated mice
+mitopark_vs_control	case_control	MitoPark mice (>= 15 weeks)	Cre-negative littermates
+gba_vs_control	case_control	Gba L444P mice	wild-type mice
+a30p_vs_control	case_control	SNCA A30P mice	wild-type mice
+gba_a30p_vs_control	case_control	Gba L444P x SNCA A30P mice	wild-type mice
 	unassigned		

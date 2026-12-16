@@ -42,7 +42,8 @@ def test_harmonise_config_keeps_the_pd_schema():
     assert h["obs"] == ["dataset", "donor", "sample", "region", "disease", "disease_raw", "sex", "age", "pmi",
                         "braak_lb", "author_cell_type", "cell_class"]
     assert len(h["cell_classes"]) == 16 and list(h["markers"]) == h["cell_classes"][:15]
-    assert h["labelling"]["require_detect"]["DA neurons"] == {"genes": ["TH", "SLC6A3"], "min_fraction": 0.30}
+    assert h["labelling"]["require_detect"]["DA neurons"] == {"genes": ["TH", "SLC6A3", "Th", "Slc6a3"],
+                                                              "min_fraction": 0.30}  # mouse symbols for the mouse models
 
 
 if __name__ == "__main__":

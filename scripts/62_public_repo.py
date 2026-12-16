@@ -40,7 +40,46 @@ from pdrep import config as cfg  # noqa: E402
 PRIV = sorted(cfg.PRIVATE_DATASETS | cfg.PRIVATE_PAPERS)
 PAT = re.compile(r"\b(" + "|".join(map(re.escape, PRIV)) + r")\b") if PRIV else re.compile(r"(?!x)x")
 MODULES = [re.compile(re.escape(m), re.I) for m in sorted(cfg.PRIVATE_MODULES)]
+# the private study by its authors and year, as notes cite it (its id is in PAT)
+PRIVATE_WORK = re.compile(r"Barba-Reyes,? (et al\.? )?\(?2026")
 REVIEW = re.compile(r"GLIAD|\bMGH\b|Barba-Reyes(?! 2025)|revision/|unpublished|preprint", re.I)
+
+
+def _site():
+    """This installation's absolute paths (config/project.toml [paths]) with their public stand-ins, and every string
+    that must not reach a public file: those paths, the folder above the data root, the home folder, the user name and
+    the cluster's domain. Read at run time, so this script names none of them."""
+    import getpass
+    import socket
+    import tomllib
+    paths = tomllib.loads((ROOT / "config/project.toml").read_text()).get("paths", {})
+    swap = {k: v for k, v in paths.items() if isinstance(v, str) and v.startswith("/")}
+    sub = sorted(((v, f"<{k}>") for k, v in swap.items()), key=lambda t: -len(t[0]))
+    bad = set(swap.values())
+    if "data_root" in swap:
+        bad.add(str(Path(swap["data_root"]).parent))
+    for h in (Path.home(), Path.home().resolve()):
+        if len(h.parts) > 2:
+            bad.add(str(h))
+    user = getpass.getuser()
+    if len(user) > 3:
+        bad.add(user)
+    fqdn = socket.getfqdn()
+    if fqdn.count(".") >= 2:
+        bad.add(fqdn.split(".", 1)[1])
+    return swap, sub, sorted(bad, key=len, reverse=True)
+
+
+SITE_PATHS, SITE_SUB, SITE_BAD = _site()
+# public stand-ins for config/project.toml [paths] (each user points them at their own folders)
+PUBLIC_PATHS = {"data_root": "data", "legacy": "legacy", "genome_fa": "reference/hg38.fa"}
+
+
+def scrub_site(text):
+    """Absolute paths of this installation replaced by <data_root>, <legacy>, ... ([paths] key names)."""
+    for v, k in SITE_SUB:
+        text = text.replace(v, k)
+    return text
 
 EXCLUDE = [
     "manuscript/*", "reports/*", "figures/*", "PLAN.md", "CHANGELOG.md", "README.md", ".mcp.json", ".claude/*",
@@ -52,6 +91,10 @@ EXCLUDE = [
     "scripts/06_build_r2_report.py", "scripts/18_figures.py", "scripts/19_supplementary_tables.py",
     "scripts/20_references.py", "scripts/21_build_docx.mjs", "scripts/31_story_figures.py", "scripts/32_build_pdf.py",
     "scripts/36_claim_figure.py", "scripts/40_map_figures.py", "scripts/49_video.py",
+    # this installation's data files and the private revision scripts that made them (no public use)
+    "inventory/local_datasets.tsv",
+    # the landing narrative cites verdicts of the full store; its checks fail on the public release, which drops it
+    "claims/narrative.md",
 ]
 # exported although EXCLUDE matches them: the method as a Claude Code skill (field-neutral; new projects get a copy)
 KEEP = [".claude/skills/claim-replication/*"]
@@ -142,12 +185,17 @@ def public_config(s):
             in_list = "]" not in line
         if section == "pipeline.mem_gb" and any(re.match(rf"\s*{re.escape(p)}\s*=", line) for p in cfg.PRIVATE_DATASETS):
             continue
+        key = re.match(r"\s*(\w+)\s*=", line)
+        if section == "paths" and key and key.group(1) in SITE_PATHS:  # this installation's folders: set your own
+            line = f'{key.group(1)} = "{PUBLIC_PATHS.get(key.group(1), key.group(1))}"\n'
         out.append(line)
     new = "".join(out)
     a, b = tomllib.loads(s), tomllib.loads(new)
     assert not set(b["pipeline"]["datasets"]) & cfg.PRIVATE_DATASETS, "private dataset left in the pipeline list"
     assert [d for d in a["pipeline"]["datasets"] if d not in cfg.PRIVATE_DATASETS] == b["pipeline"]["datasets"]
     a["pipeline"].pop("datasets"), b["pipeline"].pop("datasets")
+    for k in SITE_PATHS:
+        a["paths"].pop(k), b["paths"].pop(k)
     for p in cfg.PRIVATE_DATASETS:
         a["pipeline"].get("mem_gb", {}).pop(p, None)
     assert a == b, "the public config differs beyond the pipeline's dataset list"
@@ -206,6 +254,18 @@ def export_file(rel, src, dst, public_findings, log):
     elif Path(rel).suffix in {".md", ".txt"} and PAT.search(data.decode(errors="ignore")):
         data = redact_text(data.decode()).encode()
         log.append((rel, "redacted"))
+    if Path(rel).suffix in {".md", ".txt"} and not matches(rel, CODE) and PRIVATE_WORK.search(data.decode(errors="ignore")):
+        lines = data.decode().splitlines(keepends=True)
+        data = "".join(x for x in lines if not PRIVATE_WORK.search(x)).encode()
+        log.append((rel, "lines naming the private study dropped"))
+    if Path(rel).suffix in TEXT and not rel.endswith(".gz"):
+        try:
+            text = data.decode()
+        except UnicodeDecodeError:
+            text = None
+        if text is not None and scrub_site(text) != text:
+            data = scrub_site(text).encode()
+            log.append((rel, "site paths replaced"))
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_bytes(data)
     shutil.copymode(src, dst)
@@ -308,8 +368,13 @@ def main():
 
     # audit
     fails, review = [], []
+    site = [b.encode() for b in SITE_BAD]
     for p in sorted(x for x in out.rglob("*") if x.is_file()):
         rel = p.relative_to(out).as_posix()
+        raw = gzip.decompress(p.read_bytes()) if p.suffix == ".gz" else p.read_bytes()
+        hit = [b.decode() for b in site if b in raw]
+        if hit:  # any file, code and binary included: an installation path, the user name or the cluster domain
+            fails.append((rel, 0, "site: " + ", ".join(hit)))
         if p.suffix not in TEXT or rel.startswith("release/") and p.suffix == ".sqlite":
             continue
         try:

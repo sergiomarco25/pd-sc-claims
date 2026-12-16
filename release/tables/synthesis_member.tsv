@@ -1,0 +1,295 @@
+statement_id	claim_id	stance	verdict	certainty	stratum
+CS01	barbareyes2025-C02	supporting	Likely supported	Low	striatum
+CS01	barbareyes2025-C10	supporting	Likely supported	Very low	striatum
+CS01	barbareyes2025-C29	supporting	Likely supported	Very low	striatum
+CS01	barbareyes2025-C32	supporting	Likely supported	Low	striatum
+CS01	chia2025-C07	supporting	Likely supported	Very low	cortex
+CS01	clarence2025-C02	supporting	Supported	Low	
+CS01	clarence2025-C27	supporting	Untested	Very low	
+CS01	lee2023-C07	supporting	Supported	High	sn
+CS01	lee2023-C19	supporting	Untested	Very low	sn
+CS01	martirosyan2024-C12	supporting	Supported	High	sn
+CS01	menon2026-C14	supporting	Supported	High	
+CS01	smajic2022-C11	supporting	Supported	High	sn
+CS01	smajic2022-C12	supporting	Supported	Moderate	sn
+CS01	smajic2022-C15	supporting	Supported	Moderate	sn
+CS01	smajic2022-C17	supporting	Supported	High	sn
+CS01	smajic2022-C18	supporting	Supported	High	sn
+CS01	smajic2022-C20	supporting	Supported	High	sn
+CS01	wang2024-C10	supporting	Supported	Low	sn
+CS01	wang2024-C16	supporting	Untested	Very low	sn
+CS01	xu2023-C15	supporting	Likely supported	Low	striatum
+CS01	zhu2024-C09	supporting	Supported	Low	cortex
+CS01	zhu2024-C10	supporting	Inconclusive	Moderate	cortex
+CS01	adams2024-C14	supporting	Likely supported	Very low	sn
+CS01	adams2024-C20	supporting	Likely supported	Very low	sn
+CS01	adams2024-C21	supporting	Likely supported	Very low	sn
+CS01	ma2025-C21	supporting	Supported	Moderate	cortex
+CS01	volpato2025-C15	supporting	Likely supported	Very low	sn
+CS01	martirosyan2024-C20	opposing	Likely not	High	sn
+CS01-SN	lee2023-C07	supporting	Supported	High	sn
+CS01-SN	lee2023-C19	supporting	Untested	Very low	sn
+CS01-SN	martirosyan2024-C12	supporting	Supported	High	sn
+CS01-SN	smajic2022-C11	supporting	Supported	High	sn
+CS01-SN	smajic2022-C12	supporting	Supported	Moderate	sn
+CS01-SN	smajic2022-C15	supporting	Supported	Moderate	sn
+CS01-SN	smajic2022-C17	supporting	Supported	High	sn
+CS01-SN	smajic2022-C18	supporting	Supported	High	sn
+CS01-SN	smajic2022-C20	supporting	Supported	High	sn
+CS01-SN	wang2024-C10	supporting	Supported	Low	sn
+CS01-SN	wang2024-C16	supporting	Untested	Very low	sn
+CS01-SN	adams2024-C14	supporting	Likely supported	Very low	sn
+CS01-SN	adams2024-C20	supporting	Likely supported	Very low	sn
+CS01-SN	adams2024-C21	supporting	Likely supported	Very low	sn
+CS01-SN	volpato2025-C15	supporting	Likely supported	Very low	sn
+CS01-SN	martirosyan2024-C20	opposing	Likely not	High	sn
+CS01-ST	barbareyes2025-C02	supporting	Likely supported	Low	striatum
+CS01-ST	barbareyes2025-C10	supporting	Likely supported	Very low	striatum
+CS01-ST	barbareyes2025-C29	supporting	Likely supported	Very low	striatum
+CS01-ST	barbareyes2025-C32	supporting	Likely supported	Low	striatum
+CS01-ST	xu2023-C15	supporting	Likely supported	Low	striatum
+CS01-CX	chia2025-C07	supporting	Likely supported	Very low	cortex
+CS01-CX	zhu2024-C09	supporting	Supported	Low	cortex
+CS01-CX	zhu2024-C10	supporting	Inconclusive	Moderate	cortex
+CS01-CX	ma2025-C21	supporting	Supported	Moderate	cortex
+CS02	menon2026-C09	supporting	Supported	High	
+CS02	clarence2025-C03	supporting	Untested	Very low	
+CS02	adams2024-C26	supporting	Likely supported	Very low	sn
+CS02	wang2024-C08	supporting	Supported	Low	sn
+CS02	feleke2021-C07	opposing	Inconclusive	Moderate	cortex
+CS02-SN	adams2024-C26	supporting	Likely supported	Very low	sn
+CS02-SN	wang2024-C08	supporting	Supported	Low	sn
+CS03	zhu2024-C12	supporting	Likely not	High	cortex
+CS03	zhu2024-C13	supporting	Inconclusive	Low	cortex
+CS03	zhu2024-C14	supporting	Untested	Very low	cortex
+CS04	smajic2022-C04	supporting	Likely supported	Moderate	sn
+CS04	smajic2022-C05	supporting	Likely supported	Moderate	sn
+CS04	feleke2021-C01	supporting	Inconclusive	Low	cortex
+CS04	feleke2021-C02	supporting	Inconclusive	Low	cortex
+CS04	feleke2021-C03	supporting	Likely supported	Very low	cortex
+CS04	chia2025-C01	supporting	Inconclusive	Very low	cortex
+CS04	chia2025-C02	supporting	Likely supported	Very low	cortex
+CS04	zhu2024-C02	supporting	Likely supported	Low	cortex
+CS04	adams2024-C13	supporting	Inconclusive	Very low	sn
+CS04	martirosyan2024-C02	supporting	Likely not	Moderate	sn
+CS04	menon2026-C12	opposing	Untested	Very low	
+CS04	xu2023-C21	opposing	Untested	Very low	striatum
+CS04	jin2024-C01	opposing	Untested	Very low	cortex
+CS04-SN	smajic2022-C04	supporting	Likely supported	Moderate	sn
+CS04-SN	smajic2022-C05	supporting	Likely supported	Moderate	sn
+CS04-SN	adams2024-C13	supporting	Inconclusive	Very low	sn
+CS04-SN	martirosyan2024-C02	supporting	Likely not	Moderate	sn
+CS04-CX	feleke2021-C01	supporting	Inconclusive	Low	cortex
+CS04-CX	feleke2021-C02	supporting	Inconclusive	Low	cortex
+CS04-CX	feleke2021-C03	supporting	Likely supported	Very low	cortex
+CS04-CX	chia2025-C01	supporting	Inconclusive	Very low	cortex
+CS04-CX	chia2025-C02	supporting	Likely supported	Very low	cortex
+CS04-CX	zhu2024-C02	supporting	Likely supported	Low	cortex
+CS04-CX	jin2024-C01	opposing	Untested	Very low	cortex
+CS05	smajic2022-C10	supporting	Likely supported	Low	sn
+CS05	smajic2022-C11	supporting	Supported	High	sn
+CS05	ma2025-C11	supporting	Supported	High	
+CS05	ma2025-C12	supporting	Supported	Low	
+CS05	ma2025-C15	supporting	Supported	High	sn
+CS05	lee2023-C06	supporting	Likely supported	Moderate	sn
+CS05	martirosyan2024-C17	supporting	Supported	High	sn
+CS05	martirosyan2024-C18	supporting	Supported	Moderate	sn
+CS05	zhu2024-C08	supporting	Supported	Low	cortex
+CS05	wang2024-C14	opposing	Supported	High	sn
+CS05	xu2023-C13	opposing	Likely supported	Low	striatum
+CS05	xu2023-C14	opposing	Likely supported	Low	striatum
+CS05	lee2023-C05	opposing	Inconclusive	Moderate	sn
+CS05-SN	smajic2022-C10	supporting	Likely supported	Low	sn
+CS05-SN	smajic2022-C11	supporting	Supported	High	sn
+CS05-SN	ma2025-C15	supporting	Supported	High	sn
+CS05-SN	lee2023-C06	supporting	Likely supported	Moderate	sn
+CS05-SN	martirosyan2024-C17	supporting	Supported	High	sn
+CS05-SN	martirosyan2024-C18	supporting	Supported	Moderate	sn
+CS05-SN	wang2024-C14	opposing	Supported	High	sn
+CS05-SN	lee2023-C05	opposing	Inconclusive	Moderate	sn
+CS05-ST	xu2023-C13	opposing	Likely supported	Low	striatum
+CS05-ST	xu2023-C14	opposing	Likely supported	Low	striatum
+CS06	kamath2022-C10	supporting	Supported	Very low	sn
+CS06	ma2025-C16	supporting	Inconclusive	High	sn
+CS06	clarence2025-C21	supporting	Likely supported	Very low	
+CS06	clarence2025-C23	supporting	Inconclusive	Low	
+CS06	kamath2022-C11	supporting	Inconclusive	Low	sn
+CS06	martirosyan2024-C14	supporting	Inconclusive	Moderate	sn
+CS06	ma2025-C25	supporting	Inconclusive	Moderate	sn
+CS06	volpato2025-C14	supporting	Inconclusive	Very low	sn
+CS06	chia2025-C09	supporting	Likely supported	Very low	cortex
+CS06	xu2023-C12	supporting	Inconclusive	Low	striatum
+CS06-SN	kamath2022-C10	supporting	Supported	Very low	sn
+CS06-SN	ma2025-C16	supporting	Inconclusive	High	sn
+CS06-SN	kamath2022-C11	supporting	Inconclusive	Low	sn
+CS06-SN	martirosyan2024-C14	supporting	Inconclusive	Moderate	sn
+CS06-SN	ma2025-C25	supporting	Inconclusive	Moderate	sn
+CS06-SN	volpato2025-C14	supporting	Inconclusive	Very low	sn
+CS06-ST	xu2023-C12	supporting	Inconclusive	Low	striatum
+CS07	smajic2022-C13	supporting	Supported	Moderate	sn
+CS07	smajic2022-C14	supporting	Supported	Moderate	sn
+CS07	ma2025-C18	supporting	Inconclusive	High	sn
+CS07	ma2025-C19	supporting	Supported	Moderate	cortex
+CS07	ma2025-C23	supporting	Likely supported	Moderate	sn
+CS07	ma2025-C24	supporting	Likely supported	Low	sn
+CS07	zhu2024-C06	supporting	Likely supported	Low	cortex
+CS07	wang2024-C09	supporting	Supported	Low	sn
+CS07	martirosyan2024-C13	supporting	Likely supported	Moderate	sn
+CS07	xu2023-C03	supporting	Likely supported	Low	striatum
+CS07	xu2023-C07	supporting	Likely supported	Low	striatum
+CS07	ma2025-C20	opposing	Inconclusive	Moderate	sn
+CS07-SN	smajic2022-C13	supporting	Supported	Moderate	sn
+CS07-SN	smajic2022-C14	supporting	Supported	Moderate	sn
+CS07-SN	ma2025-C18	supporting	Inconclusive	High	sn
+CS07-SN	ma2025-C23	supporting	Likely supported	Moderate	sn
+CS07-SN	ma2025-C24	supporting	Likely supported	Low	sn
+CS07-SN	wang2024-C09	supporting	Supported	Low	sn
+CS07-SN	martirosyan2024-C13	supporting	Likely supported	Moderate	sn
+CS07-SN	ma2025-C20	opposing	Inconclusive	Moderate	sn
+CS07-ST	xu2023-C03	supporting	Likely supported	Low	striatum
+CS07-ST	xu2023-C07	supporting	Likely supported	Low	striatum
+CS07-CX	ma2025-C19	supporting	Supported	Moderate	cortex
+CS07-CX	zhu2024-C06	supporting	Likely supported	Low	cortex
+CS08	smajic2022-C16	supporting	Supported	High	sn
+CS08	smajic2022-C19	supporting	Supported	High	sn
+CS08	adams2024-C15	supporting	Likely supported	Very low	sn
+CS08	adams2024-C19	supporting	Likely supported	Moderate	sn
+CS08	adams2024-C22	supporting	Likely supported	Very low	sn
+CS08	adams2024-C24	supporting	Likely supported	Very low	sn
+CS08	adams2024-C25	supporting	Inconclusive	Very low	sn
+CS08	barbareyes2025-C30	supporting	Inconclusive	Very low	striatum
+CS08	barbareyes2025-C31	supporting	Likely supported	Low	striatum
+CS08	barbareyes2025-C07	supporting	Inconclusive	Very low	striatum
+CS08	barbareyes2025-C08	supporting	Inconclusive	Low	striatum
+CS08	lee2023-C18	supporting	Untested	Very low	sn
+CS08	martirosyan2024-C22	opposing	Contradicted	Low	sn
+CS08-SN	smajic2022-C16	supporting	Supported	High	sn
+CS08-SN	smajic2022-C19	supporting	Supported	High	sn
+CS08-SN	adams2024-C15	supporting	Likely supported	Very low	sn
+CS08-SN	adams2024-C19	supporting	Likely supported	Moderate	sn
+CS08-SN	adams2024-C22	supporting	Likely supported	Very low	sn
+CS08-SN	adams2024-C24	supporting	Likely supported	Very low	sn
+CS08-SN	adams2024-C25	supporting	Inconclusive	Very low	sn
+CS08-SN	lee2023-C18	supporting	Untested	Very low	sn
+CS08-SN	martirosyan2024-C22	opposing	Contradicted	Low	sn
+CS08-ST	barbareyes2025-C30	supporting	Inconclusive	Very low	striatum
+CS08-ST	barbareyes2025-C31	supporting	Likely supported	Low	striatum
+CS08-ST	barbareyes2025-C07	supporting	Inconclusive	Very low	striatum
+CS08-ST	barbareyes2025-C08	supporting	Inconclusive	Low	striatum
+CS09	barbareyes2025-C01	supporting	Inconclusive	Very low	striatum
+CS09	barbareyes2025-C03	supporting	Inconclusive	Very low	striatum
+CS09	barbareyes2025-C04	supporting	Likely supported	Low	striatum
+CS09	barbareyes2025-C05	supporting	Inconclusive	Very low	striatum
+CS09	barbareyes2025-C06	supporting	Inconclusive	Very low	striatum
+CS09	martirosyan2024-C21	supporting	Likely not	High	sn
+CS09	martirosyan2024-C23	supporting	Supported	High	sn
+CS09	adams2024-C04	supporting	Inconclusive	Very low	sn
+CS09	smajic2022-C08	opposing	Inconclusive	Moderate	sn
+CS09	zhu2024-C03	opposing	Inconclusive	Moderate	cortex
+CS09	volpato2025-C08	opposing	Inconclusive	Very low	sn
+CS09-SN	martirosyan2024-C21	supporting	Likely not	High	sn
+CS09-SN	martirosyan2024-C23	supporting	Supported	High	sn
+CS09-SN	adams2024-C04	supporting	Inconclusive	Very low	sn
+CS09-SN	smajic2022-C08	opposing	Inconclusive	Moderate	sn
+CS09-SN	volpato2025-C08	opposing	Inconclusive	Very low	sn
+CS09-ST	barbareyes2025-C01	supporting	Inconclusive	Very low	striatum
+CS09-ST	barbareyes2025-C03	supporting	Inconclusive	Very low	striatum
+CS09-ST	barbareyes2025-C04	supporting	Likely supported	Low	striatum
+CS09-ST	barbareyes2025-C05	supporting	Inconclusive	Very low	striatum
+CS09-ST	barbareyes2025-C06	supporting	Inconclusive	Very low	striatum
+CS10	smajic2022-C03	supporting	Likely supported	Moderate	sn
+CS10	ma2025-C04	supporting	Likely supported	Moderate	sn
+CS10	kamath2022-C05	supporting	Likely supported	Moderate	sn
+CS10	martirosyan2024-C01	supporting	Inconclusive	High	sn
+CS10	martirosyan2024-C04	supporting	Inconclusive	Low	sn
+CS11	kamath2022-C06	supporting	Supported	Moderate	sn
+CS11	kamath2022-C09	supporting	Supported	Moderate	sn
+CS11	kamath2022-C12	supporting	Supported	Low	sn
+CS11	lee2023-C01	supporting	Likely supported	Very low	sn
+CS11	menon2026-C01	supporting	Likely supported	Very low	sn
+CS11	volpato2025-C06	supporting	Likely supported	Very low	sn
+CS11	volpato2025-C09	supporting	Likely supported	Very low	sn
+CS11	wang2024-C04	supporting	Supported	Low	sn
+CS11	kamath2022-C07	supporting	Inconclusive	Moderate	sn
+CS11	kamath2022-C08	supporting	Inconclusive	Moderate	sn
+CS11	kamath2022-C13	supporting	Inconclusive	Low	sn
+CS11	lee2023-C02	supporting	Inconclusive	Low	sn
+CS12	ma2025-C01	supporting	Inconclusive	Very low	sn
+CS12	ma2025-C06	supporting	Inconclusive	Very low	sn
+CS12	ma2025-C07	supporting	Inconclusive	Very low	sn
+CS12	ma2025-C08	supporting	Inconclusive	Very low	sn
+CS12	ma2025-C26	supporting	Inconclusive	Very low	sn
+CS12	martirosyan2024-C03	supporting	Likely supported	Moderate	sn
+CS12	zhu2024-C01	supporting	Untested	Very low	cortex
+CS12	zhu2024-C11	supporting	Untested	Very low	cortex
+CS12	ma2025-C05	opposing	Inconclusive	Very low	cortex
+CS12-SN	ma2025-C01	supporting	Inconclusive	Very low	sn
+CS12-SN	ma2025-C06	supporting	Inconclusive	Very low	sn
+CS12-SN	ma2025-C07	supporting	Inconclusive	Very low	sn
+CS12-SN	ma2025-C08	supporting	Inconclusive	Very low	sn
+CS12-SN	ma2025-C26	supporting	Inconclusive	Very low	sn
+CS12-SN	martirosyan2024-C03	supporting	Likely supported	Moderate	sn
+CS12-CX	zhu2024-C01	supporting	Untested	Very low	cortex
+CS12-CX	zhu2024-C11	supporting	Untested	Very low	cortex
+CS12-CX	ma2025-C05	opposing	Inconclusive	Very low	cortex
+CS13	jin2024-C03	supporting	Likely supported	Low	cortex
+CS13	jin2024-C05	supporting	Likely supported	Low	cortex
+CS13	jin2024-C06	supporting	Likely supported	Low	cortex
+CS13	jin2024-C07	supporting	Likely supported	Low	cortex
+CS13	jin2024-C08	supporting	Likely supported	Low	cortex
+CS13	jin2024-C09	supporting	Likely supported	Low	cortex
+CS13	jin2024-C10	supporting	Likely supported	Low	cortex
+CS13	wang2024-C11	supporting	Inconclusive	High	sn
+CS13	feleke2021-C10	supporting	Inconclusive	Moderate	cortex
+CS13	xu2023-C19	supporting	Likely supported	Low	striatum
+CS13	lee2023-C03	supporting	Inconclusive	Low	sn
+CS13	wang2024-C07	supporting	Likely supported	High	sn
+CS13	jin2024-C04	opposing	Likely supported	Low	cortex
+CS13	zhu2024-C05	opposing	Supported	Low	cortex
+CS13-SN	wang2024-C11	supporting	Inconclusive	High	sn
+CS13-SN	lee2023-C03	supporting	Inconclusive	Low	sn
+CS13-SN	wang2024-C07	supporting	Likely supported	High	sn
+CS13-CX	jin2024-C03	supporting	Likely supported	Low	cortex
+CS13-CX	jin2024-C05	supporting	Likely supported	Low	cortex
+CS13-CX	jin2024-C06	supporting	Likely supported	Low	cortex
+CS13-CX	jin2024-C07	supporting	Likely supported	Low	cortex
+CS13-CX	jin2024-C08	supporting	Likely supported	Low	cortex
+CS13-CX	jin2024-C09	supporting	Likely supported	Low	cortex
+CS13-CX	jin2024-C10	supporting	Likely supported	Low	cortex
+CS13-CX	feleke2021-C10	supporting	Inconclusive	Moderate	cortex
+CS13-CX	jin2024-C04	opposing	Likely supported	Low	cortex
+CS13-CX	zhu2024-C05	opposing	Supported	Low	cortex
+CS14	chia2025-C03	supporting	Inconclusive	Very low	cortex
+CS14	clarence2025-C19	supporting	Untested	Very low	
+CS14	chia2025-C04	opposing	Inconclusive	Very low	cortex
+CS14	lee2026-C03	opposing	Inconclusive	Very low	cortex
+CS14	lee2026-C04	opposing	Likely not	Very low	cortex
+CS14	menon2026-C11	opposing	Inconclusive	Low	cortex
+CS15	kamath2022-C14	supporting	Supported	High	sn
+CS15	martirosyan2024-C28	supporting	Supported	Moderate	sn
+CS15	wang2024-C18	supporting	Supported	High	sn
+CS15	kamath2022-C18	supporting	Supported	Moderate	sn
+CS16	kamath2022-C15	supporting	Partly supported	Moderate	
+CS16	kamath2022-C17	supporting	Untested	Very low	sn
+CS16	volpato2025-C02	supporting	Inconclusive	High	sn
+CS16	volpato2025-C03	supporting	Untested	Very low	sn
+CS16	wang2024-C23	supporting	Untested	Very low	sn
+CS16	martirosyan2024-C30	opposing	Supported	Low	sn
+CS17	lee2023-C13	supporting	Untested	Very low	sn
+CS17	lee2023-C14	supporting	Untested	Very low	sn
+CS17	smajic2022-C23	supporting	Supported	High	sn
+CS17	dehestani2024-C01	supporting	Untested	Very low	cortex
+CS17	lee2023-C10	supporting	Supported	Moderate	sn
+CS17	lee2023-C09	supporting	Inconclusive	Low	sn
+CS17	smajic2022-C22	opposing	Likely supported	Moderate	sn
+CS17	martirosyan2024-C29	opposing	Inconclusive	High	sn
+CS18	feleke2021-C11	supporting	Likely supported	Low	cortex
+CS18	feleke2021-C12	supporting	Supported	Low	cortex
+CS18	wang2024-C22	supporting	Supported	High	sn
+CS18	zhu2024-C16	supporting	Inconclusive	Moderate	cortex
+CS18	wang2024-C20	opposing	Likely supported	Low	sn
+CS18-SN	wang2024-C22	supporting	Supported	High	sn
+CS18-SN	wang2024-C20	opposing	Likely supported	Low	sn
+CS18-CX	feleke2021-C11	supporting	Likely supported	Low	cortex
+CS18-CX	feleke2021-C12	supporting	Supported	Low	cortex
+CS18-CX	zhu2024-C16	supporting	Inconclusive	Moderate	cortex

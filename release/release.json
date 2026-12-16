@@ -1,11 +1,11 @@
 {
   "name": "PD single-cell claim store",
-  "version": "0.10.0",
-  "date": "2026-12-02",
-  "built": "2026-12-02T10:46:17Z",
+  "version": "0.11.0",
+  "date": "2026-12-16",
+  "built": "2026-12-16T10:32:32Z",
   "public": true,
-  "code_commit": "04348fee3a99dcc6d1df719f1a01363b02a27092",
-  "rating_version": "2.1.1",
+  "code_commit": "7b14dd2859151881c320a876ed12f3cdb7334c92",
+  "rating_version": "3.0.0",
   "rating_error": "",
   "claim_schema_version": "1.0.0",
   "licence": "CC BY 4.0 (data and text); code Apache-2.0",
@@ -59,38 +59,47 @@
       "private papers in the literature inventory": 1,
       "questions": 3,
       "claims with a private source dataset cleared": 32,
-      "claim text fields redacted": 6
+      "claim text fields redacted": 22,
+      "contrasts of the private cohort's donor groups dropped": 3,
+      "cohort sentences counted from private data dropped": 32,
+      "finding contexts recounted on public tests": 13,
+      "synthesis narrative (its checks fail on the public data)": 15
     }
   },
   "counts": {
     "claim": 428,
-    "claim_dataset": 7094,
-    "dataset": 18,
-    "consensus_statement": 18,
+    "claim_dataset": 9004,
+    "dataset": 23,
+    "consensus_statement": 42,
     "background": 8
   },
   "verdicts": {
-    "Supported": 153,
-    "Untested": 139,
-    "Inconclusive": 114,
-    "Partly supported": 14,
-    "Contradicted": 6,
-    "Supported (no effect)": 1,
-    "No effect": 1
+    "Untested": 141,
+    "Inconclusive": 98,
+    "Likely supported": 97,
+    "Supported": 75,
+    "Likely not": 8,
+    "Partly supported": 4,
+    "No effect": 2,
+    "Contradicted": 2,
+    "Supported (no effect)": 1
   },
   "changes": {
-    "previous": "release v0.9.1-preview",
+    "previous": "release v0.10.0",
     "counts": {
-      "effect": 22,
-      "certainty": 21,
-      "verdict": 5
+      "verdict": 133,
+      "certainty": 147,
+      "datasets_added": 382,
+      "cohorts": 215,
+      "effect": 121,
+      "dataset_added": 5
     }
   },
   "private_mentions": {},
   "files": {
     "CHANGES.md": {
-      "bytes": 4125,
-      "sha256": "238b84eedd40d6d633c446556db7a49b2a2cda5e8dbebd346fed8beec46cfa7c"
+      "bytes": 43448,
+      "sha256": "88a9caf2cd80204de02d0376ebe134025ab45694f7e1ec75ec98cb1542a779ae"
     },
     "CITATION.cff": {
       "bytes": 808,
@@ -101,32 +110,32 @@
       "sha256": "c7a07c0d52f66333a06870807809bf02508d68c8d89afda354e540591e41d5c5"
     },
     "RATING.md": {
-      "bytes": 9135,
-      "sha256": "babf54419937c58a49dbd64e89ee6c7f7f1aeab77a44f4bf51a2a100f20bd3dc"
+      "bytes": 14339,
+      "sha256": "39739fd8671bae50bf88afa587a3ded203dd4f6b62e3b5684b4367ec5b28c20b"
     },
     "changes.tsv": {
-      "bytes": 7246,
-      "sha256": "96551485bd705ded929f8e575238af154f5e0b066477d67ddc2306b3b1cdd8c6"
+      "bytes": 183309,
+      "sha256": "b360cb2dc7e0ba23f212d9600b559aca3be5ff72aa96417a1722e24c713d8f0a"
     },
     "claim_store.sqlite": {
-      "bytes": 12324864,
-      "sha256": "120bc216c0a00497728c5e4a1436c953a3196ea45c166fca31ce64131f358340"
+      "bytes": 15536128,
+      "sha256": "729c6eb4f31eaa6bfc31f21a69e3dde822f1ffb2a7ce5b4ce9fcf743ef9df6a5"
     },
     "claims.jsonld": {
-      "bytes": 980632,
-      "sha256": "4bf7b5869de624bd1e244dc2ce40f6d8bee5647dfeb5f3f276178550071b3104"
+      "bytes": 975502,
+      "sha256": "619d99d0d3363288f83da3eca5c5b887a04d08c7e7fdb2a62d5d95fec3f65950"
     },
     "knowledge_graph.graphml": {
-      "bytes": 1959169,
-      "sha256": "fd0b799a6dd2c72b909ce6b932ae29c254d39c71b8984bd5a9d1d55e96ae0b45"
+      "bytes": 1997713,
+      "sha256": "255b077fbacc26c8df92389ba9950de84a9843a03478289f83bb9dbd662fea22"
     },
     "knowledge_graph.json": {
-      "bytes": 1421463,
-      "sha256": "380cd000336c3e5440ac38a0f451be3775eb130835eba6e4eb7bd37cea803a4b"
+      "bytes": 1451593,
+      "sha256": "0b9a916ef4b16119e1fc6cbb70623a31f9866e0246b579394cb86d1c0529b51c"
     },
     "ro-crate-metadata.json": {
-      "bytes": 7617,
-      "sha256": "e2ea879bd6b6038f89fba91a111b06b3ed208ca18fd11a210d9684ca58d2bc79"
+      "bytes": 10294,
+      "sha256": "3c6da485ec592d7507e83ea7ba8c1a6d924b8c1bd573c4c7e9cdc3e58f9e3a39"
     },
     "schema/claim.schema.json": {
       "bytes": 5607,
@@ -142,35 +151,55 @@
     },
     "tables/build_info.tsv": {
       "bytes": 77,
-      "sha256": "cd89e38c01f6caf628d7edba5e0be18c3d10e0bd1d64e2fa112b4a02d12b04b1"
+      "sha256": "4780135da40b49779ed50be449f9cbad54754dd7f705d47d4846c266851ac23b"
     },
     "tables/claim.tsv": {
-      "bytes": 961147,
-      "sha256": "9115eec71efe2184314ea73c3ccad89c0d93ee59d821f85a5113f8dcde79e6b8"
+      "bytes": 941771,
+      "sha256": "7fe4a77f5954e6815f438705ca9d2d68b720284351e821c75f9f638edfe37610"
     },
     "tables/claim_dataset.tsv": {
-      "bytes": 1305256,
-      "sha256": "a67d0aa40006b986f6bdeee8e13a503f7d9d7ff9a49ea975b12fabf73c73cbda"
+      "bytes": 1547335,
+      "sha256": "35916cc6e0bd5f3ecc295a50fea9680cca3eae4dd78b2de9a552c078d5fb23da"
+    },
+    "tables/claim_dataset_region.tsv": {
+      "bytes": 771508,
+      "sha256": "2ad4f1ddf7288a14e0c6ce497a585b459bc3f89dddb424a0a1f994a0ec154e7b"
+    },
+    "tables/claim_dataset_species.tsv": {
+      "bytes": 866711,
+      "sha256": "e8b68b61a467d90c4c84451f696f4711e4badb8cfe35aaf1d39c17290d89ddf0"
+    },
+    "tables/claim_group.tsv": {
+      "bytes": 529872,
+      "sha256": "90e2428b4b1b8a045a0f8b046b1b0cbeeade6c54ef11560c0a51dd286b7d8bcd"
+    },
+    "tables/claim_group_diff.tsv": {
+      "bytes": 56114,
+      "sha256": "cb9dd717df882093651b651dd5b4d7c05d7abd840bb193549e4051b010d9ac51"
+    },
+    "tables/claim_rating_scope.tsv": {
+      "bytes": 553518,
+      "sha256": "ec6237bec28b47cadcabd460ab8e21fd38439e10960554773ce7ea92804ba87e"
     },
     "tables/claim_relation.tsv": {
-      "bytes": 16461,
-      "sha256": "7add3dc38eecaf3a1bac45851b54ecde73da5669df276b0956eb044c96700639"
+      "bytes": 27276,
+      "sha256": "1655666fdf27ef5080273725e158940dbf4a17a0947444bbc679f2290127ff37"
     },
     "tables/claim_signature.tsv": {
       "bytes": 57476,
       "sha256": "0142ecae7e05ce485449722a2e4b66bfac1819728268f57ce8309c72f9f22597"
     },
     "tables/consensus_statement.tsv": {
-      "bytes": 2077,
-      "sha256": "c08ac1d8d7c795a65cafdf3e789b27d2ac6d1c37e87964b43a9aea5b02eef4b9"
+      "bytes": 11877,
+      "sha256": "0fbdcf01c68e9d5df4ff8e610366c6f9a00892a90c112f7fa18feb55c3569d13"
     },
     "tables/dataset.tsv": {
-      "bytes": 15190,
-      "sha256": "ae904cbbd08b37ec938cdefa6c038827c062d30d17c7e47920a4a538cb2352b8"
+      "bytes": 16842,
+      "sha256": "ee827a49c52c11cd544fa92878a77bb1cca093363a4702fee5f6219c35d0d1d4"
     },
     "tables/donor_group.tsv": {
-      "bytes": 1829,
-      "sha256": "b66ebdb96047a644c24e2c975df4a9bc1887b1c6b1d9977077d45f80dbf60d7f"
+      "bytes": 2358,
+      "sha256": "0e635d08066fb5e02ea0c99111d849024f0789321d6be2425e3e4eab8efb70da"
     },
     "tables/question.tsv": {
       "bytes": 53,
@@ -192,6 +221,30 @@
       "bytes": 3232,
       "sha256": "b7d96466966295f2d1eec92471a0d0f25d1622a6784a9ce284a8b9259f9f349f"
     },
+    "tables/synthesis_claim_stratum.tsv": {
+      "bytes": 8163,
+      "sha256": "b820b0ff05179d2165901c065604da82077ef6e6f5cd8f99114cc4e45ff1322f"
+    },
+    "tables/synthesis_dataset_stratum.tsv": {
+      "bytes": 374,
+      "sha256": "31e4ef406d2f98adf46cc089b3c2d0d3fbadadb371119377554f39b4f9540496"
+    },
+    "tables/synthesis_member.tsv": {
+      "bytes": 16543,
+      "sha256": "926066e6a31318cee0203caa11ff774c0e79dbfee168dbae75d2347b39695c45"
+    },
+    "tables/synthesis_section.tsv": {
+      "bytes": 48,
+      "sha256": "fb16e98102216ec4accec1fa8675211f3994b987900b1929b5eff8b7d9965b68"
+    },
+    "tables/synthesis_statement.tsv": {
+      "bytes": 16814,
+      "sha256": "a1e765a62ff194cb2a2bf3c5d41f5cd52ce351b308073dd59fb7a3fd03271b8a"
+    },
+    "tables/synthesis_stratum.tsv": {
+      "bytes": 276,
+      "sha256": "51ee5150c9d82150e57d6ee8a7d249e624411bf9167296357c3ef09477884a46"
+    },
     "tables/vocab_assays.tsv": {
       "bytes": 727,
       "sha256": "189a4a94ca5f0b1e9ef19567c666bc6ec307ddbc2564d95b4cd4780028f1f015"
@@ -201,8 +254,8 @@
       "sha256": "0965995b78898932f66776142d53320dcbce7196865565718357a5c274b5cdf2"
     },
     "tables/vocab_contrasts.tsv": {
-      "bytes": 1436,
-      "sha256": "54f0806b55a01d1c31b5f91257981f0257a22d788117261bc5f24d9e88c8dadf"
+      "bytes": 1644,
+      "sha256": "560dcae5d6d5b80478bbfdb019782ac65502c27a40d0098e70f670dbec619b4b"
     },
     "tables/vocab_diseases.tsv": {
       "bytes": 861,

@@ -33,3 +33,14 @@ def test_skill_names_nothing_private():
             assert not m.PAT.search(text), p
             assert not any(r.search(text) for r in m.MODULES), p
             assert "/lustre/" not in text and "/ictstr01/" not in text, p
+
+
+def test_site_paths_scrubbed():
+    """No absolute path of this installation in the public config or in exported text (the [paths] values)."""
+    m = _export()
+    cfg_text = (ROOT / "config/project.toml").read_text()
+    pub = m.public_config(cfg_text)
+    for v in m.SITE_PATHS.values():
+        assert v not in pub
+        assert v not in m.scrub_site(f"see {v}/x.csv")
+    assert not any(b in pub for b in m.SITE_BAD)

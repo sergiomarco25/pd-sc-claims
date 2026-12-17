@@ -43,4 +43,14 @@ def test_site_paths_scrubbed():
     for v in m.SITE_PATHS.values():
         assert v not in pub
         assert v not in m.scrub_site(f"see {v}/x.csv")
-    assert not any(b in pub for b in m.SITE_BAD)
+    assert not m.site_hits(pub.encode())
+
+
+def test_user_name_matches_whole_words_only(monkeypatch):
+    """The user name of the machine (a CI runner's is "runner") is matched as a word, paths anywhere."""
+    m = _export()
+    monkeypatch.setattr(m, "SITE_RE", [("runner", m.re.compile(rb"(?<![A-Za-z0-9_])runner(?![A-Za-z0-9_])")),
+                                       ("/home/runner", m.re.compile(m.re.escape(b"/home/runner")))])
+    assert m.site_hits(b"# Interpreters used by the SLURM runners.") == []
+    assert m.site_hits(b"owner: runner") == ["runner"]
+    assert sorted(m.site_hits(b"x=/home/runner/work")) == ["/home/runner", "runner"]

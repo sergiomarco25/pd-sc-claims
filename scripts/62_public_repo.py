@@ -62,15 +62,25 @@ def _site():
         if len(h.parts) > 2:
             bad.add(str(h))
     user = getpass.getuser()
-    if len(user) > 3:
+    words = {user} if len(user) > 3 else set()
+    if words:
         bad.add(user)
     fqdn = socket.getfqdn()
     if fqdn.count(".") >= 2:
         bad.add(fqdn.split(".", 1)[1])
-    return swap, sub, sorted(bad, key=len, reverse=True)
+    return swap, sub, sorted(bad, key=len, reverse=True), words
 
 
-SITE_PATHS, SITE_SUB, SITE_BAD = _site()
+SITE_PATHS, SITE_SUB, SITE_BAD, _SITE_WORDS = _site()
+# paths and the domain match anywhere; the user name only as a whole word (a CI machine's user "runner" is not in
+# "SLURM runners")
+SITE_RE = [(b, re.compile((rb"(?<![A-Za-z0-9_])" + re.escape(b.encode()) + rb"(?![A-Za-z0-9_])") if b in _SITE_WORDS
+                          else re.escape(b.encode()))) for b in SITE_BAD]
+
+
+def site_hits(raw):
+    """The installation strings (SITE_BAD) found in raw bytes."""
+    return [b for b, r in SITE_RE if r.search(raw)]
 # public stand-ins for config/project.toml [paths] (each user points them at their own folders)
 PUBLIC_PATHS = {"data_root": "data", "legacy": "legacy", "genome_fa": "reference/hg38.fa"}
 
@@ -368,11 +378,10 @@ def main():
 
     # audit
     fails, review = [], []
-    site = [b.encode() for b in SITE_BAD]
     for p in sorted(x for x in out.rglob("*") if x.is_file()):
         rel = p.relative_to(out).as_posix()
         raw = gzip.decompress(p.read_bytes()) if p.suffix == ".gz" else p.read_bytes()
-        hit = [b.decode() for b in site if b in raw]
+        hit = site_hits(raw)
         if hit:  # any file, code and binary included: an installation path, the user name or the cluster domain
             fails.append((rel, 0, "site: " + ", ".join(hit)))
         if p.suffix not in TEXT or rel.startswith("release/") and p.suffix == ".sqlite":

@@ -16,8 +16,8 @@
    "@type": "Dataset",
    "name": "PD single-cell claim store",
    "description": "Claims of human post-mortem brain Parkinson's disease single-cell studies, each re-tested donor-level across harmonised datasets and rated for certainty (rules: RATING.md).",
-   "version": "0.11.0",
-   "datePublished": "2026-12-16",
+   "version": "0.12.0",
+   "datePublished": "2026-12-17",
    "license": {
     "@id": "https://creativecommons.org/licenses/by/4.0/"
    },
@@ -118,6 +118,9 @@
      "@id": "tables/claim_signature.tsv"
     },
     {
+     "@id": "tables/claim_untested.tsv"
+    },
+    {
      "@id": "tables/consensus_statement.tsv"
     },
     {
@@ -125,6 +128,18 @@
     },
     {
      "@id": "tables/donor_group.tsv"
+    },
+    {
+     "@id": "tables/multiverse_agreement.tsv"
+    },
+    {
+     "@id": "tables/multiverse_confounding.tsv"
+    },
+    {
+     "@id": "tables/perturbation_downsample.tsv"
+    },
+    {
+     "@id": "tables/perturbation_lodo.tsv"
     },
     {
      "@id": "tables/question.tsv"
@@ -160,6 +175,9 @@
      "@id": "tables/synthesis_stratum.tsv"
     },
     {
+     "@id": "tables/untested_counts.tsv"
+    },
+    {
      "@id": "tables/vocab_assays.tsv"
     },
     {
@@ -184,7 +202,7 @@
    "@type": "File",
    "name": "CHANGES.md",
    "encodingFormat": "text/markdown",
-   "contentSize": "43448"
+   "contentSize": "160"
   },
   {
    "@id": "CITATION.cff",
@@ -205,14 +223,14 @@
    "@type": "File",
    "name": "changes.tsv",
    "encodingFormat": "text/tab-separated-values",
-   "contentSize": "183309"
+   "contentSize": "34"
   },
   {
    "@id": "claim_store.sqlite",
    "@type": "File",
    "name": "claim_store.sqlite",
    "encodingFormat": "application/vnd.sqlite3",
-   "contentSize": "15536128"
+   "contentSize": "18042880"
   },
   {
    "@id": "claims.jsonld",
@@ -313,6 +331,13 @@
    "contentSize": "57476"
   },
   {
+   "@id": "tables/claim_untested.tsv",
+   "@type": "File",
+   "name": "claim_untested.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "44976"
+  },
+  {
    "@id": "tables/consensus_statement.tsv",
    "@type": "File",
    "name": "consensus_statement.tsv",
@@ -332,6 +357,34 @@
    "name": "donor_group.tsv",
    "encodingFormat": "text/tab-separated-values",
    "contentSize": "2358"
+  },
+  {
+   "@id": "tables/multiverse_agreement.tsv",
+   "@type": "File",
+   "name": "multiverse_agreement.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "1421620"
+  },
+  {
+   "@id": "tables/multiverse_confounding.tsv",
+   "@type": "File",
+   "name": "multiverse_confounding.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "2775"
+  },
+  {
+   "@id": "tables/perturbation_downsample.tsv",
+   "@type": "File",
+   "name": "perturbation_downsample.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "873046"
+  },
+  {
+   "@id": "tables/perturbation_lodo.tsv",
+   "@type": "File",
+   "name": "perturbation_lodo.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "355257"
   },
   {
    "@id": "tables/question.tsv",
@@ -409,6 +462,13 @@
    "name": "synthesis_stratum.tsv",
    "encodingFormat": "text/tab-separated-values",
    "contentSize": "276"
+  },
+  {
+   "@id": "tables/untested_counts.tsv",
+   "@type": "File",
+   "name": "untested_counts.tsv",
+   "encodingFormat": "text/tab-separated-values",
+   "contentSize": "2707"
   },
   {
    "@id": "tables/vocab_assays.tsv",

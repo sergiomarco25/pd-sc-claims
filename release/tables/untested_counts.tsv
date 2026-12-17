@@ -1,0 +1,30 @@
+category	code	label	n
+data		Not enough data of the same kind	8
+data	data.no_comparison	No dataset has the comparison the claim makes.	4
+data	data.region	Tested only outside the claimed region; those tests are rated apart.	2
+data	data.too_few	Every dataset with the comparison has too few donors, nuclei or detected genes for a test.	2
+modality		Needs another kind of data	60
+modality	modality.atac	The claim is about chromatin accessibility; the project has expression data only.	20
+modality	modality.genetics	The claim needs genetics: GWAS summary statistics, eQTL or genotypes.	25
+modality	modality.protein	The claim rests on protein, histology or imaging measurements.	4
+modality	modality.spatial	The claim is about position in tissue (niches, neighbours, layers).	11
+publication		The paper does not give what a test needs	6
+publication	publication.no_genes	The paper names a process or programme but gives no gene list, and no named gene set fits it.	1
+publication	publication.own_list	The claim uses the paper's own gene list, which is not available in usable form.	2
+publication	publication.own_score	The claim uses a score of the paper's own whose recipe is not reproducible from the paper.	3
+resource		Needs an outside resource not yet added	13
+resource	resource.geneset	The claim names a process with a standard gene set, but the project has no gene-set library or the set is outside the ones added.	6
+resource	resource.regulon	The claim is about transcription-factor activity or targets.	7
+engine		Needs a test the engine does not have yet	15
+engine	engine.other	The claim's design (a network, ranking, correlation or count) has no engine test.	5
+engine	engine.sex	The claim compares sexes with a template that has no sex test.	1
+engine	engine.trajectory	The claim is about a trajectory or pseudotime; the engine has no trajectory test.	5
+engine	engine.within	The claim compares within one group (one subpopulation against another) with a template that has no within-group test.	4
+curation		Needs curation in the project	25
+curation	curation.state	The claim is about a subpopulation that is labelled or has markers, but it is not mapped to state labels.	11
+curation	curation.switch	A test for this claim exists in oktopy but the project has not turned it on.	14
+by_design		Cannot be tested with these data, by design	14
+by_design	by_design.experiment	The claim is about an experiment (in vitro, organoids, perturbation, lineage tracing, treatment) that observational atlas data cannot repeat.	1
+by_design	by_design.other	The claim was marked not testable at extraction (its design cannot be tested in single-nucleus expression data).	13
+unclear		Unclear: to look at	0
+all		All untested claims	141

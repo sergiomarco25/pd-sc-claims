@@ -6,7 +6,7 @@ certainty (verdict and GRADE-style certainty; rules in `claims/RATING.md`). The 
 findings, rated the same way, consensus statements and reference knowledge, and is served as an atlas, a knowledge
 graph and a server for AI tools (Model Context Protocol).
 
-**Status:** release 0.11.0 (428 claims, 23 datasets, built 2026-12-16).
+**Status:** release 0.12.0 (428 claims, 23 datasets, built 2026-12-17).
 
 ## What is here
 | Path | What |

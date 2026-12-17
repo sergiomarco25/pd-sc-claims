@@ -1,10 +1,10 @@
 {
   "name": "PD single-cell claim store",
-  "version": "0.11.0",
-  "date": "2026-12-16",
-  "built": "2026-12-16T10:32:32Z",
+  "version": "0.12.0",
+  "date": "2026-12-17",
+  "built": "2026-12-17T13:49:00Z",
   "public": true,
-  "code_commit": "7b14dd2859151881c320a876ed12f3cdb7334c92",
+  "code_commit": "49d644bb91eddd2a7918d4aa91359ead4c135287",
   "rating_version": "3.0.0",
   "rating_error": "",
   "claim_schema_version": "1.0.0",
@@ -58,6 +58,7 @@
       "tests in private datasets": 475,
       "private papers in the literature inventory": 1,
       "questions": 3,
+      "evidence tables pooled over private data": 4,
       "claims with a private source dataset cleared": 32,
       "claim text fields redacted": 22,
       "contrasts of the private cohort's donor groups dropped": 3,
@@ -85,21 +86,14 @@
     "Supported (no effect)": 1
   },
   "changes": {
-    "previous": "release v0.10.0",
-    "counts": {
-      "verdict": 133,
-      "certainty": 147,
-      "datasets_added": 382,
-      "cohorts": 215,
-      "effect": 121,
-      "dataset_added": 5
-    }
+    "previous": "release v0.11.0",
+    "counts": {}
   },
   "private_mentions": {},
   "files": {
     "CHANGES.md": {
-      "bytes": 43448,
-      "sha256": "88a9caf2cd80204de02d0376ebe134025ab45694f7e1ec75ec98cb1542a779ae"
+      "bytes": 160,
+      "sha256": "595d92a97d98d6e50c37962a0d7e21799c6661e22cf63d28163321ca13e477bd"
     },
     "CITATION.cff": {
       "bytes": 808,
@@ -114,12 +108,12 @@
       "sha256": "39739fd8671bae50bf88afa587a3ded203dd4f6b62e3b5684b4367ec5b28c20b"
     },
     "changes.tsv": {
-      "bytes": 183309,
-      "sha256": "b360cb2dc7e0ba23f212d9600b559aca3be5ff72aa96417a1722e24c713d8f0a"
+      "bytes": 34,
+      "sha256": "70ed47439b499d86da101eb37c75661085e1e23d6412388acfc3df4877a24f1e"
     },
     "claim_store.sqlite": {
-      "bytes": 15536128,
-      "sha256": "729c6eb4f31eaa6bfc31f21a69e3dde822f1ffb2a7ce5b4ce9fcf743ef9df6a5"
+      "bytes": 18042880,
+      "sha256": "151efa01227056f23f21d2a4343bc358cabadcad12f2229a82ca47334925f22f"
     },
     "claims.jsonld": {
       "bytes": 975502,
@@ -134,8 +128,8 @@
       "sha256": "0b9a916ef4b16119e1fc6cbb70623a31f9866e0246b579394cb86d1c0529b51c"
     },
     "ro-crate-metadata.json": {
-      "bytes": 10294,
-      "sha256": "3c6da485ec592d7507e83ea7ba8c1a6d924b8c1bd573c4c7e9cdc3e58f9e3a39"
+      "bytes": 11751,
+      "sha256": "967805ae4fdb9b650253e6ac97e8b5a7f5ec3248679c9cae6022802e6f91fb7c"
     },
     "schema/claim.schema.json": {
       "bytes": 5607,
@@ -151,7 +145,7 @@
     },
     "tables/build_info.tsv": {
       "bytes": 77,
-      "sha256": "4780135da40b49779ed50be449f9cbad54754dd7f705d47d4846c266851ac23b"
+      "sha256": "a14078fe679a9e9452a0d0e915e877188f6c4c931065fa491da967f59ccf9d5b"
     },
     "tables/claim.tsv": {
       "bytes": 941771,
@@ -189,6 +183,10 @@
       "bytes": 57476,
       "sha256": "0142ecae7e05ce485449722a2e4b66bfac1819728268f57ce8309c72f9f22597"
     },
+    "tables/claim_untested.tsv": {
+      "bytes": 44976,
+      "sha256": "ef6be68cfc9ff8e04899d2d3b2c6bfec64bf57c0c4e30c1ddd09dd8334471a10"
+    },
     "tables/consensus_statement.tsv": {
       "bytes": 11877,
       "sha256": "0fbdcf01c68e9d5df4ff8e610366c6f9a00892a90c112f7fa18feb55c3569d13"
@@ -200,6 +198,22 @@
     "tables/donor_group.tsv": {
       "bytes": 2358,
       "sha256": "0e635d08066fb5e02ea0c99111d849024f0789321d6be2425e3e4eab8efb70da"
+    },
+    "tables/multiverse_agreement.tsv": {
+      "bytes": 1421620,
+      "sha256": "ad129c55b76036d1713bd6d926ab2fafd90d93fc8af5f74098543324d68c1032"
+    },
+    "tables/multiverse_confounding.tsv": {
+      "bytes": 2775,
+      "sha256": "b1dcb84cc42c16b7f2bf3dae267969d97280d153adafe794de0cff71eafc589c"
+    },
+    "tables/perturbation_downsample.tsv": {
+      "bytes": 873046,
+      "sha256": "98bf5aaad7896efe5b5704625cf142712ba0273981bf022745999714939b3a8e"
+    },
+    "tables/perturbation_lodo.tsv": {
+      "bytes": 355257,
+      "sha256": "e615cbbc192e87005ed74a8a1010a92d3c05170a4537755dabbed9f0e6a8c16c"
     },
     "tables/question.tsv": {
       "bytes": 53,
@@ -244,6 +258,10 @@
     "tables/synthesis_stratum.tsv": {
       "bytes": 276,
       "sha256": "51ee5150c9d82150e57d6ee8a7d249e624411bf9167296357c3ef09477884a46"
+    },
+    "tables/untested_counts.tsv": {
+      "bytes": 2707,
+      "sha256": "daf73387e9d7a56f5b5b6f1b3e699122d464fcc68c0bf36f0d700da38bd1dd24"
     },
     "tables/vocab_assays.tsv": {
       "bytes": 727,

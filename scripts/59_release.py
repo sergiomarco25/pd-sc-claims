@@ -67,42 +67,9 @@ def redact(con, private_ids):
 _release.redact = redact
 
 
-def rerate(public_db, python):
-    """The engine's re-rating of the public store, keeping its scope ratings too: oktopy 0.7.0 writes
-    claim_rating_scope.tsv (per other region and per mouse model) next to claim_rating.tsv but its release keeps the
-    full store's table, computed with the private dataset's tests (its pivot dataset named it). Replace that table with
-    the one rated on the public store."""
-    import csv
-    import sqlite3
-    import subprocess
-    import tempfile
-    with tempfile.TemporaryDirectory() as tmp:
-        r = subprocess.run(_release._engine_cmd(python, "rating", "--db", public_db, "--out", tmp),
-                           capture_output=True, text=True)
-        if r.returncode != 0:
-            raise RuntimeError("re-rating failed:\n" + r.stderr[-3000:])
-        with open(Path(tmp) / "claim_rating.tsv", newline="") as fh:
-            rows = {row["claim_id"]: row for row in csv.DictReader(fh, delimiter="\t")}
-        scope = Path(tmp) / "claim_rating_scope.tsv"
-        con = sqlite3.connect(public_db)
-        have = {x[0] for x in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        if "claim_rating_scope" in have:
-            cols = [c[1] for c in con.execute("PRAGMA table_info('claim_rating_scope')")]
-            con.execute("DELETE FROM claim_rating_scope")
-            if scope.exists():
-                with open(scope, newline="") as fh:
-                    recs = list(csv.DictReader(fh, delimiter="\t"))
-                use = [c for c in cols if recs and c in recs[0]]
-                con.executemany(f"INSERT INTO claim_rating_scope ({', '.join(f'[{c}]' for c in use)}) "
-                                f"VALUES ({', '.join('?' * len(use))})",
-                                [[(x[c] if x[c] != "" else None) for c in use] for x in recs])
-            con.commit()
-        con.close()
-    version = next(iter(rows.values())).get("rating_version", "") if rows else ""
-    return rows, version
-
-
-_release.rerate = rerate
+# The scope ratings (per other region, per mouse model) are re-rated on the public store by the engine itself since
+# oktopy 0.10.1 (its rerate replaces claim_rating_scope, claim_untested and untested_counts); the override that
+# did this for 0.7.0 is gone, since it left the engine's 0.10 tables unfilled.
 
 if __name__ == "__main__":
     main()

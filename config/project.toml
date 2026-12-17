@@ -12,7 +12,7 @@ server_name = "pd-claim-store"
 licence = "CC BY 4.0 (data and text); code Apache-2.0"
 env_prefix = "PDREP"      # environment variables PDREP_<NAME> override paths (PDREP_DATA_ROOT, PDREP_STORE_DB, ...)
 # The oktopy version this project is checked with (requirements.txt pins the same; oktopy warns on a mismatch)
-oktopy = "0.7.0"
+oktopy = "0.10.1"
 
 [server]
 # The MCP server's instructions (a file next to this one) and the ids quoted in its tool descriptions
